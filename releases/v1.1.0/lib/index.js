@@ -1,0 +1,992 @@
+import { randomUUID } from 'node:crypto';
+import { createStore, normalizeText, normalizeTerm } from './store.js';
+
+export const name = 'dsh-custom-learning';
+export const VERSION = '1.1.0';
+export const CONFLICT_MESSAGE = '画像内容已变化，请重新预览';
+
+export const SKILL_BODY = [
+  '# 定制化学习（Custom Learning · DeepSeek Harness 版）',
+  '',
+  '把什么都不知道的读者先当“客户”，激起兴趣看懂它能干嘛，再当“学生”每次只给一小块；结合真实知识地图、直白人话（禁用复合自嗨类比）、分步图解、轻重划词追问、树状学习地图和费曼复述双图检验。',
+  '',
+  '## 七条核心铁律',
+  '',
+  '1. **先实测，不盲讲**：永远先看真实项目文件或对话产物，再按「画像读取」调用 custom_learning_read_profile。',
+  '2. **先当客户，再当学生**：主课必须先写 pitch（客户推介页）放在第 1 块：零文件名、零术语、零类比，只说“以前有多烦 → 它能帮你干什么 → 3 个直观好处”。等用户点下一步后才进入学生讲解。',
+  '3. **禁用“内行自嗨式复合类比”**：绝不在一个比喻里堆砌多个修饰语和零件强行一一对应技术架构。能用平实大白话直接说透的直接说人话；优先借用户知识地图里真正会的东西搭桥；确实抽象才为单个小概念举一个不超过 15 字的日常例子。',
+  '4. **严控单块信息量**：每个 section.content 控制在 80–160 字，短句分段，一眼扫完不累。阅读器默认以「逐块精读」每次只显示 1 张卡片。',
+  '5. **一次只长出一块**：overview 与核心模块尽量配 visualSteps（2–5 步），每步包含 id、nodeLabel、nodeDetail、connectorLabel、caption。',
+  '6. **一轻一重两种追问 + 复述闭环**：',
+  '   - 小词卡壳（【划词秒懂·轻追问】）：不跳页，用 2–3 句直白人话解释，立即调用 custom_learning_quick_note 原地贴批注。',
+  '   - 大疑惑（【划词开分支·重追问】）：跳过 pitch，只把圈出的点拆透（短句 + visualSteps），调用 custom_learning_render 传入 parentLessonId 与 branchAnchorQuote 长出学习树分支。',
+  '   - 复述检验（【费曼复述检验】）：诊断用户复述，调用 custom_learning_restate 给出说对了什么、漏了哪块、以及 userModelNodes vs completeModelNodes 双图对比。',
+  '7. **画像先审后存**：收到自述、B 站视频或课件/项目路径（【多途径画像总结】）时，先读取总结成增量草稿请用户审核，用户明确确认后才调用 custom_learning_update_profile 写入！',
+  '',
+  '## 模块展开',
+  '收到 `【展开模块】`：只调用 custom_learning_update_section 写回这一块（正文 80–160 字；可选 visualSteps≤4、keyPoints≤3），不要动其它模块，不要在聊天里复述正文。',
+  '',
+  '## 术语点查',
+  '收到 `【术语点查】`：只结合每条给的语境，用 1–3 句直白中文解释（词≤40字、答案≤200字、语境≤160字）；一次调用 custom_learning_explain_terms 把全部词写回（sectionId/parentId 原样带回）；不重讲课程、不重读画像、不生成额外子词、聊天里不复述答案。',
+  '',
+  '## 画像精简',
+  '收到 `【画像精简】`：读画像（可带 topic 过滤）→ 只调用 custom_learning_propose_profile 出草稿（合并同类项、压缩表述、不删事实、不改来源、缺省分类=不动）；不要直接调用 custom_learning_update_profile，等用户在右侧「知识地图」确认。',
+  '',
+  '## 预算',
+  'render 的 budget 默认 standard；块数上限：lean——sections≤4、storySteps≤2、principlesTable/decisions/glossary 必须为空；standard——sections≤6、storySteps≤3、principlesTable 与 decisions 不能同时非空、glossary≤5；deep——sections≤10、glossary≤10。默认生成完整 content；只有用户明确要求“按需展开/省 token 版”时才只给 sections 的 id、title、summary（≤60 字）。分支默认 ≤5 块、不带 principlesTable/decisions/glossary 三张附加表。',
+  '',
+  '## 画像读取',
+  '主课开始时读一次画像即可；分支、术语点查、复述、模块展开都不重复读；可按当前项目传 topic 过滤，limit 控制每类条数（默认 20，范围 1–50）。',
+  '',
+  '## 聊天框回复原则',
+  '调用 custom_learning_render 后，聊天框只用 2~3 句话精简引导，不要把整篇课程在聊天框里重复刷两遍。提醒用户如果右侧还没打开，可点右侧栏「+」→「定制化学习」。',
+].join('\n');
+
+export const OK_OUTPUT = {
+  schema: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['ok', 'text'],
+    properties: {
+      ok: { type: 'boolean' },
+      text: { type: 'string' },
+    },
+  },
+  render: (_args, value) => [{ type: 'text', text: String(value?.text ?? '') }],
+};
+
+// ---- 共享参数 schema ----
+// 工具定义里的 schema 用 str/obj/arr 简写；结构同名共享常量复用，实际 JSON schema 与展开写完全一致。
+// 规则性文字集中在 SKILL_BODY，不在这里重复。
+const str = { type: 'string' };
+const obj = (properties, required) => (required ? { type: 'object', properties, required } : { type: 'object', properties });
+const arr = (items) => ({ type: 'array', items });
+const VSTEP = obj({ id: str, nodeLabel: str, nodeDetail: str, connectorLabel: str, caption: str, highlight: { type: 'boolean' } }, ['id', 'nodeLabel', 'caption']);
+const FILE_LINK = obj({ label: str, uri: str }, ['label', 'uri']);
+const SECTION = obj({
+  id: str, title: str, badge: str, content: str,
+  summary: { type: 'string', description: '无 content 时的占位，≤60 字' },
+  analogy: str, visualSteps: arr(VSTEP), keyPoints: arr(str), fileLinks: arr(FILE_LINK),
+}, ['id', 'title']);
+const SKILL_ITEM = obj({ domain: str, level: str, notes: str }, ['domain', 'level']);
+const PROJECT_ITEM = obj({ name: str, detail: str }, ['name']);
+const SOURCE_ITEM = obj({ date: str, type: str, title: str, takeaways: str }, ['type', 'title']);
+const MASTERED_ITEM = obj({ date: str, domain: str, concept: str, intuition: str }, ['domain', 'concept', 'intuition']);
+const PITCH = obj({
+  painPoint: str, whatItDoes: str, ctaLabel: str,
+  highlights: arr(obj({ icon: str, title: str, desc: str }, ['title', 'desc'])),
+}, ['painPoint', 'whatItDoes', 'highlights']);
+const OVERVIEW = obj({
+  oneLiner: str, visualSteps: arr(VSTEP), storySteps: arr(str), firstPrinciples: arr(str),
+}, ['oneLiner']);
+const PRINCIPLE_ITEM = obj({ principle: str, application: str }, ['principle', 'application']);
+const DECISION_ITEM = obj({ title: str, chosen: str, alternative: str, tradeOff: str }, ['title', 'chosen', 'alternative', 'tradeOff']);
+const GLOSSARY_ITEM = obj({ term: str, intuition: str, whyNeeded: str, whereUsed: str }, ['term', 'intuition', 'whyNeeded', 'whereUsed']);
+// 复述双图的节点：用户模型 required=['label']，完整模型 required=['label','status']。
+const modelNode = (statuses, requireStatus) =>
+  obj({ label: str, detail: str, status: { type: 'string', enum: statuses } }, requireStatus ? ['label', 'status'] : ['label']);
+
+function sendJson(res, status, data) {
+  const body = JSON.stringify(data);
+  res.writeHead(status, {
+    'content-type': 'application/json; charset=utf-8',
+    'cache-control': 'no-store',
+  });
+  res.end(body);
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    req.on('data', (chunk) => chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk))));
+    req.on('end', () => {
+      const raw = Buffer.concat(chunks).toString('utf8').trim();
+      if (!raw) return resolve({});
+      try {
+        resolve(JSON.parse(raw));
+      } catch (err) {
+        reject(new Error('请求体不是合法 JSON'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function sessionIdOf(exec) {
+  try {
+    if (!exec) return null;
+    if (typeof exec.agent?.id === 'string' && exec.agent.id) return exec.agent.id;
+    if (typeof exec.sessionId === 'string' && exec.sessionId) return exec.sessionId;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function headerEntry(headers, name) {
+  if (!headers) return { present: false, value: '' };
+  let raw;
+  if (Object.prototype.hasOwnProperty.call(headers, name)) raw = headers[name];
+  else {
+    const key = Object.keys(headers).find((k) => k.toLowerCase() === name);
+    if (key !== undefined) raw = headers[key];
+  }
+  if (raw == null) return { present: false, value: '' };
+  const value = Array.isArray(raw) ? raw.join(',') : String(raw);
+  return { present: true, value: value.trim() };
+}
+
+/**
+ * 来源/内容校验（CONTRACT §3.4）。纯函数，便于单元测试与复用。
+ * - 所有非 GET：content-type 必须以 application/json 开头（允许 ; charset=），否则 415；
+ *   sec-fetch-site 存在且不等于 same-origin → 403；origin 存在时其 host 必须等于 Host，否则 403。
+ * - GET /events：sec-fetch-site 存在且为 cross-site → 403。
+ * - 无这些头的 curl/测试请求放行。
+ */
+export function checkRequestSource(req, { route = '' } = {}) {
+  const method = String(req?.method || 'GET').toUpperCase();
+  const headers = req?.headers || {};
+
+  if (method === 'GET') {
+    const fetchSite = headerEntry(headers, 'sec-fetch-site');
+    if (route === '/events' && fetchSite.present && fetchSite.value.toLowerCase() === 'cross-site') {
+      return { ok: false, status: 403, error: 'cross-site 请求被拒绝' };
+    }
+    return { ok: true };
+  }
+
+  const contentType = headerEntry(headers, 'content-type').value;
+  if (!/^application\/json(?:\s*;|$)/i.test(contentType)) {
+    return { ok: false, status: 415, error: 'content-type 必须是 application/json' };
+  }
+
+  const fetchSite = headerEntry(headers, 'sec-fetch-site');
+  if (fetchSite.present && fetchSite.value.toLowerCase() !== 'same-origin') {
+    return { ok: false, status: 403, error: 'sec-fetch-site 必须是 same-origin' };
+  }
+
+  const origin = headerEntry(headers, 'origin');
+  if (origin.present) {
+    let originHost = '';
+    try {
+      originHost = new URL(origin.value).host.toLowerCase();
+    } catch {
+      originHost = '';
+    }
+    const reqHost = headerEntry(headers, 'host').value.toLowerCase();
+    if (!originHost || !reqHost || originHost !== reqHost) {
+      return { ok: false, status: 403, error: 'origin 与 host 不一致' };
+    }
+  }
+
+  return { ok: true };
+}
+
+function isConflictError(err) {
+  return err?.code === 'CONFLICT' || err?.message === 'CONFLICT';
+}
+
+function parseLimit(value) {
+  if (value == null || value === '') return 20;
+  const n = Number(value);
+  if (!Number.isFinite(n)) return 20;
+  return Math.min(50, Math.max(1, Math.trunc(n)));
+}
+
+const PROFILE_CATEGORIES = ['skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history'];
+
+async function buildProfileReadPayload(store, args = {}) {
+  const state = typeof store.buildState === 'function' ? await store.buildState() : null;
+  const profile = state?.profile || (await store.readProfile());
+  const stats = state?.profileStats || null;
+
+  const limit = parseLimit(args.limit);
+  const topic = typeof args.topic === 'string' ? normalizeText(args.topic).toLowerCase() : '';
+
+  const counts = {};
+  const archiveCounts = {};
+  const truncated = {};
+  const lists = {};
+
+  const statCounts = stats?.counts || null;
+  for (const cat of PROFILE_CATEGORIES) {
+    const full = Array.isArray(profile?.[cat]) ? profile[cat] : [];
+    // 优先用 store.profileStats.counts（与 archiveCounts 同一来源），缺失时按数组长度兜底。
+    const statCount = statCounts && Number.isFinite(Number(statCounts[cat])) ? Number(statCounts[cat]) : null;
+    counts[cat] = statCount == null ? full.length : statCount;
+    archiveCounts[cat] = Number(stats?.archiveCounts?.[cat] || 0);
+    const filtered = topic
+      ? full.filter((item) => normalizeText(JSON.stringify(item)).toLowerCase().includes(topic))
+      : full;
+    truncated[cat] = filtered.length > limit;
+    lists[cat] = filtered.slice(0, limit);
+  }
+
+  return {
+    defaultDepth: profile?.defaultDepth ?? '',
+    defaultStepMode: profile?.defaultStepMode ?? '',
+    counts,
+    archiveCounts,
+    skills: lists.skills,
+    projects: lists.projects,
+    sources: lists.sources,
+    mastered: lists.mastered,
+    weaknesses: lists.weaknesses,
+    history: lists.history,
+    truncated,
+    archiveFile: store.archivePath || null,
+  };
+}
+
+// CONTRACT §3.1：'…基础文案…' + warnings.join('；')；无 warning 时保持基础文案不变。
+function appendWarnings(base, warnings) {
+  const list = Array.isArray(warnings) ? warnings.filter((w) => w != null && String(w).trim()) : [];
+  return base + list.join('；');
+}
+
+/**
+ * 导出 8 个工具定义，便于单测直接调用 execute；apply() 会用同一个工厂注册。
+ */
+export function buildTools({ store, broadcastUpdate = () => {}, onSession = () => {} } = {}) {
+  if (!store) throw new Error('buildTools requires store');
+  const noteSession = (exec) => {
+    const sid = sessionIdOf(exec);
+    if (sid) onSession(sid);
+  };
+  // 工具定义校验器：真正注册由 apply() 里的 ctx.tools.register 完成。
+  const register = (def) => {
+    if (!def || typeof def.name !== 'string' || !def.output) throw new Error('invalid tool definition');
+    return def;
+  };
+
+  return [
+    register({
+      name: 'custom_learning_render',
+      description: '把课程或分支精讲推送到右侧「定制化学习」阅读器。主课必传 pitch（零术语客户推介页）+ overview + sections；分支必传 parentLessonId、branchAnchorQuote；规则见 skill。',
+      parameters: {
+        type: 'object',
+        properties: {
+          lessonId: str, parentLessonId: str, branchAnchorQuote: str, branchAnchorSection: str,
+          title: str, projectType: str,
+          depth: { type: 'string', enum: ['L1', 'L2', 'L3', 'L4'] },
+          circledPromptSummary: str,
+          budget: { type: 'string', enum: ['lean', 'standard', 'deep'], description: '内容预算，默认 standard' },
+          pitch: PITCH,
+          overview: OVERVIEW,
+          sections: arr(SECTION),
+          principlesTable: arr(PRINCIPLE_ITEM),
+          decisions: arr(DECISION_ITEM),
+          glossary: arr(GLOSSARY_ITEM),
+        },
+        required: ['title'],
+      },
+      output: OK_OUTPUT,
+      execute: async (args, exec) => {
+        noteSession(exec);
+        const result = await store.saveLesson(args || {});
+        const lesson = result?.lesson || result;
+        const warnings = Array.isArray(result?.warnings) ? result.warnings : [];
+        broadcastUpdate(lesson.lessonId);
+        const base = lesson.parentLessonId
+          ? `已在右侧「定制化学习」打开分支精讲：《${lesson.title}》（lessonId: ${lesson.lessonId}，父课程: ${lesson.parentLessonId}）。`
+          : `已在右侧「定制化学习」打开课程：《${lesson.title}》（lessonId: ${lesson.lessonId}，默认逐块精读）。若面板未展开，请点右侧栏「+」→「定制化学习」。`;
+        return { ok: true, text: warnings.length ? `${base}\n提示：${warnings.join('；')}` : base };
+      },
+    }),
+    register({
+      name: 'custom_learning_quick_note',
+      description: '在当前课程页面原地贴一条 1~3 句的直白「⚡ 一句话秒懂」批注，不打断阅读主线。',
+      parameters: {
+        type: 'object',
+        properties: { lessonId: str, sectionId: str, sectionTitle: str, quote: str, answer: str },
+        required: ['lessonId', 'sectionId', 'quote', 'answer'],
+      },
+      output: OK_OUTPUT,
+      execute: async (args, exec) => {
+        noteSession(exec);
+        const { entry } = await store.addQuickNote(args);
+        broadcastUpdate(args.lessonId);
+        return { ok: true, text: `已原地贴上秒懂批注：「${entry.quote.slice(0, 24)}」` };
+      },
+    }),
+    register({
+      name: 'custom_learning_restate',
+      description: '记录费曼复述诊断与「你的认知模型 vs 完整真实模型」双图对比，渲染在原模块内。',
+      parameters: {
+        type: 'object',
+        properties: {
+          lessonId: str, sectionId: str, sectionTitle: str, userRestatement: str,
+          verdict: { type: 'string', enum: ['mastered', 'partial', 'needs_review'] },
+          whatIsRight: arr(str), whatIsMissing: arr(str),
+          userModelNodes: arr(modelNode(['correct', 'partial'], false)),
+          completeModelNodes: arr(modelNode(['covered', 'missing'], true)),
+          suggestedConcept: obj({ domain: str, concept: str, intuition: str }, ['domain', 'concept', 'intuition']),
+        },
+        required: ['lessonId', 'sectionId', 'userRestatement', 'verdict', 'whatIsRight', 'whatIsMissing', 'userModelNodes', 'completeModelNodes'],
+      },
+      output: OK_OUTPUT,
+      execute: async (args, exec) => {
+        noteSession(exec);
+        await store.recordRestateFeedback(args);
+        broadcastUpdate(args.lessonId);
+        return { ok: true, text: `已将复述诊断与双图对比渲染到「${args.sectionTitle || args.sectionId}」（判定：${args.verdict}）。` };
+      },
+    }),
+    register({
+      name: 'custom_learning_read_profile',
+      description: '读取真实知识地图，返回精简 JSON（topic 过滤、limit 截断，默认 20，1–50）。',
+      parameters: { type: 'object', properties: { topic: str, limit: { type: 'number' } } },
+      output: OK_OUTPUT,
+      execute: async (args, exec) => {
+        noteSession(exec);
+        const payload = await buildProfileReadPayload(store, args || {});
+        return { ok: true, text: JSON.stringify(payload) };
+      },
+    }),
+    register({
+      name: 'custom_learning_update_profile',
+      description: '仅在用户确认后，增量合并或整类替换更新个人知识地图；replace* 先存快照。',
+      parameters: {
+        type: 'object',
+        properties: {
+          defaultDepth: str,
+          defaultStepMode: { type: 'string', enum: ['step', 'expand'] },
+          addSkill: SKILL_ITEM, removeSkillDomain: str, replaceSkills: arr(SKILL_ITEM),
+          addProject: PROJECT_ITEM, removeProjectName: str, replaceProjects: arr(PROJECT_ITEM),
+          addSource: SOURCE_ITEM, removeSourceTitle: str, replaceSources: arr(SOURCE_ITEM),
+          addMastered: MASTERED_ITEM, removeMasteredConcept: str, replaceMastered: arr(MASTERED_ITEM),
+          addWeakness: str, removeWeakness: str,
+        },
+      },
+      output: OK_OUTPUT,
+      execute: async (args, exec) => {
+        noteSession(exec);
+        await store.updateProfile(args || {});
+        broadcastUpdate();
+        return { ok: true, text: `已安全更新个人知识地图：${store.profilePath}` };
+      },
+    }),
+    register({
+      name: 'custom_learning_explain_terms',
+      description: '把阅读器查词的语境解释写回为可点击术语卡，一次 1–5 个词。',
+      parameters: {
+        type: 'object',
+        properties: {
+          lessonId: str,
+          items: {
+            type: 'array', minItems: 1, maxItems: 5,
+            description: 'sectionId 或 parentId 二选一',
+            items: obj({ term: str, answer: str, context: str, sectionId: str, parentId: str }, ['term', 'answer']),
+          },
+        },
+        required: ['lessonId', 'items'],
+      },
+      output: OK_OUTPUT,
+      execute: async (args, exec) => {
+        noteSession(exec);
+        try {
+          const result = await store.upsertTermNotes(args.lessonId, args.items);
+          broadcastUpdate(args.lessonId);
+          const added = Number(result?.added || 0);
+          const updated = Number(result?.updated || 0);
+          const warnings = Array.isArray(result?.warnings) ? result.warnings : [];
+          return { ok: true, text: appendWarnings(`已保存术语卡 ${added} 张（更新 ${updated}）`, warnings) };
+        } catch (err) {
+          return { ok: false, text: `保存术语卡失败：${err?.message || String(err)}` };
+        }
+      },
+    }),
+    register({
+      name: 'custom_learning_update_section',
+      description: '把某一模块按需展开/更新并写回阅读器（只动这一块）。',
+      parameters: {
+        type: 'object',
+        properties: { lessonId: str, section: { ...SECTION, required: ['id', 'title', 'content'] } },
+        required: ['lessonId', 'section'],
+      },
+      output: OK_OUTPUT,
+      execute: async (args, exec) => {
+        noteSession(exec);
+        try {
+          const result = await store.updateSection(args.lessonId, args.section);
+          broadcastUpdate(args.lessonId);
+          const sectionId = args.section?.id;
+          const stored = Array.isArray(result?.lesson?.sections)
+            ? result.lesson.sections.find((s) => s.id === sectionId)
+            : null;
+          const title = stored?.title || args.section?.title || sectionId || '';
+          const warnings = Array.isArray(result?.warnings) ? result.warnings : [];
+          return { ok: true, text: appendWarnings(`已更新模块「${title}」`, warnings) };
+        } catch (err) {
+          return { ok: false, text: `更新模块失败：${err?.message || String(err)}` };
+        }
+      },
+    }),
+    register({
+      name: 'custom_learning_propose_profile',
+      description: '生成「知识地图精简草稿」供用户在右侧审核；只写草稿，不改档案。',
+      parameters: {
+        type: 'object',
+        properties: {
+          summary: str,
+          skills: arr(SKILL_ITEM), projects: arr(PROJECT_ITEM), sources: arr(SOURCE_ITEM),
+          mastered: arr(MASTERED_ITEM), weaknesses: arr(str),
+        },
+      },
+      output: OK_OUTPUT,
+      execute: async (args, exec) => {
+        noteSession(exec);
+        try {
+          await store.saveProfileDraft(args || {});
+          broadcastUpdate();
+          return { ok: true, text: '已生成画像精简草稿，请在右侧「知识地图」预览并确认。' };
+        } catch (err) {
+          return { ok: false, text: `生成画像草稿失败：${err?.message || String(err)}` };
+        }
+      },
+    }),
+  ];
+}
+
+// ---- 查词直连快路径：不经过主会话、不带会话历史，只用最小 prompt 调模型的低推理档 ----
+
+export function pickLowestReasoningEffort(info) {
+  const efforts = Array.isArray(info?.reasoning?.efforts) ? info.reasoning.efforts : [];
+  if (!efforts.length) return undefined;
+  const rank = (e) => {
+    const id = String(e?.id ?? '').trim();
+    const s = `${id} ${String(e?.name ?? '')} ${String(e?.description ?? '')}`;
+    if (/^(off|none|disabled|no)$/i.test(id)) return 0;
+    if (/(off|none|disabled|no[\s_-]?think|关闭|不思考|minimal|最低)/i.test(s)) return 1;
+    if (/(low|低)/i.test(s)) return 2;
+    if (/(medium|中)/i.test(s)) return 3;
+    if (/(high|高)/i.test(s)) return 4;
+    if (/(max|最高|极)/i.test(s)) return 5;
+    return 3;
+  };
+  const sorted = efforts.slice().sort((a, b) => rank(a) - rank(b));
+  const id = sorted[0]?.id;
+  return id == null || id === '' ? undefined : id;
+}
+
+export function buildExplainPrompt(items) {
+  const lines = items.map((it, i) => `${i + 1}. 词：${it.term}\n   语境：${it.context || '（无）'}`).join('\n');
+  return {
+    system:
+      '你是一个阅读器里的查词助手。只根据给出的语境，用 1–3 句直白中文解释“词”在语境里的意思，总长不超过 120 字；不重讲课程，不硬套类比，不用列表，不写“答：”。只输出 JSON 数组，不要 markdown 代码块或其它文字，格式：[{"term":"原词","answer":"解释"}]',
+    user: `请解释下面 ${items.length} 个词：\n${lines}`,
+  };
+}
+
+function cleanExplainAnswer(raw) {
+  return String(raw == null ? '' : raw)
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^(答[:：]|解释[:：]|意思[:：])\s*/, '')
+    .replace(/^["'“”]+|["'“”]+$/g, '')
+    .trim()
+    .slice(0, 200);
+}
+
+export function parseExplainAnswers(raw, items) {
+  let s = String(raw == null ? '' : raw).trim();
+  if (!s) return null;
+  s = s.replace(/^```(?:json|JSON)?\s*/, '').replace(/```\s*$/, '').trim();
+  const tryParse = (candidate) => {
+    try {
+      const v = JSON.parse(candidate);
+      if (Array.isArray(v)) return v;
+      if (v && Array.isArray(v.answers)) return v.answers;
+      if (v && Array.isArray(v.items)) return v.items;
+      return null;
+    } catch {
+      return null;
+    }
+  };
+  let arr = tryParse(s);
+  if (!arr) {
+    const a = s.indexOf('[');
+    const b = s.lastIndexOf(']');
+    if (a >= 0 && b > a) arr = tryParse(s.slice(a, b + 1));
+  }
+  if (arr) {
+    const byTerm = new Map();
+    for (const e of arr) {
+      if (!e || typeof e !== 'object') continue;
+      const t = normalizeTerm(e.term ?? e.word ?? '');
+      const ans = cleanExplainAnswer(e.answer ?? e.explain ?? e.a ?? '');
+      if (t && ans) byTerm.set(t, ans);
+    }
+    const out = items.map((it, i) => {
+      const hit = byTerm.get(normalizeTerm(it.term));
+      if (hit) return hit;
+      const e = arr[i];
+      if (e && typeof e === 'object' && typeof e.answer === 'string') return cleanExplainAnswer(e.answer);
+      return '';
+    });
+    if (out.every((a) => a)) return out;
+    return null;
+  }
+  // 单个词时允许模型直接回一段话
+  if (items.length === 1) {
+    const one = cleanExplainAnswer(s);
+    if (one) return [one];
+  }
+  return null;
+}
+
+export function validateExplainBody(body) {
+  const lessonId = typeof body?.lessonId === 'string' ? body.lessonId.trim() : '';
+  const rawItems = Array.isArray(body?.items) ? body.items : null;
+  if (!lessonId) return { ok: false, error: '缺少 lessonId' };
+  if (!rawItems || rawItems.length < 1 || rawItems.length > 5) return { ok: false, error: 'items 必须是 1–5 个词' };
+  const items = [];
+  for (const it of rawItems) {
+    if (!it || typeof it !== 'object' || Array.isArray(it)) return { ok: false, error: 'items 项格式不正确' };
+    const term = String(it.term ?? '').replace(/\s+/g, ' ').trim();
+    if (!term || term.length > 40) return { ok: false, error: 'term 必须是 1–40 字' };
+    const context = String(it.context ?? '').replace(/\s+/g, ' ').trim().slice(0, 160);
+    const parentId = typeof it.parentId === 'string' ? it.parentId.trim() : '';
+    const sectionId = typeof it.sectionId === 'string' ? it.sectionId.trim() : '';
+    if (!parentId && !sectionId) return { ok: false, error: '每项需要 sectionId 或 parentId' };
+    items.push(parentId ? { term, context, parentId } : { term, context, sectionId });
+  }
+  return { ok: true, lessonId, items };
+}
+
+/**
+ * 构造 HTTP handler（可脱离 DSH 服务器单测）。apply() 会把它注册到 webServer 的
+ * /api/custom-learning 前缀路由上。
+ */
+export function createHttpHandler({
+  store,
+  broadcastUpdate = () => {},
+  deliverToSession = async () => ({ ok: false, error: '未检测到活跃对话会话' }),
+  explainWithLlm = null,
+  getFastExplainInfo = null,
+  getRevision = () => 0,
+  getLastSessionId = () => null,
+  sseClients = new Set(),
+  version = VERSION,
+} = {}) {
+  if (!store) throw new Error('createHttpHandler requires store');
+
+  async function dispatch(req, res) {
+    const url = new URL(req.url, 'http://127.0.0.1');
+    const route = url.pathname.replace(/^\/api\/custom-learning/, '') || '/';
+    const method = String(req.method || 'GET').toUpperCase();
+
+    const guard = checkRequestSource(req, { route });
+    if (!guard.ok) return sendJson(res, guard.status, { ok: false, error: guard.error });
+
+    if (method === 'GET' && route === '/diagnostics') {
+      return sendJson(res, 200, {
+        ok: true,
+        plugin: name,
+        version,
+        revision: getRevision(),
+        lastSessionId: getLastSessionId(),
+        profilePath: store.profilePath,
+        dataDir: store.dataDir,
+        sseClients: sseClients.size,
+        ...(typeof getFastExplainInfo === 'function' ? { fastExplain: getFastExplainInfo() } : {}),
+      });
+    }
+
+    if (method === 'GET' && route === '/state') {
+      const lessonId = url.searchParams.get('lessonId') || undefined;
+      const state = await store.buildState(lessonId);
+      if (state?.autoCompacted) broadcastUpdate();
+      return sendJson(res, 200, { ok: true, revision: getRevision(), ...state });
+    }
+
+    if (method === 'GET' && route === '/events') {
+      res.writeHead(200, {
+        'content-type': 'text/event-stream; charset=utf-8',
+        'cache-control': 'no-cache, no-transform',
+        connection: 'keep-alive',
+      });
+      res.write(`data: ${JSON.stringify({ revision: getRevision(), hello: true })}\n\n`);
+      sseClients.add(res);
+      const timer = setInterval(() => {
+        try {
+          res.write(': ping\n\n');
+        } catch {
+          clearInterval(timer);
+          sseClients.delete(res);
+        }
+      }, 25000);
+      if (typeof timer.unref === 'function') timer.unref();
+      const cleanup = () => {
+        clearInterval(timer);
+        sseClients.delete(res);
+      };
+      req.on('close', cleanup);
+      req.on('error', cleanup);
+      return;
+    }
+
+    if (method === 'POST' && route === '/highlights') {
+      const body = await readBody(req);
+      const result = await store.saveHighlights({ lessonId: body.lessonId, highlights: body.highlights });
+      return sendJson(res, 200, result);
+    }
+
+    if (method === 'POST' && route === '/profile') {
+      const body = await readBody(req);
+      const result = await store.updateProfile(body);
+      broadcastUpdate();
+      return sendJson(res, 200, result);
+    }
+
+    if (method === 'POST' && route === '/export') {
+      const body = await readBody(req);
+      const result = await store.exportNote(body.lessonId);
+      return sendJson(res, 200, result);
+    }
+
+    if (method === 'POST' && route === '/delete-lesson') {
+      const body = await readBody(req);
+      const result = await store.deleteLesson(body.lessonId);
+      const trashId = result?.trashId ?? null;
+      const state = await store.buildState();
+      broadcastUpdate();
+      return sendJson(res, 200, { ok: true, trashId, ...state });
+    }
+
+    if (method === 'POST' && route === '/restore-lesson') {
+      const body = await readBody(req);
+      await store.restoreLesson(body.trashId);
+      const state = await store.buildState();
+      broadcastUpdate();
+      return sendJson(res, 200, { ok: true, ...state });
+    }
+
+    if (method === 'POST' && route === '/profile/compact') {
+      const body = await readBody(req);
+      if (body.mode === 'apply') {
+        const result = await store.compactProfile({ mode: 'apply', hash: body.hash, reason: 'manual' });
+        broadcastUpdate();
+        return sendJson(res, 200, { ok: true, ...result });
+      }
+      const result = await store.compactProfile({ mode: 'preview', reason: 'manual' });
+      return sendJson(res, 200, { ok: true, ...result });
+    }
+
+    if (method === 'POST' && route === '/profile/restore-snapshot') {
+      const body = await readBody(req);
+      const result = await store.restoreSnapshot(body.snapshot);
+      const state = await store.buildState();
+      broadcastUpdate();
+      return sendJson(res, 200, { ok: true, ...result, ...state });
+    }
+
+    if (method === 'POST' && route === '/profile/draft/apply') {
+      await store.applyProfileDraft();
+      const state = await store.buildState();
+      broadcastUpdate();
+      return sendJson(res, 200, { ok: true, ...state });
+    }
+
+    if (method === 'POST' && route === '/profile/draft/discard') {
+      await store.discardProfileDraft();
+      const state = await store.buildState();
+      broadcastUpdate();
+      return sendJson(res, 200, { ok: true, ...state });
+    }
+
+    if (method === 'POST' && route === '/settings') {
+      const body = await readBody(req);
+      const settings = await store.updateSettings(body || {});
+      broadcastUpdate();
+      return sendJson(res, 200, { ok: true, settings });
+    }
+
+    if (method === 'POST' && route === '/explain') {
+      // 查词快路径：插件服务端直接调模型（不带会话历史、低推理档），成功即写卡；失败返回 fallback 让客户端走原对话路径。
+      const started = Date.now();
+      const body = await readBody(req);
+      const valid = validateExplainBody(body);
+      if (!valid.ok) return sendJson(res, 200, { ok: false, fallback: true, error: valid.error });
+      if (typeof explainWithLlm !== 'function') {
+        return sendJson(res, 200, { ok: false, fallback: true, error: '快路径未启用' });
+      }
+      let result;
+      try {
+        result = await explainWithLlm(valid.items);
+      } catch (err) {
+        result = { ok: false, fallback: true, error: err?.message || String(err) };
+      }
+      if (!result || result.ok !== true || !Array.isArray(result.answers) || result.answers.length !== valid.items.length) {
+        return sendJson(res, 200, { ok: false, fallback: true, error: result?.error || '快路径无结果' });
+      }
+      const noteItems = valid.items.map((it, i) => ({
+        term: it.term,
+        answer: String(result.answers[i] ?? ''),
+        context: it.context,
+        ...(it.parentId ? { parentId: it.parentId } : { sectionId: it.sectionId }),
+      }));
+      if (noteItems.some((n) => !cleanExplainAnswer(n.answer))) {
+        return sendJson(res, 200, { ok: false, fallback: true, error: '快路径返回空答案' });
+      }
+      const saved = await store.upsertTermNotes(valid.lessonId, noteItems);
+      const changed = Number(saved?.added || 0) + Number(saved?.updated || 0);
+      if (!changed) {
+        const warnings = Array.isArray(saved?.warnings) ? saved.warnings : [];
+        return sendJson(res, 200, { ok: false, fallback: true, error: warnings.join('；') || '术语卡未保存' });
+      }
+      broadcastUpdate(valid.lessonId);
+      return sendJson(res, 200, {
+        ok: true,
+        added: saved.added,
+        updated: saved.updated,
+        skipped: saved.skipped || 0,
+        warnings: saved.warnings || [],
+        answers: noteItems.map((n) => cleanExplainAnswer(n.answer)),
+        ms: Date.now() - started,
+      });
+    }
+
+    if (method === 'POST' && route === '/send-message') {
+      const body = await readBody(req);
+      const result = await deliverToSession(body.sessionId, body.text);
+      return sendJson(res, 200, result);
+    }
+
+    return sendJson(res, 404, { ok: false, error: `unknown route: ${method} ${route}` });
+  }
+
+  return async function handler(req, res) {
+    try {
+      return await dispatch(req, res);
+    } catch (err) {
+      if (isConflictError(err)) {
+        return sendJson(res, 409, { ok: false, error: 'CONFLICT', message: CONFLICT_MESSAGE });
+      }
+      return sendJson(res, 500, { ok: false, error: err?.message || String(err) });
+    }
+  };
+}
+
+export function apply(root, config = {}) {
+  const store = createStore({
+    dataDir: config?.dataDir,
+    profilePath: config?.profilePath,
+    notesDir: config?.notesDir,
+  });
+
+  let revision = 0;
+  let lastSessionId = null;
+  const sseClients = new Set();
+
+  function broadcastUpdate(lessonId = null) {
+    revision += 1;
+    const payload = `data: ${JSON.stringify({ revision, lessonId, at: Date.now() })}\n\n`;
+    for (const res of sseClients) {
+      try {
+        res.write(payload);
+      } catch {
+        sseClients.delete(res);
+      }
+    }
+  }
+
+  async function deliverToSession(sessionId, text) {
+    const sid = sessionId || lastSessionId;
+    if (!text || !String(text).trim()) return { ok: false, error: '消息内容为空' };
+    const content = [{ type: 'text', text: String(text) }];
+
+    if (sid) {
+      try {
+        const agent = root.get?.('agents')?.get?.(sid);
+        if (typeof agent?.followup === 'function') {
+          agent.followup({
+            id: randomUUID(),
+            role: 'user',
+            content,
+            source: { kind: 'plugin:' + name },
+          });
+          return { ok: true, mode: 'followup', sessionId: sid };
+        }
+      } catch {
+        // fall through to sessionController
+      }
+
+      try {
+        const controller = root.get?.('sessionController');
+        if (typeof controller?.prompt === 'function') {
+          await controller.prompt(
+            { requestId: randomUUID(), sessionId: sid, mode: 'queue', content },
+            new AbortController().signal
+          );
+          return { ok: true, mode: 'prompt', sessionId: sid };
+        }
+      } catch (err) {
+        return { ok: false, error: '自动发送到对话失败：' + (err?.message || String(err)) };
+      }
+    }
+
+    return { ok: false, error: '未检测到活跃对话会话（请先在左侧发一句消息或手动粘贴发送）' };
+  }
+
+  // 查词直连：用 DSH 的 llm 服务调当前模型的最低推理档，只带“词 + 语境”的极短 prompt，不经过主会话、不写入历史。
+  const explainEffortCache = new Map();
+
+  function resolveModelSelection() {
+    try {
+      const svc = root.get?.('agentDefaultModel');
+      if (!svc || typeof svc.currentSelection !== 'function') return null;
+      const sel = svc.currentSelection();
+      if (!sel || typeof sel.provider !== 'string' || typeof sel.model !== 'string') return null;
+      if (!sel.provider || !sel.model) return null;
+      return sel;
+    } catch {
+      return null;
+    }
+  }
+
+  async function explainFast(items) {
+    try {
+      const llm = root.get?.('llm');
+      if (!llm || typeof llm.stream !== 'function') return { ok: false, error: 'llm 服务不可用（请重启 DSH 后重试）' };
+      const sel = resolveModelSelection();
+      if (!sel) return { ok: false, error: '没有可用的默认模型选择' };
+      let effort = explainEffortCache.get(sel.provider + '|' + sel.model);
+      if (effort === undefined) {
+        effort = null;
+        try {
+          const info = await llm.resolveModelInfo(sel.provider, sel.model);
+          effort = pickLowestReasoningEffort(info) || null;
+        } catch {
+          effort = null;
+        }
+        explainEffortCache.set(sel.provider + '|' + sel.model, effort);
+      }
+      const { system, user } = buildExplainPrompt(items);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      if (typeof timer.unref === 'function') timer.unref();
+      let streamed = '';
+      let ended = '';
+      let finished = null;
+      try {
+        const options = {
+          provider: sel.provider,
+          model: sel.model,
+          system,
+          messages: [{ role: 'user', content: [{ type: 'text', text: user }] }],
+          maxTokens: 420,
+          temperature: 0.2,
+          signal: controller.signal,
+          purpose: 'custom-learning-explain',
+        };
+        if (effort) options.reasoningEffort = effort;
+        for await (const chunk of llm.stream(options)) {
+          if (!chunk) continue;
+          if (chunk.type === 'text-delta') streamed += String(chunk.text || '');
+          else if (chunk.type === 'block-end' && chunk.block && chunk.block.type === 'text') ended += String(chunk.block.text || '');
+          else if (chunk.type === 'finish') finished = chunk.reason || null;
+        }
+      } catch (err) {
+        return { ok: false, error: err?.name === 'AbortError' ? '查词超时' : (err?.message || String(err)) };
+      } finally {
+        clearTimeout(timer);
+      }
+      if (finished && finished.kind && finished.kind !== 'stop' && finished.kind !== 'max-tokens') {
+        return { ok: false, error: '模型未正常结束：' + finished.kind };
+      }
+      const raw = (streamed && streamed.trim()) ? streamed : ended;
+      const answers = parseExplainAnswers(raw, items);
+      if (!answers) return { ok: false, error: '无法解析模型输出' };
+      return { ok: true, answers };
+    } catch (err) {
+      return { ok: false, error: err?.message || String(err) };
+    }
+  }
+
+  function fastExplainInfo() {
+    try {
+      const llm = root.get?.('llm');
+      const sel = resolveModelSelection();
+      return {
+        available: !!(llm && typeof llm.stream === 'function' && sel),
+        provider: sel?.provider || null,
+        model: sel?.model || null,
+        effort: sel ? (explainEffortCache.get(sel.provider + '|' + sel.model) ?? null) : null,
+      };
+    } catch {
+      return { available: false };
+    }
+  }
+
+  // 1) Register AI Tools
+  root.inject(['tools'], (ctx) => {
+    const register = (def) => ctx.effect(() => ctx.tools.register(def), `dsh-custom-learning: ${def.name}`);
+    for (const def of buildTools({ store, broadcastUpdate, onSession: (sid) => { lastSessionId = sid; } })) {
+      register(def);
+    }
+  });
+
+  // 2) Register Built-in Skill
+  root.inject(['skills'], (ctx) => {
+    try {
+      ctx.effect(() =>
+        ctx.skills.register({
+          name: 'custom-learning',
+          description: '通用多领域 AI 项目拆解与定制化教学：先当 30 秒客户看懂，再逐块精读、分步图解、轻重划词追问、学习树地图与费曼复述双图检验。',
+          whenToUse: '用户提到「定制化学习」、拆解当前项目、讲清原理、底层逻辑、知识地图、多途径建档，或收到来自右侧划词阅读器的秒懂/开分支/复述/展开模块/术语点查/画像精简消息时使用。',
+          content: SKILL_BODY,
+          source: 'runtime',
+          resourceBase: { kind: 'opaque', description: 'dsh-custom-learning 插件内置' },
+        }),
+        'dsh-custom-learning: custom-learning skill'
+      );
+    } catch {
+      // Optional skill registry failure must not break host plugin
+    }
+  });
+
+  // 3) Register HTTP + SSE API for the Right-Sidebar Client
+  root.inject(['webServer'], (ctx) => {
+    const server = ctx.webServer || (typeof ctx.get === 'function' ? ctx.get('webServer') : undefined);
+    if (!server || typeof server.register !== 'function') return;
+
+    const handler = createHttpHandler({
+      store,
+      broadcastUpdate,
+      deliverToSession,
+      explainWithLlm: explainFast,
+      getFastExplainInfo: fastExplainInfo,
+      getRevision: () => revision,
+      getLastSessionId: () => lastSessionId,
+      sseClients,
+    });
+
+    ctx.effect(() => {
+      const disposeRoute = server.register({
+        kind: 'prefix',
+        path: '/api/custom-learning',
+        handler: (req, res) => {
+          Promise.resolve(handler(req, res)).catch((err) => {
+            try {
+              sendJson(res, 500, { ok: false, error: err?.message || String(err) });
+            } catch {
+              // ignore already closed socket
+            }
+          });
+        },
+      });
+      return () => {
+        for (const res of sseClients) {
+          try {
+            res.end();
+          } catch {
+            // ignore
+          }
+        }
+        sseClients.clear();
+        if (typeof disposeRoute === 'function') disposeRoute();
+      };
+    }, 'dsh-custom-learning: /api/custom-learning');
+  });
+}

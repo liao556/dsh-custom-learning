@@ -340,6 +340,93 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .header-title-wrap { flex: 1 1 200px; }
 .cl-dsh-root .header-controls { margin-left: auto; }
 
+/* ===== v1.2: 开课深度 / 版本 / 分支 / 文件查看 / 画像导入导出 / 课程包 / 导出条 ===== */
+.cl-dsh-root .start-opts { max-width: 440px; margin: 0 auto 14px; padding: 10px 12px; border-radius: 10px; background: var(--bg-1); border: 1px solid var(--bd-2); text-align: left; }
+.cl-dsh-root .start-opt-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.cl-dsh-root .start-opt-label { font-size: 11.5px; font-weight: 700; color: var(--fg-2); margin-right: 2px; }
+.cl-dsh-root .start-depth-group { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.cl-dsh-root .start-depth-btn { border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-2); font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+.cl-dsh-root .start-depth-btn:hover { border-color: var(--accent); }
+.cl-dsh-root .start-depth-btn.active { border-color: var(--accent); background: var(--accent-soft); color: #14b8a6; }
+.cl-dsh-root .start-skeleton { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-2); cursor: pointer; user-select: none; }
+.cl-dsh-root .start-skeleton input { accent-color: var(--accent); }
+
+.cl-dsh-root .side-panel { margin: 8px 14px 0; padding: 10px 12px; border: 1px solid var(--bd-1); border-radius: 12px; background: var(--bg-2); flex-shrink: 0; }
+.cl-dsh-root .panel-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; font-size: 12px; }
+.cl-dsh-root .panel-head-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; }
+.cl-dsh-root .versions-list { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
+.cl-dsh-root .ver-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; padding: 7px 9px; border-radius: 8px; border: 1px solid var(--bd-2); background: var(--bg-1); font-size: 12px; }
+.cl-dsh-root .ver-row.is-current { border-color: var(--accent); background: var(--accent-soft); }
+.cl-dsh-root .ver-time { font-weight: 700; font-size: 11.5px; color: var(--fg-1); white-space: nowrap; }
+.cl-dsh-root .ver-title { min-width: 0; flex: 1 1 100px; color: var(--fg-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-dsh-root .ver-meta { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 11px; color: var(--fg-3); }
+.cl-dsh-root .ver-restore { margin-left: auto; }
+.cl-dsh-root .ver-current-tag { font-size: 10.5px; font-weight: 700; color: #14b8a6; margin-left: auto; }
+
+.cl-dsh-root .btn-mode.is-on { border-color: var(--accent); background: var(--accent-soft); color: #14b8a6; }
+.cl-dsh-root .bp-tree { max-height: 300px; overflow-y: auto; }
+.cl-dsh-root .bp-node { border-left: 2px solid var(--bd-2); padding-left: 8px; margin: 4px 0; }
+.cl-dsh-root .bp-node.is-current { border-left-color: var(--accent); }
+.cl-dsh-root .bp-node.is-current > .bp-row .bp-title { color: #14b8a6; }
+.cl-dsh-root .bp-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; padding: 3px 0; }
+.cl-dsh-root .bp-toggle { border: 1px solid var(--bd-2); background: var(--bg-1); color: var(--fg-2); width: 20px; height: 20px; line-height: 1; border-radius: 5px; cursor: pointer; font-size: 10px; flex-shrink: 0; padding: 0; }
+.cl-dsh-root .bp-toggle:hover { border-color: var(--accent); color: #14b8a6; }
+.cl-dsh-root .bp-toggle-dummy { width: 20px; flex-shrink: 0; display: inline-block; }
+.cl-dsh-root .bp-title { border: none; background: transparent; padding: 2px 4px; border-radius: 6px; color: var(--fg-1); font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: left; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: inherit; }
+.cl-dsh-root .bp-title:hover { background: var(--bg-3); color: #14b8a6; }
+.cl-dsh-root .bp-meta { font-size: 10.5px; color: var(--fg-3); background: var(--bg-3); border-radius: 999px; padding: 0 6px; }
+.cl-dsh-root .bp-count { font-size: 10px; color: var(--fg-3); }
+.cl-dsh-root .bp-anchor-row { padding: 0 0 3px 24px; }
+.cl-dsh-root .bp-anchor { border: none; background: var(--blue-soft); color: #60a5fa; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: inherit; }
+.cl-dsh-root .bp-anchor:hover { filter: brightness(1.12); }
+.cl-dsh-root .bp-children { margin-left: 10px; }
+.cl-dsh-root .sib-switch { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; }
+.cl-dsh-root .sib-btn { border: 1px solid var(--bd-2); background: var(--bg-1); color: var(--fg-2); font-size: 10.5px; padding: 1px 6px; border-radius: 6px; cursor: pointer; }
+.cl-dsh-root .sib-btn:hover:not(:disabled) { border-color: var(--accent); color: #14b8a6; }
+.cl-dsh-root .sib-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.cl-dsh-root .sib-pos { font-size: 11px; font-weight: 600; color: var(--fg-2); white-space: nowrap; }
+.cl-dsh-root .crumb-back-root { border: none; background: transparent; color: #60a5fa; font-size: 11px; font-weight: 600; cursor: pointer; padding: 1px 6px; border-radius: 6px; }
+.cl-dsh-root .crumb-back-root:hover { background: var(--blue-soft); }
+.cl-dsh-root .anchor-link { border: none; background: transparent; color: #60a5fa; font-size: inherit; font-weight: 700; cursor: pointer; padding: 0 2px; text-decoration: underline dotted; text-underline-offset: 2px; font-family: inherit; }
+.cl-dsh-root .anchor-hit { animation: cl-anchor-hit 1.6s ease; }
+@keyframes cl-anchor-hit { 0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.65); background-color: var(--blue-soft); } 35% { box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.28); background-color: var(--blue-soft); } 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); } }
+.cl-dsh-root .tree-anchor { border: none; cursor: pointer; font-family: inherit; }
+.cl-dsh-root .tree-anchor:hover { text-decoration: underline; }
+
+.cl-dsh-root .file-link-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--bd-1); background: var(--bg-1); color: #60a5fa; font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.cl-dsh-root .file-link-btn:hover { border-color: #60a5fa; background: var(--blue-soft); }
+.cl-dsh-root .file-viewer { position: absolute; inset: 0; z-index: 10040; display: flex; align-items: center; justify-content: center; padding: 14px; background: rgba(15, 23, 42, 0.48); }
+.cl-dsh-root .file-viewer-box { width: 100%; max-width: 680px; max-height: calc(100% - 24px); display: flex; flex-direction: column; border-radius: 12px; background: var(--bg-1); color: var(--fg-1); border: 1px solid var(--bd-1); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); overflow: hidden; }
+.cl-dsh-root .file-viewer-head { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--bd-2); }
+.cl-dsh-root .file-viewer-titles { min-width: 0; flex: 1; }
+.cl-dsh-root .file-viewer-title { font-size: 13px; font-weight: 700; word-break: break-word; }
+.cl-dsh-root .file-viewer-path { margin-top: 2px; font-size: 11px; color: var(--fg-3); word-break: break-all; user-select: text; }
+.cl-dsh-root .file-viewer-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.cl-dsh-root .file-viewer-pre { flex: 1; min-height: 120px; max-height: 60vh; overflow: auto; margin: 0; padding: 12px; background: var(--bg-2); font: 12px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; white-space: pre-wrap; word-break: break-word; user-select: text; }
+
+.cl-dsh-root .export-bar { position: absolute; left: 50%; bottom: 104px; transform: translateX(-50%); z-index: 85; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); padding: 8px 12px; border-radius: 10px; background: #0f172a; color: #f8fafc; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); font-size: 12px; font-weight: 600; }
+.cl-dsh-root .export-bar .undo-text { max-width: 260px; }
+.cl-dsh-root .export-bar-close { flex-shrink: 0; border: none; background: transparent; color: #cbd5e1; cursor: pointer; font-size: 15px; line-height: 1; padding: 0 2px; }
+
+.cl-dsh-root .profile-io-bar { margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--bd-2); }
+.cl-dsh-root .profile-import-preview, .cl-dsh-root .package-import-preview { border-color: rgba(37, 99, 235, 0.34); }
+.cl-dsh-root .import-mode-row { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 8px 0 4px; font-size: 12px; color: var(--fg-2); }
+.cl-dsh-root .import-mode-row label { display: inline-flex; align-items: flex-start; gap: 5px; cursor: pointer; }
+.cl-dsh-root .import-mode-row input { margin-top: 3px; accent-color: var(--accent); }
+.cl-dsh-root .import-warn { margin-top: 5px; padding: 6px 8px; border-radius: 7px; background: var(--warn-bg); color: var(--warn-fg); font-size: 11.5px; line-height: 1.55; }
+.cl-dsh-root .draft-badge { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; font-size: 10px; font-weight: 700; line-height: 1.65; white-space: nowrap; vertical-align: baseline; }
+.cl-dsh-root .draft-badge.basis-self { background: var(--ok-bg); color: var(--ok-fg); }
+.cl-dsh-root .draft-badge.basis-pasted { background: var(--warn-bg); color: var(--warn-fg); }
+.cl-dsh-root .draft-badge.basis-ai { background: var(--blue-soft); color: #60a5fa; }
+.cl-dsh-root .draft-badge.conf-high { background: var(--ok-bg); color: var(--ok-fg); }
+.cl-dsh-root .draft-badge.conf-medium { background: var(--hl-bg); color: #a16207; }
+.cl-dsh-root .draft-badge.conf-low { background: var(--bg-3); color: var(--fg-3); }
+.cl-dsh-root .draft-badge.evidence { background: var(--bg-3); color: var(--fg-2); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-dsh-root .draft-evidence-list { margin: 2px 0 8px; }
+.cl-dsh-root .draft-evidence-item { font-size: 11.5px; line-height: 1.9; word-break: break-word; }
+.cl-dsh-root .draft-evidence-label { color: var(--fg-2); }
+.cl-dsh-root .tree-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 6px; }
+
 `;
 
     function esc(str) {
@@ -484,6 +571,36 @@ window.__ModuleLoader__.load({
       const p = window.__clPerf;
       if (p) p[name] = (Number(p[name]) || 0) + 1;
     }
+    function ymdStamp(d) {
+      const x = d || new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      return String(x.getFullYear()) + p(x.getMonth() + 1) + p(x.getDate());
+    }
+    function fmtShortTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '—';
+      const p = (n) => String(n).padStart(2, '0');
+      return p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+    // 通用 JSON 下载：Blob + a[download] + revoke（画像导出 / 课程包导出共用）。
+    function downloadJson(fileName, obj) {
+      const name = String(fileName || 'data.json');
+      const text = JSON.stringify(obj, null, 2);
+      const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.style.display = 'none';
+      a.setAttribute('data-cl-download', name);
+      document.body.appendChild(a);
+      try { a.click(); } catch { /* ignore */ }
+      setTimeout(() => {
+        try { if (a.parentNode) a.parentNode.removeChild(a); } catch { /* ignore */ }
+        try { URL.revokeObjectURL(url); } catch { /* ignore */ }
+      }, 600);
+    }
     function perfTimed(name, fn) {
       const p = window.__clPerf;
       if (p) p[name] = (Number(p[name]) || 0) + 1;
@@ -538,6 +655,7 @@ window.__ModuleLoader__.load({
         + '只把这一块展开成 80–160 字直白正文（可选 visualSteps ≤4、keyPoints ≤3），调用 custom_learning_update_section 写回；其他模块不要动，不要在对话里复述正文。';
     }
     const AI_COMPACT_MESSAGE = '【画像精简】请读取当前知识地图，把重复/冗余的条目合并、压缩表述（不得删事实、不得改来源），再调用 custom_learning_propose_profile 生成草稿；不要直接修改档案，等我在右侧「知识地图」确认。';
+    const INFER_PROFILE_MESSAGE = '【画像推断】只把我本人在对话里发出的内容当作能力证据：我粘贴/转发的文档、代码、课件、别人的话，以及你的回答、工具结果都不算。推断技能/已掌握/待补/项目；每条给 confidence(low/medium/high)、evidence（我的原话 ≤60 字）、basis(self/pasted/ai)。只调用 custom_learning_propose_profile 生成草稿，不要调用 update_profile，等我在右侧「知识地图」确认。';
     // 画像草稿分类：norm 与 store 的合并键保持同一套 normalize 规则。
     const DRAFT_CATS = [
       {
@@ -600,6 +718,8 @@ window.__ModuleLoader__.load({
         '          <button class="depth-pill" data-depth="L3" type="button">L3</button>' +
         '          <button class="depth-pill" data-depth="L4" type="button">L4</button>' +
         '        </div>' +
+        '        <button data-cl="btn-versions" class="btn-mode hidden" type="button" title="版本历史">🕘 版本</button>' +
+        '        <button data-cl="btn-branch" class="btn-mode hidden" type="button" title="分支树">🌿 分支</button>' +
         '      </div>' +
         '    </div>' +
         '    <nav class="tab-bar">' +
@@ -608,12 +728,23 @@ window.__ModuleLoader__.load({
         '      <button class="tab-btn" data-tab="profile" type="button">🧠 知识地图</button>' +
         '    </nav>' +
         '  </header>' +
+        '  <div data-cl="versions-panel" class="side-panel versions-panel hidden"></div>' +
+        '  <div data-cl="branch-panel" class="side-panel branch-panel hidden"></div>' +
         '  <main class="app-main">' +
         '    <section data-cl="tab-reader">' +
         '      <div data-cl="reader-empty" class="empty-state">' +
         '        <div class="empty-icon">🗺️</div>' +
         '        <h2>「定制化学习」已就绪</h2>' +
         '        <p class="empty-desc">在左侧对话发送「用定制化学习拆解当前项目」，课程就会在这里打开。<br>支持 <strong>30 秒客户推介页 → 逐块精读 → 轻重划词 → 复述双图对比</strong>。</p>' +
+        '        <div class="start-opts">' +
+        '          <div class="start-opt-row"><span class="start-opt-label">本次讲解深度</span><div data-cl="start-depth" class="start-depth-group">' +
+        '            <button type="button" class="start-depth-btn" data-start-depth="L1" title="L1 鸟瞰速通版">L1 鸟瞰</button>' +
+        '            <button type="button" class="start-depth-btn" data-start-depth="L2" title="L2 原理通俗版">L2 通俗</button>' +
+        '            <button type="button" class="start-depth-btn" data-start-depth="L3" title="L3 底层逻辑与取舍版">L3 底层</button>' +
+        '            <button type="button" class="start-depth-btn" data-start-depth="L4" title="L4 源码/细节精读版">L4 精读</button>' +
+        '          </div></div>' +
+        '          <label class="start-skeleton"><input type="checkbox" data-cl="start-skeleton" /> 按需展开版（省 token）</label>' +
+        '        </div>' +
         '        <div class="empty-actions">' +
         '          <button data-cl="btn-start" class="btn btn-primary" type="button">🚀 拆解当前项目</button>' +
         '          <button data-cl="btn-go-profile" class="btn btn-secondary" type="button">先建我的知识地图</button>' +
@@ -628,7 +759,15 @@ window.__ModuleLoader__.load({
         '      </div>' +
         '    </section>' +
         '    <section data-cl="tab-tree" class="hidden">' +
-        '      <div class="card"><div class="card-header"><h3>🌳 学习树地图</h3><span class="pill-subtle">主干 → 分支一目了然</span></div><p class="muted-text small-gap">点任意节点即可跳回对应主课或分支。</p><div class="tree-search-row"><input data-cl="tree-search" data-draft-key="tree-search" class="input tree-search" type="search" placeholder="🔍 搜索课程标题 / 分支来源…" autocomplete="off" /></div></div>' +
+        '      <div class="card"><div class="card-header"><h3>🌳 学习树地图</h3><span class="pill-subtle">主干 → 分支一目了然</span></div>' +
+        '        <div class="tree-toolbar">' +
+        '          <button data-cl="btn-export-package" class="btn btn-secondary btn-sm" type="button">⬇️ 导出当前课程包</button>' +
+        '          <button data-cl="btn-import-package" class="btn btn-secondary btn-sm" type="button">⬆️ 导入课程包</button>' +
+        '          <input type="file" data-cl="package-import-file" accept=".json,application/json" class="hidden" />' +
+        '          <span class="muted-text">课程包 = 可还原可视化课程的 JSON（含笔记/高亮），换环境也能导入。</span>' +
+        '        </div>' +
+        '        <div data-cl="package-import-preview" class="preview-box package-import-preview hidden"></div>' +
+        '        <p class="muted-text small-gap">点任意节点即可跳回对应主课或分支。</p><div class="tree-search-row"><input data-cl="tree-search" data-draft-key="tree-search" class="input tree-search" type="search" placeholder="🔍 搜索课程标题 / 分支来源…" autocomplete="off" /></div></div>' +
         '      <div data-cl="tree-container" class="tree-container"></div>' +
         '    </section>' +
         '    <section data-cl="tab-profile" class="hidden">' +
@@ -641,6 +780,13 @@ window.__ModuleLoader__.load({
         '          <button data-cl="btn-ai-compact" class="btn btn-accent btn-sm" type="button">🤖 让 AI 精简草稿</button>' +
         '          <button data-cl="btn-undo-compact" class="btn btn-ghost btn-sm" type="button" disabled>↩️ 撤销上次整理</button>' +
         '        </div>' +
+        '        <div class="pf-toolbar profile-io-bar">' +
+        '          <button data-cl="btn-profile-export" class="btn btn-secondary btn-sm" type="button">⬇️ 导出画像</button>' +
+        '          <button data-cl="btn-profile-import" class="btn btn-secondary btn-sm" type="button">⬆️ 导入画像</button>' +
+        '          <input type="file" data-cl="profile-import-file" accept=".json,application/json" class="hidden" />' +
+        '          <button data-cl="btn-infer-profile" class="btn btn-accent btn-sm" type="button">🧠 从对话推断我的画像</button>' +
+        '        </div>' +
+        '        <div data-cl="profile-import-preview" class="preview-box profile-import-preview hidden"></div>' +
         '        <div data-cl="compact-preview" class="preview-box compact-preview hidden"></div>' +
         '        <div data-cl="draft-preview" class="preview-box draft-preview hidden"></div>' +
         '      </div>' +
@@ -689,6 +835,8 @@ window.__ModuleLoader__.load({
         '<div data-cl="term-layer" class="term-layer hidden"></div>' +
         '<div data-cl="modal-layer" class="modal hidden"><div class="modal-box" role="dialog" aria-modal="true"><div data-cl="modal-title" class="modal-title"></div><div data-cl="modal-message" class="modal-message"></div><div class="modal-actions"><button type="button" class="btn btn-ghost btn-sm" data-cl="modal-cancel">取消</button><button type="button" class="btn btn-primary btn-sm" data-cl="modal-ok">确定</button></div></div></div>' +
         '<div data-cl="undo-bar" class="undo-bar hidden"><span data-cl="undo-text" class="undo-text"></span><button type="button" data-cl="undo-btn" class="undo-btn">撤销</button></div>' +
+        '<div data-cl="export-bar" class="export-bar hidden"><span data-cl="export-bar-text" class="undo-text"></span><button type="button" data-cl="open-export-folder" class="undo-btn">📂 打开文件夹</button><button type="button" data-cl="export-bar-close" class="export-bar-close" title="关闭" aria-label="关闭">×</button></div>' +
+        '<div data-cl="file-viewer" class="file-viewer hidden"><div class="file-viewer-box" role="dialog" aria-modal="true"><div class="file-viewer-head"><div class="file-viewer-titles"><div data-cl="file-viewer-title" class="file-viewer-title"></div><div data-cl="file-viewer-path" class="file-viewer-path"></div></div><div class="file-viewer-actions"><button type="button" data-cl="file-copy-path" class="btn btn-ghost btn-sm">📋 复制路径</button><button type="button" data-cl="file-viewer-close" class="btn btn-ghost btn-sm">关闭</button></div></div><pre data-cl="file-viewer-pre" class="file-viewer-pre"></pre></div></div>' +
         '<div data-cl="toast" class="toast hidden"></div>';
 
       const q = (key) => container.querySelector('[data-cl="' + key + '"]');
@@ -708,6 +856,8 @@ window.__ModuleLoader__.load({
       let sseTimer = null;
       let sseLesson = null;
       const expandTimers = {};
+      let versionsSeq = 0;
+      let exportBarTimer = null;
 
       const st = {
         activeTab: 'reader',
@@ -736,6 +886,29 @@ window.__ModuleLoader__.load({
         pendingExpand: {},
         markIndex: null,
         stateSig: '',
+        startOpts: (() => {
+          try {
+            const raw = lsGet('cl:startOpts');
+            const o = raw ? JSON.parse(raw) : null;
+            if (o && typeof o === 'object') return { depth: /^L[1-4]$/.test(String(o.depth || '')) ? String(o.depth) : '', skeleton: !!o.skeleton };
+          } catch { /* ignore */ }
+          return { depth: '', skeleton: false };
+        })(),
+        versions: { lessonId: null, items: [], updatedAt: '', fetched: false, loading: false },
+        versionsOpen: false,
+        branchOpen: lsGet('cl:branchPanel') === '1',
+        bpCollapsed: (() => {
+          try {
+            const raw = lsGet('cl:bpCollapsed');
+            const o = raw ? JSON.parse(raw) : null;
+            if (o && typeof o === 'object' && !Array.isArray(o)) return o;
+          } catch { /* ignore */ }
+          return {};
+        })(),
+        fileViewer: null,
+        exportPath: '',
+        profileImport: null,
+        pkgImport: null,
       };
 
       const toast = (msg, ms) => {
@@ -1561,7 +1734,11 @@ window.__ModuleLoader__.load({
         const sq = '模块「' + stitle + '」没太听懂，请用更直白的方式拆开讲';
         const scircled = isHlSelected(sid, sq);
         const sm = isMastered(stitle);
-        const files = (sec.fileLinks || []).map((f) => '<span class="file-link-tag">📄 ' + esc(f.label) + '</span>').join('');
+        const files = (sec.fileLinks || []).filter((f) => f && typeof f === 'object').map((f) => {
+          const uri = String(f.uri == null ? '' : f.uri);
+          const label = String(f.label == null || f.label === '' ? uri : f.label);
+          return '<button type="button" class="file-link-btn" data-open-file="' + esc(uri) + '" data-file-label="' + esc(label) + '" title="' + esc(uri) + '">📄 ' + esc(label) + '</button>';
+        }).join('');
         const content = typeof sec.content === 'string' ? sec.content : '';
         const hasContent = content.trim().length > 0;
         const summary = typeof sec.summary === 'string' ? sec.summary.trim() : '';
@@ -1689,13 +1866,624 @@ window.__ModuleLoader__.load({
         return perfTimed('buildCards', () => cardDefs(lesson));
       }
 
+      // ===================== v1.2 新交互 =====================
+      // ---------- 开课选项（仅本次 depth / 按需展开版） ----------
+      function defaultStartDepth() {
+        const m = String((st.profile && st.profile.defaultDepth) || '').match(/L[1-4]/);
+        return m ? m[0] : 'L2';
+      }
+      function currentStartDepth() {
+        return (st.startOpts && /^L[1-4]$/.test(String(st.startOpts.depth || ''))) ? String(st.startOpts.depth) : defaultStartDepth();
+      }
+      function syncStartForm() {
+        const box = q('start-depth');
+        if (box) {
+          const d = currentStartDepth();
+          box.querySelectorAll('[data-start-depth]').forEach((b) => {
+            const on = b.getAttribute('data-start-depth') === d;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+        }
+        const cb = q('start-skeleton');
+        if (cb) cb.checked = !!(st.startOpts && st.startOpts.skeleton);
+      }
+      function persistStartOpts() {
+        lsSet('cl:startOpts', JSON.stringify({ depth: currentStartDepth(), skeleton: !!(st.startOpts && st.startOpts.skeleton) }));
+      }
+      function buildStartMessage() {
+        const depth = currentStartDepth();
+        const skel = !!(st.startOpts && st.startOpts.skeleton);
+        return '用定制化学习拆解当前项目，先用 30 秒客户视角说清能干嘛，再调用 custom_learning_render 逐块推到右侧阅读器；本次 depth=' + depth + '（仅本次）。'
+          + (skel ? ' 本次用按需展开版：sections 只给 id/title/summary（≤6 块），我点到哪块再展开。' : '');
+      }
+
+      // ---------- 版本历史 / 深度切换 ----------
+      function updateVersionsBtn() {
+        const btn = q('btn-versions');
+        if (!btn) return;
+        if (!st.currentLesson) { btn.classList.add('hidden'); return; }
+        btn.classList.remove('hidden');
+        const same = !!(st.versions && st.versions.lessonId === st.currentLesson.lessonId && Array.isArray(st.versions.items));
+        const n = same ? st.versions.items.length : 0;
+        btn.textContent = n > 0 ? '🕘 版本 (' + n + ')' : '🕘 版本';
+        btn.classList.toggle('is-on', !!st.versionsOpen);
+        btn.setAttribute('aria-expanded', st.versionsOpen ? 'true' : 'false');
+      }
+      async function refreshVersions(lid) {
+        const lessonId = String(lid || (st.currentLesson && st.currentLesson.lessonId) || '');
+        if (!lessonId) return [];
+        const seq = ++versionsSeq;
+        if (!st.versions || st.versions.lessonId !== lessonId) {
+          st.versions = { lessonId, items: [], updatedAt: String((st.currentLesson && st.currentLesson.updatedAt) || ''), fetched: false, loading: false };
+        }
+        st.versions.loading = true;
+        if (st.versionsOpen) renderVersionsPanel();
+        try {
+          const res = await jget('/lessons/versions?lessonId=' + encodeURIComponent(lessonId));
+          if (disposed || seq !== versionsSeq) return [];
+          if (!st.currentLesson || st.currentLesson.lessonId !== lessonId) return [];
+          const items = res && Array.isArray(res.versions) ? res.versions.filter((v) => v && v.versionId) : [];
+          st.versions = { lessonId, items, updatedAt: String(st.currentLesson.updatedAt || ''), fetched: true, loading: false };
+        } catch (e) {
+          if (disposed || seq !== versionsSeq) return [];
+          if (!st.currentLesson || st.currentLesson.lessonId !== lessonId) return [];
+          st.versions = { lessonId, items: [], updatedAt: String(st.currentLesson.updatedAt || ''), fetched: false, loading: false };
+          // 失败静默：按钮退回「🕘 版本」，打开面板时会再试一次。
+        }
+        updateVersionsBtn();
+        if (st.versionsOpen) renderVersionsPanel();
+        return st.versions.items;
+      }
+      async function ensureVersions(lid) {
+        const lessonId = String(lid || (st.currentLesson && st.currentLesson.lessonId) || '');
+        if (!lessonId) return [];
+        if (st.versions && st.versions.lessonId === lessonId && st.versions.fetched) return st.versions.items || [];
+        return refreshVersions(lessonId);
+      }
+      function renderVersionsPanel() {
+        const panel = q('versions-panel');
+        if (!panel) return;
+        updateVersionsBtn();
+        const lesson = st.currentLesson;
+        if (!st.versionsOpen || !lesson) {
+          panel.classList.add('hidden');
+          panel.innerHTML = '';
+          return;
+        }
+        const same = !!(st.versions && st.versions.lessonId === lesson.lessonId && Array.isArray(st.versions.items));
+        const items = same ? st.versions.items : [];
+        const loading = !!(same && st.versions.loading);
+        const curSecs = Array.isArray(lesson.sections) ? lesson.sections.length : 0;
+        let html = '<div class="panel-head"><strong>🕘 版本历史</strong><span class="muted-text">重写 / 切换深度 / 恢复前自动存档，最多保留 20 版</span><span class="panel-head-actions"><button type="button" class="btn btn-ghost btn-sm" data-cl="versions-close">关闭</button></span></div>';
+        html += '<div class="versions-list">';
+        html += '<div class="ver-row is-current"><span class="ver-time">当前版</span><span class="pill-subtle">' + esc(lesson.depth || 'L2') + '</span><span class="ver-title" title="' + esc(lesson.title || '') + '">' + esc(lesson.title || '（无标题）') + '</span><span class="ver-meta">' + esc(fmtShortTime(lesson.updatedAt)) + ' · ' + curSecs + ' 块</span><span class="ver-current-tag">正在看</span></div>';
+        items.forEach((v) => {
+          html += '<div class="ver-row" data-version-id="' + esc(v.versionId) + '"><span class="ver-time">' + esc(fmtShortTime(v.savedAt)) + '</span><span class="pill-subtle">' + esc(v.depth || 'L2') + '</span><span class="ver-title" title="' + esc(v.title || '') + '">' + esc(v.title || '（无标题）') + '</span><span class="ver-meta">' + esc(v.sectionCount == null ? '—' : String(v.sectionCount)) + ' 块 · ' + esc(v.versionId) + '</span><button type="button" class="btn btn-secondary btn-sm ver-restore" data-restore-version="' + esc(v.versionId) + '">恢复</button></div>';
+        });
+        html += '</div>';
+        if (loading && !items.length) html += '<div class="muted-text" style="margin-top:6px;">读取中…</div>';
+        else if (!items.length) html += '<div class="muted-text" style="margin-top:6px;">还没有历史版本：内容变化、切换深度或恢复旧版时会自动存档。</div>';
+        panel.innerHTML = html;
+        panel.classList.remove('hidden');
+      }
+      function findVersionByDepth(depth) {
+        const items = (st.versions && Array.isArray(st.versions.items)) ? st.versions.items : [];
+        let best = null;
+        items.forEach((v) => {
+          if (!v || v.depth !== depth) return;
+          if (!best) { best = v; return; }
+          const a = String(v.savedAt || v.versionId || '');
+          const b = String(best.savedAt || best.versionId || '');
+          if (a > b) best = v;
+        });
+        return best;
+      }
+      async function doRestoreVersion(lid, versionId) {
+        const id = String(lid || (st.currentLesson && st.currentLesson.lessonId) || '');
+        if (!id || !versionId) return false;
+        try {
+          const res = await jpost('/lessons/versions/restore', { lessonId: id, versionId });
+          if (res && res.ok === false) { toast('恢复失败：' + (res.error || '未知错误')); return false; }
+          if (res && ('currentLesson' in res)) {
+            // 让 hydrate 不重复拉版本列表：先同步 updatedAt，下面只发一次 refreshVersions。
+            if (res.currentLesson && res.currentLesson.lessonId === id && st.versions && st.versions.lessonId === id) {
+              st.versions.updatedAt = String(res.currentLesson.updatedAt || '');
+            }
+            hydrate(res);
+          } else {
+            await loadState(id, { force: true });
+          }
+          await refreshVersions(id);
+          toast('已切到历史版本（当前版已存档）');
+          return true;
+        } catch (e) {
+          toast('恢复失败：' + e.message);
+          return false;
+        }
+      }
+      async function restoreVersion(versionId) {
+        const lesson = st.currentLesson;
+        if (!lesson) return;
+        const items = await ensureVersions(lesson.lessonId);
+        if (!st.currentLesson || st.currentLesson.lessonId !== lesson.lessonId) return;
+        const v = (items || []).find((x) => x && x.versionId === versionId);
+        if (!v) { toast('找不到这个历史版本，已刷新列表'); if (st.versionsOpen) renderVersionsPanel(); return; }
+        const ok = await showConfirm({
+          title: '恢复历史版本？',
+          message: '将把当前版先存档，再切到 ' + fmtShortTime(v.savedAt) + ' 的 ' + (v.depth || 'L2') + ' 版',
+          confirmLabel: '恢复此版本',
+        });
+        if (!ok) return;
+        await doRestoreVersion(lesson.lessonId, versionId);
+      }
+      async function onDepthPillClick(targetDepth) {
+        const lesson = st.currentLesson;
+        if (!lesson || !targetDepth || targetDepth === lesson.depth) return;
+        const lid = lesson.lessonId;
+        const items = await ensureVersions(lid);
+        if (!st.currentLesson || st.currentLesson.lessonId !== lid) return;
+        const v = findVersionByDepth(targetDepth);
+        if (v) {
+          const ok = await showConfirm({
+            title: '切到已有 ' + targetDepth + ' 版？',
+            message: '切到已有 ' + targetDepth + ' 版（当前版先存档）',
+            confirmLabel: '切到该版本',
+          });
+          if (!ok) return;
+          await doRestoreVersion(lid, v.versionId);
+          return;
+        }
+        const ok = await showConfirm({
+          title: '生成 ' + targetDepth + ' 新内容？',
+          message: '当前版会先存档，再生成 ' + targetDepth + ' 新内容（整篇重写，会发给 AI）',
+          confirmLabel: '继续重写',
+        });
+        if (!ok) return;
+        await sendToChat('请把《' + lesson.title + '》（lessonId: ' + lid + '）切换为 ' + targetDepth + ' 深度重写，并调用 custom_learning_render 刷新右侧阅读器。');
+        setTimeout(() => { if (!disposed && st.currentLesson && st.currentLesson.lessonId === lid) refreshVersions(lid); }, 1000);
+      }
+      async function toggleVersionsPanel(force) {
+        const want = typeof force === 'boolean' ? force : !st.versionsOpen;
+        st.versionsOpen = want;
+        renderVersionsPanel();
+        if (!want) { updateVersionsBtn(); return; }
+        const lid = st.currentLesson && st.currentLesson.lessonId;
+        if (lid && (!st.versions.fetched || st.versions.lessonId !== lid)) await refreshVersions(lid);
+        if (st.versionsOpen) {
+          renderVersionsPanel();
+          try { const p = q('versions-panel'); if (p && p.scrollIntoView) p.scrollIntoView({ block: 'nearest' }); } catch { /* ignore */ }
+        }
+      }
+
+      // ---------- 分支导航（全部基于 st.lessonsIndex，不新增请求） ----------
+      function sortLessonNodes(list) {
+        return list.slice().sort((a, b) => {
+          const ca = String((a && a.createdAt) || '');
+          const cb = String((b && b.createdAt) || '');
+          if (ca !== cb) return ca < cb ? -1 : 1;
+          return String((a && a.title) || '').localeCompare(String((b && b.title) || ''));
+        });
+      }
+      function rootsOf(index) {
+        const all = (Array.isArray(index) ? index : []).filter((x) => x && x.lessonId);
+        const ids = new Set(all.map((x) => x.lessonId));
+        return sortLessonNodes(all.filter((x) => !x.parentLessonId || !ids.has(x.parentLessonId)));
+      }
+      function childrenOf(index, id) {
+        if (!id) return [];
+        return sortLessonNodes((Array.isArray(index) ? index : []).filter((x) => x && x.lessonId && x.parentLessonId === id));
+      }
+      function trailOf(lesson) {
+        const all = Array.isArray(st.lessonsIndex) ? st.lessonsIndex : [];
+        const byId = new Map(all.filter((x) => x && x.lessonId).map((x) => [x.lessonId, x]));
+        const out = [];
+        const seen = new Set();
+        let cur = lesson && lesson.lessonId ? (byId.get(lesson.lessonId) || lesson) : null;
+        while (cur && cur.lessonId && !seen.has(cur.lessonId)) {
+          seen.add(cur.lessonId);
+          out.unshift(cur);
+          cur = cur.parentLessonId ? (byId.get(cur.parentLessonId) || null) : null;
+        }
+        return out;
+      }
+      function siblingsOf(lesson) {
+        if (!lesson || !lesson.lessonId) return [];
+        const all = Array.isArray(st.lessonsIndex) ? st.lessonsIndex : [];
+        const byId = new Map(all.filter((x) => x && x.lessonId).map((x) => [x.lessonId, x]));
+        const inIndex = byId.get(lesson.lessonId);
+        const parentId = inIndex ? inIndex.parentLessonId : lesson.parentLessonId;
+        let list = (parentId && byId.has(parentId)) ? childrenOf(all, parentId) : rootsOf(all);
+        if (!list.some((x) => x.lessonId === lesson.lessonId)) list = [lesson];
+        return list;
+      }
+      function saveBpCollapsed() {
+        try { lsSet('cl:bpCollapsed', JSON.stringify(st.bpCollapsed || {})); } catch { /* ignore */ }
+      }
+      function renderBranchPanel() {
+        const panel = q('branch-panel');
+        if (!panel) return;
+        const btn = q('btn-branch');
+        if (btn) { btn.classList.toggle('is-on', !!st.branchOpen); btn.setAttribute('aria-expanded', st.branchOpen ? 'true' : 'false'); }
+        const lesson = st.currentLesson;
+        if (!st.branchOpen || !lesson) { panel.classList.add('hidden'); panel.innerHTML = ''; return; }
+        const root = trailOf(lesson)[0] || lesson;
+        const curId = lesson.lessonId;
+        const collapsed = st.bpCollapsed || {};
+        const total = (st.lessonsIndex || []).length;
+        // 平铺渲染（每个 .bp-node 只含自身一行 + 锚点），按深度缩进；折叠时子节点不渲染。
+        const rows = [];
+        const walk = (node, depth) => {
+          const kids = childrenOf(st.lessonsIndex, node.lessonId);
+          const hasKids = kids.length > 0;
+          const isCollapsed = !!collapsed[node.lessonId];
+          const active = node.lessonId === curId;
+          const anchorBtn = node.branchAnchorQuote
+            ? '<div class="bp-anchor-row"><button type="button" class="bp-anchor" data-open-anchor="1" data-lesson-id="' + esc(node.parentLessonId || '') + '" data-section="' + esc(node.branchAnchorSection || '') + '" data-quote="' + esc(node.branchAnchorQuote) + '" title="跳到父课原文位置">从「' + esc(shortLabel(node.branchAnchorQuote, 22)) + '」分叉</button></div>'
+            : '';
+          rows.push('<div class="bp-node' + (active ? ' is-current' : '') + '" data-bp-id="' + esc(node.lessonId) + '" data-bp-depth="' + depth + '" style="margin-left:' + Math.min(depth, 6) * 14 + 'px">'
+            + '<div class="bp-row">'
+            + (hasKids
+              ? '<button type="button" class="bp-toggle" data-bp-toggle="' + esc(node.lessonId) + '" aria-expanded="' + (isCollapsed ? 'false' : 'true') + '" title="' + (isCollapsed ? '展开子分支' : '折叠子分支') + '">' + (isCollapsed ? '▸' : '▾') + '</button>'
+              : '<span class="bp-toggle-dummy"></span>')
+            + '<button type="button" class="bp-title" data-open-lesson="' + esc(node.lessonId) + '" title="' + esc(node.title || node.lessonId) + '">' + (node.parentLessonId ? '🌿 ' : '🌳 ') + esc(node.title || node.lessonId) + '</button>'
+            + '<span class="bp-meta">' + esc(node.depth || 'L2') + '</span>'
+            + (hasKids ? '<span class="bp-count">' + (isCollapsed ? '＋' : '－') + kids.length + '</span>' : '')
+            + '</div>'
+            + anchorBtn
+            + '</div>');
+          if (!isCollapsed) kids.forEach((k) => walk(k, depth + 1));
+        };
+        walk(root, 0);
+        panel.innerHTML = '<div class="panel-head"><strong>🌿 分支树</strong><span class="muted-text">主课：' + esc(root.title || root.lessonId) + ' · 全局 ' + total + ' 门</span><span class="panel-head-actions"><button type="button" class="btn btn-ghost btn-sm" data-cl="back-root" data-root-id="' + esc(root.lessonId) + '">↩ 返回主课</button><button type="button" class="btn btn-ghost btn-sm" data-cl="branch-close">收起</button></span></div>'
+          + '<div class="bp-tree">' + rows.join('') + '</div>';
+        panel.classList.remove('hidden');
+      }
+      function toggleBranchPanel(force) {
+        const want = typeof force === 'boolean' ? force : !st.branchOpen;
+        st.branchOpen = want;
+        lsSet('cl:branchPanel', want ? '1' : '0');
+        renderBranchPanel();
+        if (want) {
+          try { const p = q('branch-panel'); if (p && p.scrollIntoView) p.scrollIntoView({ block: 'nearest' }); } catch { /* ignore */ }
+        }
+      }
+      // 定位锚点：先按 section 标题，再按 quote 文本 / visualSteps；返回 { idx, boardId, step }。
+      function findAnchorHit(lesson, sectionTitle, quote) {
+        const defs = cardDefs(lesson);
+        const qn = normalizeText(quote);
+        const stn = normalizeText(sectionTitle);
+        const secs = Array.isArray(lesson.sections) ? lesson.sections : [];
+        const defIdx = (id) => defs.findIndex((d) => d.id === id);
+        const stepHit = (obj) => {
+          if (!qn) return -1;
+          const steps = getStepsOf(obj);
+          for (let i = 0; i < steps.length; i++) {
+            const s = steps[i] || {};
+            const blob = normalizeText(String(s.nodeLabel || '') + ' ' + String(s.nodeDetail || '') + ' ' + String(s.caption || '') + ' ' + String(s.connectorLabel || ''));
+            if (blob.includes(qn)) return i;
+          }
+          return -1;
+        };
+        if (stn) {
+          for (let i = 0; i < secs.length; i++) {
+            const sec = secs[i] || {};
+            if (normalizeText(sec.title) !== stn) continue;
+            const sid = sec.id || ('sec-' + (i + 1));
+            const idx = defIdx(sid);
+            if (idx >= 0) {
+              const step = stepHit(sec);
+              return { idx, boardId: step >= 0 ? sid : '', step: step >= 0 ? step : 0 };
+            }
+          }
+        }
+        if (!qn) return null;
+        const tryDef = (id, plainParts, stepObj) => {
+          const idx = defIdx(id);
+          if (idx < 0) return null;
+          const plain = normalizeText((plainParts || []).filter((x) => x != null && x !== '').join(' '));
+          if (plain && plain.includes(qn)) return { idx, boardId: '', step: 0 };
+          if (stepObj) {
+            const step = stepHit(stepObj);
+            if (step >= 0) return { idx, boardId: id === 'overview' ? 'overview' : id, step };
+          }
+          return null;
+        };
+        if (lesson.pitch) {
+          const pt = lesson.pitch;
+          const parts = [pt.painPoint, pt.whatItDoes, pt.ctaLabel];
+          (pt.highlights || []).forEach((x) => { parts.push(x && x.title, x && x.desc); });
+          const hit = tryDef('pitch', parts, null);
+          if (hit) return hit;
+        }
+        if (lesson.overview) {
+          const ov = lesson.overview;
+          const parts = [ov.oneLiner];
+          (ov.storySteps || []).forEach((s) => parts.push(s));
+          (ov.firstPrinciples || []).forEach((s) => parts.push(s));
+          const hit = tryDef('overview', parts, ov);
+          if (hit) return hit;
+        }
+        for (let i = 0; i < secs.length; i++) {
+          const sec = secs[i] || {};
+          const sid = sec.id || ('sec-' + (i + 1));
+          const parts = [sec.title, sec.badge, sec.content, sec.summary, sec.analogy];
+          (sec.keyPoints || []).forEach((k) => parts.push(k));
+          const hit = tryDef(sid, parts, sec);
+          if (hit) return hit;
+        }
+        if (lesson.principlesTable && lesson.principlesTable.length) {
+          const parts = [];
+          lesson.principlesTable.forEach((r) => { parts.push(r && r.principle, r && r.application); });
+          const hit = tryDef('principles', parts, null);
+          if (hit) return hit;
+        }
+        if (lesson.decisions && lesson.decisions.length) {
+          const parts = [];
+          lesson.decisions.forEach((d) => { parts.push(d && d.title, d && d.chosen, d && d.alternative, d && d.tradeOff); });
+          const hit = tryDef('decisions', parts, null);
+          if (hit) return hit;
+        }
+        if (lesson.glossary && lesson.glossary.length) {
+          const parts = [];
+          lesson.glossary.forEach((g) => { parts.push(g && g.term, g && g.intuition, g && g.whyNeeded, g && g.usedIn, g && g.whereUsed); });
+          const hit = tryDef('glossary', parts, null);
+          if (hit) return hit;
+        }
+        return null;
+      }
+      async function openAnchor(lessonId, sectionTitle, quote) {
+        const pid = String(lessonId || '');
+        if (!pid) { toast('找不到分支来源主课'); return; }
+        switchTab('reader');
+        if (!st.currentLesson || st.currentLesson.lessonId !== pid) {
+          await loadState(pid);
+          if (!st.currentLesson || st.currentLesson.lessonId !== pid) await loadState(pid, { force: true });
+        }
+        if (!st.currentLesson || st.currentLesson.lessonId !== pid) { toast('找不到分支来源主课，可能已被删除'); return; }
+        const lesson = st.currentLesson;
+        const hit = findAnchorHit(lesson, sectionTitle, quote);
+        if (!hit) { toast('没找到原文位置（内容可能已更新或已被改写）'); return; }
+        const defs = cardDefs(lesson);
+        st.activeStage[pid] = hit.idx;
+        if (hit.boardId) {
+          const key = pid + ':' + hit.boardId;
+          st.boardProgress[key] = hit.step + 1;
+          st.boardExpanded[key] = true;
+        }
+        saveProgress();
+        renderLessonBody();
+        const cardId = defs[hit.idx] && defs[hit.idx].id;
+        const domId = cardId === 'principles' ? 'principles-table' : cardId;
+        setTimeout(() => {
+          if (disposed) return;
+          try {
+            const card = container.querySelector('[data-cl="lesson-body"] [data-section-id="' + cssEsc(domId) + '"]');
+            if (card) {
+              card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              card.classList.add('anchor-hit');
+              setTimeout(() => { try { card.classList.remove('anchor-hit'); } catch { /* ignore */ } }, 1600);
+            }
+          } catch { /* ignore */ }
+        }, 80);
+        toast('已定位到原文');
+      }
+
+      // ---------- fileLinks 文件查看浮层 ----------
+      function fileTitleOf(uri, fallbackLabel) {
+        if (fallbackLabel) return fallbackLabel;
+        const s = String(uri || '').replace(/\\/g, '/').replace(/[?#].*$/, '');
+        const seg = s.split('/').filter(Boolean).pop() || s || '文件';
+        try { return decodeURIComponent(seg); } catch { return seg; }
+      }
+      function closeFileViewer() {
+        st.fileViewer = null;
+        const el = q('file-viewer');
+        if (el) el.classList.add('hidden');
+        const pre = q('file-viewer-pre');
+        if (pre) pre.textContent = '';
+      }
+      async function openFileViewer(uri, label) {
+        const u = String(uri == null ? '' : uri).trim();
+        if (!u) { toast('这个文件链接缺少路径'); return; }
+        const viewer = q('file-viewer');
+        if (!viewer) return;
+        const titleEl = q('file-viewer-title');
+        const pathEl = q('file-viewer-path');
+        const pre = q('file-viewer-pre');
+        st.fileViewer = { uri: u, path: u, text: '', loading: true };
+        if (titleEl) titleEl.textContent = fileTitleOf(u, label);
+        if (pathEl) pathEl.textContent = u;
+        if (pre) pre.textContent = '读取中…';
+        viewer.classList.remove('hidden');
+        try {
+          const res = await jpost('/file/read', { uri: u });
+          if (!st.fileViewer || st.fileViewer.uri !== u) return;
+          if (!res || res.ok === false) {
+            const msg = (res && (res.message || res.error)) || '读取失败';
+            closeFileViewer();
+            toast('文件读取失败：' + msg + '（' + u + '）', 4600);
+            return;
+          }
+          const gotPath = res.path ? String(res.path) : u;
+          st.fileViewer = { uri: u, path: gotPath, text: typeof res.text === 'string' ? res.text : '', loading: false };
+          if (pathEl) pathEl.textContent = gotPath;
+          if (pre) pre.textContent = st.fileViewer.text;
+        } catch (e) {
+          if (!st.fileViewer || st.fileViewer.uri !== u) return;
+          closeFileViewer();
+          toast('文件读取失败：' + ((e && e.message) || '未知错误') + '（' + u + '）', 4600);
+        }
+      }
+      async function copyViewerPath() {
+        const fv = st.fileViewer;
+        if (!fv) return;
+        const ok = await copyText(fv.path || fv.uri || '');
+        toast(ok ? '已复制路径 📋' : '复制失败，请手动选中复制');
+      }
+
+      // ---------- 画像导入 / 导出 / 推断 ----------
+      function renderProfileImportPreview() {
+        const box = q('profile-import-preview');
+        if (!box) return;
+        const imp = st.profileImport;
+        if (!imp) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+        const s = imp.summary || {};
+        const labels = [['skills', '技能'], ['projects', '项目'], ['sources', '资料来源'], ['mastered', '已掌握'], ['weaknesses', '薄弱点'], ['history', '历史']];
+        const rows = labels.map((pair) => {
+          const k = pair[0];
+          const label = pair[1];
+          const c = s[k] && typeof s[k] === 'object' ? s[k] : {};
+          return '<div class="preview-row"><strong>' + label + '</strong>：新增 ' + (Number(c.add) || 0) + ' / 已存在跳过 ' + (Number(c.skip) || 0) + '</div>';
+        }).join('');
+        const total = (s.totalAdd != null || s.totalSkip != null)
+          ? '<div class="preview-row"><strong>合计</strong>：新增 ' + (Number(s.totalAdd) || 0) + ' 条 / 跳过 ' + (Number(s.totalSkip) || 0) + ' 条</div>'
+          : '';
+        box.innerHTML = '<div class="preview-title">⬆️ 导入画像预览（确认后才会写入，写入前自动存快照）</div>'
+          + rows + total
+          + '<div class="import-mode-row"><label><input type="radio" name="cl-import-mode" data-cl="import-mode-merge" value="merge" checked /> <span><strong>合并</strong>：只补缺，已有条目与设置不动</span></label><label><input type="radio" name="cl-import-mode" data-cl="import-mode-overwrite" value="overwrite" /> <span><strong>覆盖</strong>：用包内分类整份替换（含偏好/设置，先存快照）</span></label></div>'
+          + '<div class="import-warn">导入不会自动应用草稿；包内草稿仅作备份。覆盖模式会替换当前知识地图分类，建议先导出备份。</div>'
+          + '<div class="preview-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="import-apply">确认导入</button><button type="button" class="btn btn-ghost btn-sm" data-cl="import-cancel">取消</button></div>';
+        box.classList.remove('hidden');
+      }
+      async function previewProfileImport(bundle) {
+        try {
+          const res = await jpost('/profile/import/preview', { bundle });
+          if (!res || res.ok === false) {
+            st.profileImport = null;
+            renderProfileImportPreview();
+            toast('画像导入预览失败：' + ((res && res.error) || '文件格式不正确'));
+            return;
+          }
+          st.profileImport = { bundle, hash: res.hash || '', summary: res.summary || {} };
+          renderProfileImportPreview();
+        } catch (e) {
+          st.profileImport = null;
+          renderProfileImportPreview();
+          toast('画像导入预览失败：' + e.message);
+        }
+      }
+      async function readPickedFile(input) {
+        const file = input && input.files && input.files[0];
+        if (!file) return '';
+        try {
+          if (typeof file.text === 'function') return await file.text();
+        } catch { /* fall through to FileReader */ }
+        return await new Promise((resolve, reject) => {
+          try {
+            const fr = new FileReader();
+            fr.onload = () => resolve(String(fr.result || ''));
+            fr.onerror = () => reject(fr.error || new Error('读取文件失败'));
+            fr.readAsText(file);
+          } catch (e) { reject(e); }
+        });
+      }
+      async function onProfileImportFileChange(input) {
+        let text = '';
+        try { text = await readPickedFile(input); } catch (e) {
+          toast('读取文件失败：' + ((e && e.message) || e));
+          try { input.value = ''; } catch { /* ignore */ }
+          return;
+        }
+        try { input.value = ''; } catch { /* ignore */ }
+        if (!text) { toast('文件是空的'); return; }
+        let bundle = null;
+        try { bundle = JSON.parse(text); } catch { toast('导入失败：文件不是有效的 JSON'); return; }
+        await previewProfileImport(bundle);
+      }
+
+      // ---------- 课程包导入 / 导出 ----------
+      function renderPackageImportPreview() {
+        const box = q('package-import-preview');
+        if (!box) return;
+        const imp = st.pkgImport;
+        if (!imp) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+        const s = imp.summary || {};
+        const title = s.title || '（无标题）';
+        const depth = s.depth || 'L2';
+        const secs = Number(s.sections) || 0;
+        const qn = Number(s.quickNotes) || 0;
+        const tn = Number(s.termNotes) || 0;
+        const hl = Number(s.highlights) || 0;
+        const collision = !!s.collision;
+        let html = '<div class="preview-title">⬆️ 导入课程包预览（确认后才会写入）</div>'
+          + '<div class="preview-row"><strong>标题：</strong>' + esc(title) + '</div>'
+          + '<div class="preview-row"><strong>深度：</strong>' + esc(depth) + ' · <strong>块数：</strong>' + secs + ' 块</div>'
+          + '<div class="preview-row"><strong>备注：</strong>' + (qn + tn) + ' 条（秒懂批注 ' + qn + ' · 术语卡 ' + tn + ' · 高亮 ' + hl + '）</div>';
+        if (collision) {
+          const eid = typeof s.collision === 'string' ? s.collision : ((s.collision && s.collision.lessonId) || s.lessonId || '');
+          html += '<div class="import-warn">已存在同 ID 课程' + (eid ? '「' + esc(eid) + '」' : '') + '：<strong>另存为副本</strong>会生成新 ID 保留两门课；<strong>覆盖旧版</strong>会先归档旧版再替换。</div>'
+            + '<div class="import-mode-row"><label><input type="radio" name="cl-pkg-mode" data-cl="pkg-mode-copy" value="copy" checked /> <span><strong>另存为副本</strong>（推荐，保留两门课）</span></label><label><input type="radio" name="cl-pkg-mode" data-cl="pkg-mode-replace" value="replace" /> <span><strong>覆盖旧版</strong>（覆盖前自动归档旧版）</span></label></div>';
+        } else {
+          html += '<div class="muted-text small-gap">没有同名冲突，将按原 ID 导入为新课程。</div>';
+        }
+        html += '<div class="preview-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="pkg-apply">确认导入</button><button type="button" class="btn btn-ghost btn-sm" data-cl="pkg-cancel">取消</button></div>';
+        box.innerHTML = html;
+        box.classList.remove('hidden');
+      }
+      async function previewPackageImport(pkg) {
+        try {
+          const res = await jpost('/lesson/import-package/preview', { package: pkg });
+          if (!res || res.ok === false) {
+            st.pkgImport = null;
+            renderPackageImportPreview();
+            toast('课程包预览失败：' + ((res && res.error) || '文件格式不正确'));
+            return;
+          }
+          st.pkgImport = { package: pkg, summary: res };
+          renderPackageImportPreview();
+        } catch (e) {
+          st.pkgImport = null;
+          renderPackageImportPreview();
+          toast('课程包预览失败：' + e.message);
+        }
+      }
+      async function onPackageImportFileChange(input) {
+        let text = '';
+        try { text = await readPickedFile(input); } catch (e) {
+          toast('读取文件失败：' + ((e && e.message) || e));
+          try { input.value = ''; } catch { /* ignore */ }
+          return;
+        }
+        try { input.value = ''; } catch { /* ignore */ }
+        if (!text) { toast('文件是空的'); return; }
+        let raw = null;
+        try { raw = JSON.parse(text); } catch { toast('导入失败：文件不是有效的 JSON'); return; }
+        const pkg = raw && typeof raw === 'object' ? (raw.kind ? raw : (raw.package && typeof raw.package === 'object' ? raw.package : raw)) : raw;
+        await previewPackageImport(pkg);
+      }
+
+      // ---------- 导出操作条（md 导出后显示，可打开导出文件夹） ----------
+      function showExportBar(filePath) {
+        const path = String(filePath == null ? '' : filePath);
+        if (!path) return;
+        st.exportPath = path;
+        const bar = q('export-bar');
+        const label = q('export-bar-text');
+        if (!bar || !label) return;
+        label.textContent = '已导出：' + path;
+        label.title = path;
+        bar.classList.remove('hidden');
+        if (exportBarTimer) clearTimeout(exportBarTimer);
+        exportBarTimer = setTimeout(() => {
+          exportBarTimer = null;
+          const b = q('export-bar');
+          if (b) b.classList.add('hidden');
+        }, 12000);
+      }
+      function hideExportBar() {
+        if (exportBarTimer) { clearTimeout(exportBarTimer); exportBarTimer = null; }
+        const bar = q('export-bar');
+        if (bar) bar.classList.add('hidden');
+      }
+
       function renderLessonBody() {
         return perfTimed('renderLessonBody', () => {
           const lesson = st.currentLesson;
           if (!lesson) return;
           const banner = q('circled-banner');
           if (lesson.branchAnchorQuote) {
-            banner.innerHTML = '🌿 <strong>分支来源：</strong>从「' + esc(lesson.branchAnchorQuote) + '」展开深挖';
+            banner.innerHTML = '🌿 <strong>分支来源：</strong>从「<button type="button" class="anchor-link" data-cl="open-anchor" data-lesson-id="' + esc(lesson.parentLessonId || '') + '" data-section="' + esc(lesson.branchAnchorSection || '') + '" data-quote="' + esc(lesson.branchAnchorQuote) + '" title="跳到父课原文位置">' + esc(lesson.branchAnchorQuote) + '</button>」展开深挖';
             banner.classList.remove('hidden');
           } else if (lesson.circledPromptSummary) {
             banner.innerHTML = '🎯 <strong>本次聚焦：</strong>' + esc(lesson.circledPromptSummary);
@@ -1731,30 +2519,47 @@ window.__ModuleLoader__.load({
         const stepBtn = q('btn-step-mode');
         const depthBox = q('depth-switcher');
         const typeBadge = q('type-badge');
+        const verBtn = q('btn-versions');
+        const branchBtn = q('btn-branch');
         updateLookupButton();
+        updateVersionsBtn();
+        syncStartForm();
         if (!lesson) {
           q('lesson-title').textContent = '准备开始拆解';
           bc.classList.add('hidden');
+          bc.innerHTML = '';
           stepBtn.classList.add('hidden');
           depthBox.classList.add('hidden');
           typeBadge.classList.add('hidden');
+          if (verBtn) verBtn.classList.add('hidden');
+          if (branchBtn) branchBtn.classList.add('hidden');
+          renderVersionsPanel();
+          renderBranchPanel();
           return;
         }
         q('lesson-title').textContent = lesson.title || '定制化学习课程';
-        const byId = Object.fromEntries(st.lessonsIndex.map((x) => [x.lessonId, x]));
-        const trail = [];
-        const seen = new Set();
-        let cur = lesson;
-        while (cur && !seen.has(cur.lessonId)) {
-          seen.add(cur.lessonId);
-          trail.unshift(cur);
-          cur = cur.parentLessonId ? byId[cur.parentLessonId] : null;
+        const trail = trailOf(lesson);
+        const sibs = siblingsOf(lesson);
+        const si = sibs.findIndex((x) => x && x.lessonId === lesson.lessonId);
+        const isBranch = trail.length > 1;
+        let crumbHtml = '';
+        if (isBranch) {
+          crumbHtml += trail.map((t, i) => i < trail.length - 1
+            ? '<button type="button" class="crumb-btn" data-open-lesson="' + esc(t.lessonId) + '" title="' + esc(t.title || t.lessonId) + '">' + esc(t.title || t.lessonId) + '</button><span class="crumb-sep">›</span>'
+            : '<span class="crumb-current">当前：' + esc(t.title || t.lessonId) + '</span>').join('');
+          crumbHtml += '<button type="button" class="crumb-back-root" data-cl="back-root" data-root-id="' + esc(trail[0].lessonId) + '">↩ 返回主课</button>';
+        } else {
+          crumbHtml += '<span class="crumb-current">当前：' + esc(lesson.title || lesson.lessonId) + '</span>';
         }
-        if (trail.length > 1) {
-          bc.innerHTML = trail.map((t, i) => i < trail.length - 1 ? '<button type="button" class="crumb-btn" data-open-lesson="' + esc(t.lessonId) + '">' + esc(t.title) + '</button><span class="crumb-sep">›</span>' : '<span class="crumb-current">当前：' + esc(t.title) + '</span>').join('');
+        if (sibs.length > 1 && si >= 0) {
+          crumbHtml += '<span class="sib-switch"><button type="button" class="sib-btn" data-cl="sib-prev" title="上一门"' + (si <= 0 ? ' disabled' : '') + '>◀</button><span class="sib-pos" data-cl="sib-pos">' + (si + 1) + ' / ' + sibs.length + '</span><button type="button" class="sib-btn" data-cl="sib-next" title="下一门"' + (si >= sibs.length - 1 ? ' disabled' : '') + '>▶</button></span>';
+        }
+        if (isBranch || sibs.length > 1) {
+          bc.innerHTML = crumbHtml;
           bc.classList.remove('hidden');
         } else {
           bc.classList.add('hidden');
+          bc.innerHTML = '';
         }
         if (lesson.projectType) { typeBadge.textContent = lesson.projectType; typeBadge.classList.remove('hidden'); }
         else typeBadge.classList.add('hidden');
@@ -1763,6 +2568,14 @@ window.__ModuleLoader__.load({
         stepBtn.textContent = st.globalStepMode === 'step' ? '👣 逐块精读' : '📖 全部展开';
         depthBox.classList.remove('hidden');
         depthBox.querySelectorAll('.depth-pill').forEach((b) => b.classList.toggle('active', b.dataset.depth === (lesson.depth || 'L2')));
+        if (verBtn) verBtn.classList.remove('hidden');
+        if (branchBtn) {
+          branchBtn.classList.remove('hidden');
+          branchBtn.classList.toggle('is-on', !!st.branchOpen);
+          branchBtn.setAttribute('aria-expanded', st.branchOpen ? 'true' : 'false');
+        }
+        renderVersionsPanel();
+        renderBranchPanel();
       }
 
       function renderTree() {
@@ -1794,7 +2607,7 @@ window.__ModuleLoader__.load({
         const draw = (it, d) => {
           const active = !!(st.currentLesson && st.currentLesson.lessonId === it.lessonId);
           const meta = [it.depth || 'L2', it.highlightCount ? '圈选 ' + it.highlightCount : '', it.quickNoteCount ? '批注 ' + it.quickNoteCount : '', it.restateCount ? '复述 ' + it.restateCount : '', it.termNoteCount ? '术语 ' + it.termNoteCount : ''].filter(Boolean).join(' · ');
-          return '<div class="tree-branch-group"><div class="tree-node-card ' + (active ? 'active' : '') + '"><div style="min-width:0;flex:1;">' + (it.branchAnchorQuote ? '<div class="tree-anchor">从「' + esc(String(it.branchAnchorQuote).slice(0, 34)) + '」分叉</div>' : '') + '<div class="tree-title">' + (d === 0 ? '🌳 ' : '🌿 ') + esc(it.title) + '</div><div class="tree-meta">' + esc(meta) + '</div></div><div class="tree-actions"><button type="button" class="btn btn-secondary btn-sm" data-open-lesson="' + esc(it.lessonId) + '">' + (active ? '当前' : '打开') + '</button><button type="button" class="btn-danger-ghost" data-del-lesson="' + esc(it.lessonId) + '">删</button></div></div>' + ((kids[it.lessonId] || []).length ? '<div class="tree-children">' + kids[it.lessonId].map((k) => draw(k, d + 1)).join('') + '</div>' : '') + '</div>';
+          return '<div class="tree-branch-group"><div class="tree-node-card ' + (active ? 'active' : '') + '"><div style="min-width:0;flex:1;">' + (it.branchAnchorQuote ? '<button type="button" class="tree-anchor" data-open-anchor="1" data-lesson-id="' + esc(it.parentLessonId || '') + '" data-section="' + esc(it.branchAnchorSection || '') + '" data-quote="' + esc(it.branchAnchorQuote) + '" title="回到原文位置">从「' + esc(String(it.branchAnchorQuote).slice(0, 34)) + '」分叉</button>' : '') + '<div class="tree-title">' + (d === 0 ? '🌳 ' : '🌿 ') + esc(it.title) + '</div><div class="tree-meta">' + esc(meta) + '</div></div><div class="tree-actions"><button type="button" class="btn btn-secondary btn-sm" data-open-lesson="' + esc(it.lessonId) + '">' + (active ? '当前' : '打开') + '</button><button type="button" class="btn-danger-ghost" data-del-lesson="' + esc(it.lessonId) + '">删</button></div></div>' + ((kids[it.lessonId] || []).length ? '<div class="tree-children">' + kids[it.lessonId].map((k) => draw(k, d + 1)).join('') + '</div>' : '') + '</div>';
         };
         const hint = qy ? '<div class="muted-text small-gap">🔍 匹配 ' + list.length + ' / ' + all.length + ' 门课程</div>' : '';
         box.innerHTML = hint + roots.map((r) => draw(r, 0)).join('');
@@ -1866,6 +2679,19 @@ window.__ModuleLoader__.load({
           + '<div class="preview-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="compact-apply">确认整理</button><button type="button" class="btn btn-ghost btn-sm" data-cl="compact-cancel">取消</button></div>';
         box.classList.remove('hidden');
       }
+      function hasDraftMeta(x) {
+        return !!(x && typeof x === 'object' && (x.basis || x.confidence || x.evidence));
+      }
+      function draftBadgeHtml(x) {
+        if (!hasDraftMeta(x)) return '';
+        const basisMap = { self: '本人原话', pasted: '粘贴·未计入', ai: 'AI 推测' };
+        const confMap = { high: '高', medium: '中', low: '低' };
+        let out = '';
+        if (x.basis && basisMap[x.basis]) out += '<span class="draft-badge basis-' + esc(x.basis) + '">' + basisMap[x.basis] + '</span>';
+        if (x.confidence && confMap[x.confidence]) out += '<span class="draft-badge conf-' + esc(x.confidence) + '">置信 ' + confMap[x.confidence] + '</span>';
+        if (x.evidence) out += '<span class="draft-badge evidence">证据：' + esc(shortLabel(x.evidence, 60)) + '</span>';
+        return out;
+      }
       function renderDraftPreview() {
         const box = q('draft-preview');
         if (!box) return;
@@ -1881,6 +2707,7 @@ window.__ModuleLoader__.load({
           const cur = cat.current(p);
           const has = Array.isArray(draft[cat.key]);
           const dr = has ? draft[cat.key] : [];
+          const metaCat = cat.key === 'skills' || cat.key === 'projects' || cat.key === 'sources' || cat.key === 'mastered';
           const curNorms = new Set(cur.map(cat.norm).filter(Boolean));
           const drNorms = new Set(dr.map(cat.norm).filter(Boolean));
           const added = has ? dr.filter((x) => { const n = cat.norm(x); return n && !curNorms.has(n); }) : [];
@@ -1888,9 +2715,19 @@ window.__ModuleLoader__.load({
           let html = '<div class="preview-row"><strong>' + cat.label + '</strong>：当前 ' + cur.length + ' → ' + (has ? '草稿 ' + dr.length : '不动') + '</div>';
           if (has && (added.length || removed.length)) {
             html += '<div class="preview-samples">';
-            if (added.length) html += '<div class="preview-sample-line is-add">＋ 新增 ' + added.length + '：' + added.slice(0, 3).map((x) => esc(shortLabel(cat.labelOf(x)))).join('、') + (added.length > 3 ? ' 等' : '') + '</div>';
+            if (added.length) html += '<div class="preview-sample-line is-add">＋ 新增 ' + added.length + '：' + added.slice(0, 3).map((x) => esc(shortLabel(cat.labelOf(x))) + (metaCat ? draftBadgeHtml(x) : '')).join('、') + (added.length > 3 ? ' 等' : '') + '</div>';
             if (removed.length) html += '<div class="preview-sample-line is-remove">－ 移除 ' + removed.length + '：' + removed.slice(0, 3).map((x) => esc(shortLabel(cat.labelOf(x)))).join('、') + (removed.length > 3 ? ' 等' : '') + '</div>';
             html += '</div>';
+          }
+          // 草稿证据徽章：四类对象（技能/项目/资料来源/已掌握）的 basis / confidence / evidence。
+          // 已出现在上面「新增」前 3 条里的条目已内联徽章，其余带标记的条目在这里补列，保证不遗漏。
+          if (metaCat && has) {
+            const shown = new Set(added.slice(0, 3));
+            const rest = dr.filter((x) => hasDraftMeta(x) && !shown.has(x));
+            if (rest.length) {
+              html += '<div class="draft-evidence-list">' + rest.slice(0, 12).map((x) => '<div class="draft-evidence-item"><span class="draft-evidence-label">' + esc(shortLabel(cat.labelOf(x), 48)) + '</span>' + draftBadgeHtml(x) + '</div>').join('')
+                + (rest.length > 12 ? '<div class="muted-text">… 还有 ' + (rest.length - 12) + ' 条带推断标记</div>' : '') + '</div>';
+            }
           }
           rows.push(html);
         });
@@ -2313,6 +3150,20 @@ window.__ModuleLoader__.load({
         } else if (!nextLesson && prevLesson) {
           resetLessonScoped();
         }
+        // v1.2 版本列表：当前课变化时重置并拉取；同一课内容更新（updatedAt 变了）也刷新计数。
+        let versionsStale = false;
+        if (nextLesson) {
+          const vlid = nextLesson.lessonId;
+          if (changed || !st.versions || st.versions.lessonId !== vlid) {
+            st.versions = { lessonId: vlid, items: [], updatedAt: '', fetched: false, loading: false };
+            st.versionsOpen = false;
+            versionsStale = true;
+          }
+          if (String(st.versions.updatedAt || '') !== String(nextLesson.updatedAt || '')) versionsStale = true;
+        } else {
+          st.versionsOpen = false;
+          if (st.versions && st.versions.lessonId) st.versions = { lessonId: null, items: [], updatedAt: '', fetched: false, loading: false };
+        }
         if (nextLesson) {
           const secs = Array.isArray(nextLesson.sections) ? nextLesson.sections : [];
           Object.keys(st.pendingExpand).forEach((sid) => {
@@ -2351,6 +3202,10 @@ window.__ModuleLoader__.load({
         }
         st.stateSig = computeStateSig(data);
         renderAll();
+        if (nextLesson && versionsStale) {
+          st.versions.updatedAt = String(nextLesson.updatedAt || '');
+          refreshVersions(nextLesson.lessonId);
+        }
         if (data.autoCompacted) {
           const stats = (data.autoCompacted && data.autoCompacted.stats && typeof data.autoCompacted.stats === 'object') ? data.autoCompacted.stats : data.autoCompacted;
           const merged = sumCounts(stats && stats.merged);
@@ -2393,12 +3248,94 @@ window.__ModuleLoader__.load({
           }
           return;
         }
+        // v1.2：文件查看浮层打开时拦截其它点击；点关闭 / 遮罩 / Esc 关闭。
+        const fvEl = q('file-viewer');
+        if (fvEl && !fvEl.classList.contains('hidden')) {
+          if (t.closest('[data-cl="file-viewer-close"]')) { closeFileViewer(); return; }
+          if (t.closest('[data-cl="file-copy-path"]')) { await copyViewerPath(); return; }
+          if (!t.closest('.file-viewer-box')) closeFileViewer();
+          return;
+        }
+        // v1.2：导出操作条
+        if (t.closest('[data-cl="open-export-folder"]')) {
+          try {
+            const res = await jpost('/open-export-folder', {});
+            if (res && res.ok === false) {
+              const dir = res.dir || st.exportPath || '';
+              toast('打开文件夹失败：' + (res.error || '未知错误') + (dir ? '（' + dir + '）' : ''));
+            }
+            else toast('已打开导出文件夹 📂');
+          } catch (err) {
+            const dir = (err && err.data && err.data.dir) || st.exportPath || '';
+            toast('打开文件夹失败：' + ((err && err.message) || '未知错误') + (dir ? '（' + dir + '）' : ''));
+          }
+          return;
+        }
+        if (t.closest('[data-cl="export-bar-close"]')) { hideExportBar(); return; }
         const tabBtn = t.closest('.tab-btn');
         if (tabBtn) return switchTab(tabBtn.dataset.tab);
 
         if (t.closest('[data-cl="btn-go-profile"]')) return switchTab('profile');
-        if (t.closest('[data-cl="btn-start"]')) {
-          return sendToChat('用定制化学习拆解当前项目，先用 30 秒客户视角说清能干嘛，再调用 custom_learning_render 逐块推到右侧阅读器。');
+        // v1.2：开课表单（深度 / 按需展开版）
+        const sdBtn = t.closest('[data-start-depth]');
+        if (sdBtn) {
+          const d = String(sdBtn.getAttribute('data-start-depth') || '');
+          if (/^L[1-4]$/.test(d)) {
+            st.startOpts = { depth: d, skeleton: !!(st.startOpts && st.startOpts.skeleton) };
+            persistStartOpts();
+            syncStartForm();
+          }
+          return;
+        }
+        if (t.closest('[data-cl="btn-start"]')) return sendToChat(buildStartMessage());
+        // v1.2：版本面板 / 分支面板 / 面包屑 / 兄弟切换 / 锚点
+        if (t.closest('[data-cl="btn-versions"]')) { await toggleVersionsPanel(); return; }
+        if (t.closest('[data-cl="versions-close"]')) { st.versionsOpen = false; renderVersionsPanel(); updateVersionsBtn(); return; }
+        const restoreBtn = t.closest('[data-restore-version]');
+        if (restoreBtn) { await restoreVersion(restoreBtn.getAttribute('data-restore-version')); return; }
+        if (t.closest('[data-cl="btn-branch"]')) { toggleBranchPanel(); return; }
+        if (t.closest('[data-cl="branch-close"]')) { st.branchOpen = false; lsSet('cl:branchPanel', '0'); renderBranchPanel(); return; }
+        const bpToggle = t.closest('[data-bp-toggle]');
+        if (bpToggle) {
+          const bid = bpToggle.getAttribute('data-bp-toggle') || '';
+          if (bid) {
+            st.bpCollapsed = Object.assign({}, st.bpCollapsed || {});
+            if (st.bpCollapsed[bid]) delete st.bpCollapsed[bid]; else st.bpCollapsed[bid] = true;
+            saveBpCollapsed();
+            renderBranchPanel();
+          }
+          return;
+        }
+        const anchorBtn = t.closest('[data-open-anchor], [data-cl="open-anchor"]');
+        if (anchorBtn) {
+          await openAnchor(
+            anchorBtn.getAttribute('data-lesson-id') || anchorBtn.dataset.lessonId || '',
+            anchorBtn.getAttribute('data-section') || anchorBtn.dataset.section || '',
+            anchorBtn.getAttribute('data-quote') || anchorBtn.dataset.quote || ''
+          );
+          return;
+        }
+        const backRootBtn = t.closest('[data-cl="back-root"]');
+        if (backRootBtn && st.currentLesson) {
+          const root = trailOf(st.currentLesson)[0] || st.currentLesson;
+          const inPanel = !!backRootBtn.closest('[data-cl="branch-panel"]');
+          if (root.lessonId && root.lessonId !== st.currentLesson.lessonId) {
+            await loadState(root.lessonId);
+            if (!inPanel) switchTab('reader');
+          } else {
+            if (!inPanel) switchTab('reader');
+            toast('已经在主课啦');
+          }
+          return;
+        }
+        const sibBtn = t.closest('[data-cl="sib-prev"], [data-cl="sib-next"]');
+        if (sibBtn && st.currentLesson && !sibBtn.disabled) {
+          const list = siblingsOf(st.currentLesson);
+          const at = list.findIndex((x) => x && x.lessonId === st.currentLesson.lessonId);
+          const dir = sibBtn.matches('[data-cl="sib-next"]') ? 1 : -1;
+          const tgt = at >= 0 ? list[at + dir] : null;
+          if (tgt && tgt.lessonId) await loadState(tgt.lessonId);
+          return;
         }
         if (t.closest('[data-cl="btn-lookup"]')) {
           st.lookupMode = !st.lookupMode;
@@ -2419,19 +3356,20 @@ window.__ModuleLoader__.load({
           return;
         }
         const dp = t.closest('.depth-pill');
-        if (dp && st.currentLesson && dp.dataset.depth !== st.currentLesson.depth) {
-          const targetDepth = dp.dataset.depth;
-          const ok = await showConfirm({
-            title: '切换为 ' + targetDepth + '？',
-            message: '切换为 ' + targetDepth + ' 会重写整篇课程（约耗时/token 较多），继续？',
-            confirmLabel: '继续重写',
-          });
-          if (!ok) return;
-          return sendToChat('请把《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）切换为 ' + targetDepth + ' 深度重写，并调用 custom_learning_render 刷新右侧阅读器。');
-        }
+        if (dp && st.currentLesson) { await onDepthPillClick(dp.dataset.depth); return; }
 
+        const openFileBtn = t.closest('[data-open-file]');
+        if (openFileBtn) {
+          await openFileViewer(openFileBtn.getAttribute('data-open-file') || openFileBtn.dataset.openFile || '', openFileBtn.getAttribute('data-file-label') || '');
+          return;
+        }
         const openBtn = t.closest('[data-open-lesson]');
-        if (openBtn) { await loadState(openBtn.dataset.openLesson); switchTab('reader'); return; }
+        if (openBtn) {
+          const inBranchPanel = !!openBtn.closest('[data-cl="branch-panel"]');
+          await loadState(openBtn.dataset.openLesson);
+          if (!inBranchPanel) switchTab('reader');
+          return;
+        }
         const delBtn = t.closest('[data-del-lesson]');
         if (delBtn) {
           const id = delBtn.dataset.delLesson;
@@ -2486,6 +3424,7 @@ window.__ModuleLoader__.load({
             try {
               const r = await jpost('/export', { lessonId: lid });
               toast('已导出：' + ((r && r.filePath) || ''), 4200);
+              if (r && r.filePath) showExportBar(r.filePath);
             } catch (err) { toast('导出失败：' + err.message); }
           }
           return;
@@ -2645,6 +3584,7 @@ window.__ModuleLoader__.load({
           try {
             const r = await jpost('/export', { lessonId: st.currentLesson.lessonId });
             toast('已导出：' + ((r && r.filePath) || ''), 4200);
+            if (r && r.filePath) showExportBar(r.filePath);
           } catch (err) { toast('导出失败：' + err.message); }
           return;
         }
@@ -2653,6 +3593,88 @@ window.__ModuleLoader__.load({
           if (!list.length) return;
           const lines = list.map((x, i) => (i + 1) + '. [' + x.sectionTitle + '] 「' + x.quote + '」' + (x.note ? '（备注：' + x.note + '）' : ''));
           return sendToChat('【划词开分支·重追问】针对我在《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）里圈出的 ' + list.length + ' 处不懂的地方，请逐一彻底拆透（直白优先、配 visualSteps），调用 custom_learning_render 传入 parentLessonId: "' + st.currentLesson.lessonId + '"、branchAnchorQuote: "' + list[0].quote.slice(0, 60) + '"：\n' + lines.join('\n'), '正在为圈选内容开分支精讲 🌿');
+        }
+
+        // v1.2：画像导出 / 导入 / 从对话推断
+        if (t.closest('[data-cl="btn-profile-export"]')) {
+          try {
+            const res = await jget('/profile/export');
+            if (res && res.ok === false) { toast('导出画像失败：' + (res.error || '未知错误')); return; }
+            downloadJson('custom-learning-profile-' + ymdStamp() + '.json', res);
+            toast('已导出画像 ⬇️');
+          } catch (err) { toast('导出画像失败：' + err.message); }
+          return;
+        }
+        if (t.closest('[data-cl="btn-profile-import"]')) {
+          const fi = q('profile-import-file');
+          if (fi) { try { fi.value = ''; } catch { /* ignore */ } fi.click(); }
+          return;
+        }
+        if (t.closest('[data-cl="btn-infer-profile"]')) return sendToChat(INFER_PROFILE_MESSAGE, '已发给 AI，正在从对话推断你的画像… 🧠');
+        if (t.closest('[data-cl="import-cancel"]')) { st.profileImport = null; renderProfileImportPreview(); return; }
+        if (t.closest('[data-cl="import-apply"]')) {
+          const imp = st.profileImport;
+          if (!imp) return;
+          const ow = q('import-mode-overwrite');
+          const mode = ow && ow.checked ? 'overwrite' : 'merge';
+          try {
+            const res = await jpost('/profile/import/apply', { bundle: imp.bundle, mode, hash: imp.hash });
+            if (res && res.ok === false) {
+              toast('导入画像失败：' + (res.error || '未知错误'));
+              await previewProfileImport(imp.bundle);
+              return;
+            }
+            st.profileImport = null;
+            renderProfileImportPreview();
+            if (res && ('currentLesson' in res || 'profile' in res)) hydrate(res);
+            else await loadState(st.currentLesson ? st.currentLesson.lessonId : undefined, { force: true });
+            if (res && !res.profile) await loadState(st.currentLesson ? st.currentLesson.lessonId : undefined, { force: true });
+            toast('已导入画像（已存快照，可撤销）');
+          } catch (err) {
+            if (err && (err.status === 409 || err.code === 'CONFLICT')) toast('画像已变化，已重新预览，请确认后再导入');
+            else toast('导入画像失败：' + err.message);
+            await previewProfileImport(imp.bundle);
+          }
+          return;
+        }
+
+        // v1.2：课程包导出 / 导入
+        if (t.closest('[data-cl="btn-export-package"]')) {
+          const cur = st.currentLesson;
+          if (!cur) { toast('请先打开一门课程再导出课程包'); return; }
+          try {
+            const res = await jpost('/lesson/export-package', { lessonId: cur.lessonId });
+            if (res && res.ok === false) { toast('导出课程包失败：' + (res.error || '未知错误')); return; }
+            const pkg = Object.assign({}, res || {});
+            delete pkg.ok;
+            delete pkg.fileName;
+            downloadJson((res && res.fileName) || ('lesson-' + cur.lessonId + '-' + ymdStamp() + '.json'), pkg.kind ? pkg : res);
+            toast('已导出课程包 ⬇️');
+          } catch (err) { toast('导出课程包失败：' + err.message); }
+          return;
+        }
+        if (t.closest('[data-cl="btn-import-package"]')) {
+          const pi = q('package-import-file');
+          if (pi) { try { pi.value = ''; } catch { /* ignore */ } pi.click(); }
+          return;
+        }
+        if (t.closest('[data-cl="pkg-cancel"]')) { st.pkgImport = null; renderPackageImportPreview(); return; }
+        if (t.closest('[data-cl="pkg-apply"]')) {
+          const imp = st.pkgImport;
+          if (!imp) return;
+          const rep = q('pkg-mode-replace');
+          const mode = rep && rep.checked ? 'replace' : 'copy';
+          try {
+            const res = await jpost('/lesson/import-package/apply', { package: imp.package, mode });
+            if (res && res.ok === false) { toast('导入课程包失败：' + (res.error || '未知错误')); return; }
+            st.pkgImport = null;
+            renderPackageImportPreview();
+            if (res && ('currentLesson' in res)) hydrate(res);
+            else await loadState(res && res.lessonId, { force: true });
+            switchTab('reader');
+            toast('已导入课程包');
+          } catch (err) { toast('导入课程包失败：' + err.message); }
+          return;
         }
 
         // 画像整理
@@ -2762,6 +3784,14 @@ window.__ModuleLoader__.load({
       const onChange = async (e) => {
         const t = e.target;
         if (!t || !t.matches) return;
+        if (t.matches('[data-cl="start-skeleton"]')) {
+          st.startOpts = { depth: currentStartDepth(), skeleton: !!t.checked };
+          persistStartOpts();
+          syncStartForm();
+          return;
+        }
+        if (t.matches('[data-cl="profile-import-file"]')) { await onProfileImportFileChange(t); return; }
+        if (t.matches('[data-cl="package-import-file"]')) { await onPackageImportFileChange(t); return; }
         if (t.matches('[data-note-hl]') && st.currentLesson) {
           const hid = t.dataset.noteHl;
           const it = getHighlights().find((x) => x.id === hid);
@@ -2827,6 +3857,8 @@ window.__ModuleLoader__.load({
       const onDocKeyDown = (e) => {
         if (!e || (e.key !== 'Escape' && e.key !== 'Esc')) return;
         if (modalState) { e.preventDefault(); finishModal(false); return; }
+        const fvNow = q('file-viewer');
+        if (fvNow && !fvNow.classList.contains('hidden')) { e.preventDefault(); closeFileViewer(); return; }
         if (termLayerEl && !termLayerEl.classList.contains('hidden')) { e.preventDefault(); popTerm(); return; }
         if (lookupConfirmEl && !lookupConfirmEl.classList.contains('hidden')) { e.preventDefault(); hideLookupConfirm(); st.pendingSel = null; return; }
         if (popoverEl && !popoverEl.classList.contains('hidden')) { e.preventDefault(); hidePop(); return; }
@@ -2910,6 +3942,7 @@ window.__ModuleLoader__.load({
         if (es) { try { es.close(); } catch { /* ignore */ } }
         if (sseTimer) { clearTimeout(sseTimer); sseTimer = null; }
         if (st.toastTimer) clearTimeout(st.toastTimer);
+        if (exportBarTimer) { clearTimeout(exportBarTimer); exportBarTimer = null; }
         Object.keys(expandTimers).forEach((k) => clearTimeout(expandTimers[k]));
         if (undoState && undoState.timer) clearTimeout(undoState.timer);
         undoState = null;

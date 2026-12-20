@@ -51,6 +51,49 @@ test('SKILL_BODY：画像精简', () => {
   );
 });
 
+test('SKILL_BODY：开课深度（本次 depth 覆盖，仅本次，不改画像默认）', () => {
+  assertIncludesAll(
+    sectionOf('开课深度'),
+    ['本次 depth=L1..L4', 'render', 'depth', '仅本次', '不改画像默认', '没指定时用画像默认'],
+    '开课深度'
+  );
+});
+
+test('SKILL_BODY：画像推断（证据口径、confidence/evidence/basis、只出草稿）', () => {
+  assertIncludesAll(
+    sectionOf('画像推断'),
+    [
+      '【画像推断】',
+      '本人组织语言',
+      '提问、解释、复述、纠正 AI、自己敲的操作/反馈',
+      '粘贴/转发',
+      'basis:"pasted"',
+      '不算能力证据',
+      'AI 自己的输出、工具结果、日志不入证据',
+      '问过≠不会、没问过≠会',
+      '掌握/熟练',
+      '至少 1 条本人能力证据或用户确认',
+      'confidence',
+      'low/medium/high',
+      'evidence',
+      '≤60 字',
+      'basis',
+      'self/pasted/ai',
+      '自述标待确认',
+      '只做增量',
+      'custom_learning_propose_profile',
+      '不要调用 `custom_learning_update_profile`',
+      '右侧「知识地图」审核',
+    ],
+    '画像推断'
+  );
+});
+
+test('SKILL_BODY：v1.2 增补后仍精炼（≤2800 字）', () => {
+  assert.ok(SKILL_BODY.length <= 2800, `SKILL_BODY ${SKILL_BODY.length} > 2800`);
+  assert.ok(SKILL_BODY.length > 2089, '应包含 v1.2 新增两节');
+});
+
 test('SKILL_BODY：预算（lean/standard/deep 与 content/summary 规则）', () => {
   assertIncludesAll(
     sectionOf('预算'),

@@ -215,6 +215,59 @@ test('explain_terms / update_section / propose_profile 参数形状', () => {
   assert.equal(propose.properties.weaknesses.items.type, 'string');
 });
 
+test('propose_profile 草稿条目带 confidence/evidence/basis（仅草稿；update_profile 不共享）', () => {
+  const { byName } = makeHarness({});
+  const draft = byName.custom_learning_propose_profile.parameters.properties;
+  for (const key of ['skills', 'projects', 'sources', 'mastered']) {
+    const item = draft[key].items;
+    assert.equal(item.type, 'object');
+    assert.equal(item.properties.confidence.type, 'string');
+    assert.deepEqual(item.properties.confidence.enum, ['low', 'medium', 'high']);
+    assert.equal(item.properties.evidence.type, 'string');
+    assert.equal(item.properties.basis.type, 'string');
+    assert.deepEqual(item.properties.basis.enum, ['self', 'pasted', 'ai']);
+    for (const meta of ['confidence', 'evidence', 'basis']) {
+      assert.ok(!(item.required || []).includes(meta), `${key} 的 ${meta} 必须可选`);
+    }
+  }
+  // 原有 required 不变
+  assert.deepEqual(draft.skills.items.required, ['domain', 'level']);
+  assert.deepEqual(draft.projects.items.required, ['name']);
+  assert.deepEqual(draft.sources.items.required, ['type', 'title']);
+  assert.deepEqual(draft.mastered.items.required, ['domain', 'concept', 'intuition']);
+  // 共享 schema 不被污染：update_profile 的增/改条目都不带这三个字段
+  const upd = byName.custom_learning_update_profile.parameters.properties;
+  for (const key of ['addSkill', 'addProject', 'addSource', 'addMastered', 'replaceSkills', 'replaceProjects', 'replaceSources', 'replaceMastered']) {
+    const item = upd[key].items || upd[key];
+    for (const meta of ['confidence', 'evidence', 'basis']) {
+      assert.equal(item.properties[meta], undefined, `update_profile.${key} 不应带 ${meta}`);
+    }
+  }
+});
+
+test('propose_profile：草稿条目的 confidence/evidence/basis 原样透传给 store.saveProfileDraft', async () => {
+  const calls = [];
+  const h = makeHarness({
+    async saveProfileDraft(args) {
+      calls.push(args);
+      return { ok: true };
+    },
+  });
+  const args = {
+    summary: '画像推断草稿',
+    skills: [{ domain: 'Node.js', level: '熟练', notes: '自述', confidence: 'high', evidence: '我写过 Node 脚本', basis: 'self' }],
+    projects: [{ name: 'Demo', detail: '拆卡片', confidence: 'low', evidence: '我贴过一段文档', basis: 'pasted' }],
+    sources: [{ type: '对话', title: '自述', takeaways: '零基础', confidence: 'medium', evidence: '我没怎么用过', basis: 'self' }],
+    mastered: [{ domain: 'AI', concept: 'Token', intuition: '模型读的字块', confidence: 'low', evidence: 'AI 推测', basis: 'ai' }],
+    weaknesses: ['量化'],
+  };
+  const res = await h.byName.custom_learning_propose_profile.execute(args, {});
+  assert.equal(res.ok, true);
+  assert.deepEqual(calls, [args]);
+  assert.equal(calls[0].skills[0].basis, 'self');
+  assert.equal(calls[0].mastered[0].confidence, 'low');
+});
+
 // ---------------------------------------------------------------------------
 // execute：原有工具
 // ---------------------------------------------------------------------------
@@ -573,6 +626,6 @@ test('update_profile：replace* 与原有字段原样透传，广播并返回路
   assert.deepEqual(h.sessions, ['sess-7']);
 });
 
-test('VERSION 为 1.1.0', () => {
-  assert.equal(VERSION, '1.1.0');
+test('VERSION 为 1.2.0', () => {
+  assert.equal(VERSION, '1.2.0');
 });

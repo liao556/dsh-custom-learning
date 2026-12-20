@@ -2,7 +2,7 @@
 
 把 AI 做完的复杂项目拆成 **先当 30 秒客户看懂，再每次只看 1 张短卡片** 的可视化学习体验：分步图解、层级划词追问、可点的术语卡、学习树地图、费曼复述双图检验与多途径个人知识地图。
 
-当前版本 **1.1.0**。变更明细见 [CHANGELOG.md](CHANGELOG.md)；最初版 1.0.0 的完整源码保留在 `releases/v1.0.0-original/`。
+当前版本 **1.2.0**。变更明细见 [CHANGELOG.md](CHANGELOG.md)；1.0.0 与 1.1.0 的源码保留在 `releases/v1.0.0-original/`、`releases/v1.1.0/`，也可以用 git tag 切回。
 
 ## 环境
 
@@ -54,7 +54,15 @@ cd ~/.dsh/profiles/desktop && pnpm install
 - **费曼复述双图对比**：用自己的话讲一遍，AI 画出「你的认知模型 vs 完整模型」。
 - **🧹 画像整理**：知识地图页顶部显示条数 / 字节数 / 归档数；「整理画像」（本地确定性合并、去重、超出阈值的旧条目移入归档，先预览、应用前自动写快照）、「让 AI 精简」（只出草稿，看差异、点应用才生效）、「撤销上次整理」；`autoCompact` 默认开启、仅本地、24 小时最多一次。
 - **按需展开（可选，省 token）**：说「按需展开版拆解」时模块只生成 `summary` 占位，点「展开这块」再单独生成正文；默认仍完整生成。
-- **稳定性**：软删除回收站 + 撤销、统一确认弹窗、草稿不丢、难度切换先确认、划词匹配容错、学习树搜索、本地接口来源校验（Origin / Content-Type）、写入串行队列。
+- **稳定性**：软删除回收站 + 撤销、统一确认弹窗、草稿不丢、划词匹配容错、学习树搜索、本地接口来源校验（Origin / Content-Type）、写入串行队列。
+- **🕘 版本历史（v1.2）**：整课被重写（切深度/重渲染）前自动把旧版存进 `lessons/.history/<id>/`（每课最近 20 版）；头部「🕘 版本」可查看并恢复；点深度 pill 时，已有该深度版本则即时切回（当前版自动存档），没有才提示确认后重新生成。
+- **开课选深度（v1.2）**：阅读器空状态可选 L1–L4（默认取画像里的默认值，只本次生效）+「按需展开版」勾选；不再写死画像。
+- **📄 fileLinks 可点（v1.2）**：模块下方的「相关文件」按钮点击弹出只读源码查看层（真实文件内容、完整路径、复制路径、Esc 关闭）；绝对路径 / `file://` / 相对当前进程目录均可。
+- **🌿 阅读器内分支导航（v1.2）**：头部「🌿 分支」开关（多级、可折叠、当前高亮、直接点击换课）；常显面包屑（祖先可点 + 返回主课）；`◀ 2/5 ▶` 兄弟切换；「从「原句」分叉」可跳回父课对应模块并高亮定位。
+- **画像导出 / 导入（v1.2）**：知识地图页「⬇️ 导出画像」下载 JSON bundle（技能/项目/来源/已掌握/待补/历史/偏好/设置/草稿备份）；「⬆️ 导入画像」选文件 → 预览新增/跳过条数 → 选「合并」或「覆盖」→ 应用前自动存快照，可用「撤销上次整理」回退。
+- **从对话推断画像 V1（v1.2）**：知识地图页「🧠 从对话推断我的画像」发一条固定指令；规则是只认本人组织语言的证据（粘贴/转发/AI 输出不算），每条带置信度、原话证据、来源徽章；只出草稿，确认前不改档案。
+- **导出改进（v1.2）**：md 默认改存 `~/Documents/custom-learning-notes/<标题>.md`（不存在 Documents 时 `~/custom-learning-notes`），可用设置 `exportDir` 改；重复导出覆盖同一文件；导出后操作条有「📂 打开文件夹」。
+- **课程包（v1.2）**：学习树页「⬇️ 导出当前课程包」「⬆️ 导入课程包」（JSON，含备注/术语卡）；导入先预览，id 冲突可选「复制为新课」或「覆盖（旧版先归档）」；可完整还原可视化。
 
 ## 数据位置
 
@@ -62,26 +70,34 @@ cd ~/.dsh/profiles/desktop && pnpm install
 - 导出笔记：`~/.gemini/custom-learning/notes/`
 - 课程与缓存：`~/.dsh/custom-learning-data/`
   - `lessons/`、`index.json`（数组）
-  - `settings.json`、`profile/archive.md`、`profile/snapshots/`、`profile-draft.json`、`lessons/.trash/`
+  - `settings.json`（含 `autoCompact`、`compactThresholds`、`exportDir`）、`profile/archive.md`、`profile/snapshots/`、`profile-draft.json`、`lessons/.trash/`
+  - `lessons/.history/<lessonId>/<versionId>.json`（v1.2 版本历史，每课最近 20 版）
+- 导出笔记（v1.2 起默认）：`~/Documents/custom-learning-notes/<标题>.md`（可用 `settings.exportDir` 改；旧的 `~/.gemini/custom-learning/notes/` 文件不迁移）
 
 兼容约束：`index.json` 仍是数组，profile 仍是同一份 markdown，lesson JSON 只增字段；**v1.0.0 仍能直接读 v1.1 的数据**（忽略新增字段）。
 
-## 回退到最初版 1.0.0
+## 回退到旧版（1.1.0 / 1.0.0）
 
-仓库带了原始插件源码 `releases/v1.0.0-original/`：
+三种方式任选：
 
 ```bash
-# 覆盖回 1.0.0（Linux / macOS）
-cp -r releases/v1.0.0-original/. ~/.dsh/plugins/dsh-custom-learning/
+# 1) 用自带快照覆盖（Linux / macOS）
+cp -r releases/v1.1.0/. ~/.dsh/plugins/dsh-custom-learning/     # 回 v1.1.0
+cp -r releases/v1.0.0-original/. ~/.dsh/plugins/dsh-custom-learning/  # 回 v1.0.0
 # 然后重启 DSH
+
+# 2) 用 git tag 切源码（改完同样重启）
+git checkout v1.1.0 -- client.js lib package.json cordis.patch.yml
+
+# 3) 另开目录校验 tag：git worktree add ../cl-v1.1 v1.1.0
 ```
 
-注意：v1.0.0 看不到术语卡、归档、回收站；且它在重写课程时会丢掉 v1.1 新增的字段（termNotes 等）。需要完整回滚请同时恢复你自己的数据快照。Windows 上也可以用 Git 切回旧 tag 的源码（见 Releases）。
+注意：回退到 1.0.0 看不到术语卡、归档、回收站、版本历史；1.1.0 看不到 v1.2 的版本历史/课程包；旧版在重写课程时会丢掉不认识的字段。要完整回滚请同时恢复你的数据快照。
 
 ## 开发与测试
 
 ```bash
-node --test test/*.test.mjs     # 102 项，全部在临时目录跑，不碰真实数据
+node --test test/*.test.mjs     # 142 项，全部在临时目录跑，不碰真实数据
 node --check client.js
 node --check lib/index.js
 node test/measure-tools.mjs     # 量工具定义字符数（预算：全 8 个 ≤ 4500，render ≤ 2400）

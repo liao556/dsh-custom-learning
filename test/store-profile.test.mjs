@@ -33,6 +33,7 @@ test('settings: defaults, whitelist/validation on update, persistence and corrup
       profileBytes: 8000,
     },
     profileAutoCompactAt: null,
+    exportDir: null,
   });
 
   const updated = await store.updateSettings({
@@ -498,7 +499,8 @@ test('maybeAutoCompact can be called directly and returns stats or null', async 
 });
 
 test('mixed concurrent profile / lesson / export / compact operations neither deadlock nor lose data', async (t) => {
-  const { store } = await makeTempStore(t);
+  const { store, dirs } = await makeTempStore(t);
+  await store.updateSettings({ exportDir: path.join(dirs.root, 'exports-mix') });
   await store.saveLesson({ lessonId: 'mix-1', title: '混合一', sections: [{ id: 's1', title: 'S', content: 'c' }] });
   await store.saveLesson({ lessonId: 'mix-2', title: '混合二', sections: [{ id: 's1', title: 'S', content: 'c' }] });
   await store.updateProfile({ addSkill: { domain: 'S0', level: '了解', notes: '' } });

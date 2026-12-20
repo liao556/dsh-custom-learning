@@ -1,5 +1,30 @@
 # 变更记录
 
+## v1.2.0（2026-12-21）
+
+依据双系统 Go2 测试反馈包（`custom-learning_反馈包_20261221.zip`）实现。
+
+### 新功能
+
+- **版本历史**：`saveLesson` 在覆盖已有课程且正文有变化前，把旧版完整快照存入 `lessons/.history/<lessonId>/<versionId>.json`（每课保留最近 20 版；notes/术语卡不计入签名，加注释不产生版本）；`GET /lessons/versions`、`POST /lessons/versions/restore`；恢复前当前版先存档。
+- **阅读器版本面板**：头部 `🕘 版本` 列出历史版本并可恢复；点深度 pill 时，若存在该深度的历史版本则即时切回（不重新生成），否则确认后生成新版（旧版自动存档）。
+- **开课选深度**：空状态选 L1–L4（仅本次）+「按需展开版」；消息模板带 `depth=`，skill 约定按用户指定 depth。
+- **fileLinks 可点**：新增 `POST /file/read`（只读、256 KB 上限、绝对路径/`file://`/相对 cwd）；点击文件按钮弹出源码查看层（标题、完整路径、复制路径、Esc 关闭）。
+- **分支导航**：头部 `🌿 分支` 多级可折叠分支树、常显面包屑、`◀ ▶` 兄弟切换、返回主课；「从「原句」分叉」/ banner 可跳回父课对应模块并高亮定位。
+- **画像导出/导入**：`GET /profile/export`、`POST /profile/import/preview`、`POST /profile/import/apply`；浏览器下载/上传 JSON bundle（技能/项目/来源/已掌握/待补/历史/偏好/设置/草稿备份）；预览新增/跳过条数；合并（只补缺）或覆盖（整份替换）；应用前写快照，可撤销；hash 冲突返回 409。
+- **从对话推断画像 V1**：知识地图页按钮发固定【画像推断】指令；`custom_learning_propose_profile` 条目新增仅草稿字段 `confidence / evidence / basis`；草稿预览显示来源徽章与证据原话；应用时剥离，profile 格式不变。
+- **导出改进**：`settings.exportDir`（默认 `~/Documents/custom-learning-notes`，无 Documents 用 `~/custom-learning-notes`）；md 文件名稳定为 `<标题>.md`，重复导出覆盖；`POST /open-export-folder` + 导出操作条「📂 打开文件夹」。
+- **课程包**：`POST /lesson/export-package`、`/lesson/import-package/preview`、`/lesson/import-package/apply`；JSON 含完整 lesson（备注/术语卡）；导入预览；冲突可选复制为新 id 或覆盖（先归档）；缺失 parent 置空；白名单清洗 + 2 MB 上限。
+- 版本号 1.1.0 → 1.2.0；新增 HTTP 接口汇总：`GET /lessons/versions`、`POST /lessons/versions/restore`、`POST /file/read`、`POST /open-export-folder`、`GET /profile/export`、`POST /profile/import/preview|apply`、`POST /lesson/export-package`、`POST /lesson/import-package/preview|apply`；`settings` 增加 `exportDir`。
+
+### 测试 / 验证
+
+- `node --test test/*.test.mjs` → **142 / 142**（新增 `host-v12`、`store-v12-history`、`store-v12-transfer` 等）。
+- 真实 host + store + 无头 Edge 冒烟 → **118 / 118**。
+- 性能对比 → PASS（`buildState` 等 7 项无回归；`/state` 12357 → 12374 B；工具定义 4237 → 4261 字符）。
+- v1 兼容检查 → **30 / 30**（含旧 store 忽略 v1.2 的 history/exportDir 等新字段）。
+- 回退：`releases/v1.1.0/`、`releases/v1.0.0-original/`，或 git tag `v1.1.0` / 本版 `v1.2.0`。
+
 ## v1.1.0（2026-12-21）
 
 ### 新功能

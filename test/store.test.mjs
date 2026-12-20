@@ -692,8 +692,10 @@ test('deleteLesson prunes .trash to the newest 100 files', async (t) => {
 // export + history
 // ---------------------------------------------------------------------------
 
-test('exportNote writes YYYY-MM-DD-HHmmss-<slug>.md and appends deduped, capped history', async (t) => {
+test('exportNote writes <slug>.md into exportDir and appends deduped, capped history', async (t) => {
   const { store, dirs } = await makeTempStore(t);
+  const exportDir = path.join(dirs.root, 'exports');
+  await store.updateSettings({ exportDir });
   await store.saveLesson({
     lessonId: 'exp-1',
     title: '猫 Meme 入门',
@@ -703,8 +705,10 @@ test('exportNote writes YYYY-MM-DD-HHmmss-<slug>.md and appends deduped, capped 
 
   const r = await store.exportNote('exp-1');
   assert.equal(r.ok, true);
-  assert.equal(path.dirname(r.filePath), dirs.notesDir);
-  assert.match(path.basename(r.filePath), /^\d{4}-\d{2}-\d{2}-\d{6}-猫-Meme-入门\.md$/);
+  assert.equal(r.dir, exportDir);
+  assert.equal(path.dirname(r.filePath), exportDir);
+  assert.equal(path.basename(r.filePath), '猫-Meme-入门.md');
+  assert.equal(r.overwritten, false);
   assert.equal(r.fileUri, pathToFileURL(r.filePath).href);
   const text = await fs.readFile(r.filePath, 'utf8');
   assert.ok(text.includes('# 《猫 Meme 入门》定制化学习笔记'));
@@ -716,7 +720,8 @@ test('exportNote writes YYYY-MM-DD-HHmmss-<slug>.md and appends deduped, capped 
 
   // re-exporting the same lesson does not duplicate its history line
   const r2 = await store.exportNote('exp-1');
-  assert.notEqual(r2.filePath, r.filePath);
+  assert.equal(r2.filePath, r.filePath);
+  assert.equal(r2.overwritten, true);
   profile = await store.readProfile();
   assert.equal(profile.history.length, 1);
 
@@ -802,6 +807,7 @@ test('per-file serial queues keep concurrent writes from losing updates', async 
   assert.equal(profile.skills.length, 6);
 
   // concurrent exports of different lessons -> all history lines present (cap 50) and files written
+  await store.updateSettings({ exportDir: path.join(dirs.root, 'exports-conc') });
   const exported = await Promise.all([
     store.exportNote('conc-0'),
     store.exportNote('conc-1'),
