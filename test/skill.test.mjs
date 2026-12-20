@@ -89,9 +89,52 @@ test('SKILL_BODY：画像推断（证据口径、confidence/evidence/basis、只
   );
 });
 
-test('SKILL_BODY：v1.3.1 工作台写法规则增补后仍精炼（≤4500 字）', () => {
-  assert.ok(SKILL_BODY.length <= 4500, `SKILL_BODY ${SKILL_BODY.length} > 4500`);
+// v1.4：工作台拆成「代码辅助理解 / 项目验收」两模块，SKILL_BODY 增补了三条新消息 token 与旧 token 兼容说明，
+// 实测约 4859 字；字数上限由 4500 调到 5000（工具定义预算 6200 不变，SKILL_BODY 不计入工具预算）。
+test('SKILL_BODY：v1.4 模块拆分与消息 token 增补后仍精炼（≤5000 字）', () => {
+  assert.ok(SKILL_BODY.length <= 5000, `SKILL_BODY ${SKILL_BODY.length} > 5000`);
   assert.ok(SKILL_BODY.length > 2089, '应包含 v1.2 新增两节');
+});
+
+test('SKILL_BODY：v1.4 代码辅助理解 / 项目验收拆成并列独立模块，验收与补测试可选', () => {
+  const section = sectionOf('工作台');
+  assertIncludesAll(
+    section,
+    [
+      '「代码辅助理解」与「项目验收」是两个并列、互相独立的模块（右侧两个独立标签）',
+      '项目验收/补测试可选',
+      '不要求每次代码辅助理解都生成验收',
+      '【生成代码辅助理解】不要生成或改动 review 视图',
+      '补测试只在用户要求或收到补测试消息时做',
+      '组成独立模块「代码辅助理解」',
+      '验收（kind: review）是单独一块、独立模块「项目验收」（只更新 review）',
+    ],
+    '模块拆分'
+  );
+});
+
+test('SKILL_BODY：v1.4 新消息 token（生成代码辅助理解 / 生成项目验收 / 项目验收·补测试）与旧 token 兼容', () => {
+  const section = sectionOf('工作台');
+  assertIncludesAll(
+    section,
+    [
+      '【生成代码辅助理解】',
+      '只更新 flow / data / deps 视图，不要生成或改动 review 视图',
+      '【生成项目验收】',
+      '输出 review 视图（需求｜结果等价｜过程等价｜判定｜建议测试）',
+      '只更新 review 视图',
+      '不自动补测试',
+      '【项目验收·补测试】',
+      '把发现转成一条自动化测试/验证要求',
+      '能改代码就跑起来并补进项目',
+      '旧 `【生成工作台】` 视为同时要代码辅助理解 + 项目验收',
+      '按旧规则生成 flow/data/deps/review 四类',
+      '旧 `【工作台·补测试】` 同【项目验收·补测试】',
+    ],
+    '新消息 token'
+  );
+  // 旧关键词仍被覆盖（v1.3 的写法/判定要求不能丢）
+  assertIncludesAll(section, ['custom_learning_workbench', 'risk', 'unverified', 'testIdea', '结果对', '过程不对'], '旧关键词');
 });
 
 test('SKILL_BODY：预算（lean/standard/deep 与 content/summary 规则）', () => {
@@ -232,6 +275,8 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
     assert.match(skill.whenToUse, /画像精简/);
     assert.match(skill.whenToUse, /复述/);
     assert.match(skill.whenToUse, /工作台/);
+    assert.match(skill.whenToUse, /代码辅助理解/);
+    assert.match(skill.whenToUse, /项目验收/);
     assert.match(skill.whenToUse, /评审视角/);
     assert.match(skill.whenToUse, /实现对不对/);
     assert.match(skill.whenToUse, /结果对过程对不对/);

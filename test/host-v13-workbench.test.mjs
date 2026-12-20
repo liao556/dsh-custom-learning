@@ -53,8 +53,8 @@ function assertIncludesAll(text, phrases, label) {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('VERSION 升到 1.3.1，第 10 个工具是 custom_learning_workbench', () => {
-  assert.equal(VERSION, '1.3.1');
+test('VERSION 升到 1.4.0，第 10 个工具是 custom_learning_workbench', () => {
+  assert.equal(VERSION, '1.4.0');
   assert.equal(EXPECTED_TOOLS, 10);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
@@ -278,23 +278,27 @@ test('SKILL_BODY：工作台触发、生成规则与上限', () => {
   );
 });
 
-test('SKILL_BODY：识别【生成工作台】/【工作台·补测试】两条控件消息并给出处理', () => {
+test('SKILL_BODY：识别【生成代码辅助理解】/【生成项目验收】/【项目验收·补测试】三条控件消息，并兼容旧 token', () => {
   const section = sectionOf('工作台');
   assertIncludesAll(
     section,
     [
-      '【生成工作台】请为《…》（lessonId: …）生成/更新代码理解工作台：…调用 custom_learning_workbench 写回。',
-      '【工作台·补测试】lessonId=…；发现：…。请把它变成一条自动化测试/验证要求并补进项目…更新这课的 workbench 对应条目与验收判定。',
+      '【生成代码辅助理解】请为《…》（lessonId: …）…只更新 flow / data / deps 视图，不要生成或改动 review 视图…调用 custom_learning_workbench 写回。',
+      '【生成项目验收】请为《…》（lessonId: …）…输出 review 视图（需求｜结果等价｜过程等价｜判定｜建议测试）…只更新 review 视图…',
+      '【项目验收·补测试】lessonId=…；发现：…',
       '把发现转成一条自动化测试/验证要求',
       '能改代码就跑起来并补进项目',
       '更新对应行/判定',
       '同 id 合并',
+      '旧 `【生成工作台】` 视为同时要代码辅助理解 + 项目验收',
+      '按旧规则生成 flow/data/deps/review 四类',
+      '旧 `【工作台·补测试】` 同【项目验收·补测试】',
     ],
     '工作台消息识别'
   );
 });
 
-test('SKILL_BODY：工作台三视角/验收分块与写法要求（v1.3.1）', () => {
+test('SKILL_BODY：工作台三视角/验收分块与写法要求（v1.4 模块拆分）', () => {
   const section = sectionOf('工作台');
   assertIncludesAll(
     section,
@@ -307,7 +311,9 @@ test('SKILL_BODY：工作台三视角/验收分块与写法要求（v1.3.1）', 
       'view.title 写清具体对象或版本',
       '595 版：亮度怎么变成 64 位开关',
       '视角名由 kind 决定',
-      '界面以 流程/数据/依赖/验收 为主标签',
+      '界面以「代码辅助理解」（流程/数据/依赖）与「项目验收」（review）为两个独立标签',
+      '组成独立模块「代码辅助理解」',
+      '验收（kind: review）是单独一块、独立模块「项目验收」（只更新 review）',
       '每个视角建议 1–3 个视图',
       'label 用动词短语（≤12 字',
       '读一帧特征',
@@ -383,7 +389,7 @@ test('apply()：whenToUse 追加工作台关键词，并保留既有触发词', 
     assert.equal(captured.skills.length, 1);
     const skill = captured.skills[0];
     assert.equal(skill.content, SKILL_BODY);
-    for (const keyword of ['工作台', '评审视角', '实现对不对', '结果对过程对不对']) {
+    for (const keyword of ['工作台', '代码辅助理解', '项目验收', '评审视角', '实现对不对', '结果对过程对不对']) {
       assert.ok(skill.whenToUse.includes(keyword), `whenToUse 缺少：${keyword}`);
     }
     for (const keyword of ['定制化学习', '知识地图', '术语点查', '展开模块', '画像精简', '复述']) {

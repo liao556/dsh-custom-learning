@@ -1,5 +1,19 @@
 # 变更记录
 
+## v1.4.0（2026-12-21）
+
+按用户反馈：项目验收从工作台里独立出来、可选测试；加启动按钮；新对话回到起始页；AI 完成后明显提示。
+
+- **两个并列独立标签**：右侧栏由 4 个变 5 个 —— 「🧭 代码辅助理解」（原工作台里的多角度理解）与「✅ 项目验收」（原验收）各自独立成标签，互不并列在同一屏；打开代码辅助理解不再看到验收、判定统计、补测试。
+  - 代码辅助理解：流程/数据/依赖 三个主标签 + 共享业务对象/聚焦；空态「让 AI 生成代码辅助理解」（消息 `【生成代码辅助理解】…只更新 flow / data / deps 视图`）；刷新按钮 `wb-refresh-code`。
+  - 项目验收：独立可选模块；空态「让 AI 生成项目验收」（`【生成项目验收】…只更新 review 视图`）；有验收视图时显示判定计数、发现汇总、补测试（单条 / 全部）；补测试消息 token 改为 `【项目验收·补测试】`。
+  - 旧 token 兼容：`【生成工作台】` 视为代码辅助理解 + 项目验收；`【工作台·补测试】` 同项目验收补测试。数据模型（lesson.workbench 的 flow/data/deps/review）不变。
+- **启动入口**：`conversation.composer.dock` 槽新增「🧭 定制化学习 · 点我打开」按钮（`data-cl="start-entry"`，点击 `ctx.sidebarRight.openTab("dsh-custom-learning")` 打开/展开本插件）；`exports.inject` 增加 `sidebarRight`。右侧空态文案改为引导「点下面按钮（或在左侧说…）」，按钮「🚀 开始拆解当前项目」（深度/按需展开/知识地图入口不变）。
+- **按对话隔离**：`/state` 支持 `sessionId` 作用域（`getSessionLesson` 内存映射，工具 render/workbench 记录 session→lesson；无链接或悬空 → `currentLesson=null`）；`pendingStart` 带 `sessionId` 并按 session 过滤；`buildTools` 的 `noteSession` 返回 sid、新增 `onSessionLesson`；`broadcastUpdate(lessonId, meta)` 带 `sessionId` 与 `notify` 元数据。客户端：ReaderPane 随 `props.sessionId` 重挂载；`loadState` 始终带 `sessionId`；`cl:sessionLesson:<sid>` / `cl:sessionTab:<sid>` 记住每个对话的课与标签；新对话 = reader 起始页（`reader-empty`：启动按钮 + 深度 + 知识地图），旧对话恢复它上次的课与标签；SSE 事件按 session 过滤（别的对话的事件不处理）；`cl:open-target` + `window.__clPendingOpen` 支持从通知/外部切课切标签。
+- **结果通知弹窗**：`shell.overlay` 根槽注册 `NoticeOverlay`（`data-cl="notify-stack"` / `notify-item`）；订阅 SSE 的 `notify`：`lesson`（新课程/分支：`《…》已生成` / `分支课《…》已生成`）、`workbench`（代码辅助理解/项目验收已更新）、`profile-draft`（画像草稿已生成）、`profile`（知识地图已更新）、`section`（模块展开）；**只在用户不在对应页面时弹**（已展开本插件且在对应课/标签则不弹；`cl:ui-changed` 后自动移除已在对应页的卡片）；`[data-cl="notify-open"]`「查看 →」写 `window.__clPendingOpen`、`sidebarRight.openTab`、发 `cl:open-target`；`notify-close` 关闭；跨 session 的 notify 忽略。
+- 工具数/预算不变（10 个 / 4748 字符，预算 6200）；`VERSION` 1.3.1 → 1.4.0。单测 201/201；新 v15 冒烟 182/182（真实 host+store+Edge + FakeReact/slots/sidebarRight mock）；兼容 32/32 ×2；同窗口 A/B 性能 PASS（buildState −5.5%，7 项 within-noise）。
+- 回退：tag `v1.3.1` / `releases/v1.3.1/` / `versions/plugin-1.3.1`（数据模型未变，v1.3.1 可直接读）。
+
 ## v1.3.1（2026-12-21）
 
 按用户反馈：工作台视图平铺、标题花，看不出「流程/数据/依赖」，且验收混在一起。数据模型不变，只改 UI 组织 + skill 写法：

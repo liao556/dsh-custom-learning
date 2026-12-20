@@ -43,7 +43,9 @@ test('request_start 工具：写入 pendingStart 并广播；主课 render 成�
   assert.equal(r.ok, true);
   assert.ok(ref.current && ref.current.title === '游鲸项目');
   assert.equal(ref.current.projectType, '机器狗巡检系统');
+  assert.equal(ref.current.sessionId, 's1');
   assert.equal(broadcasts.length, 1);
+  assert.equal(broadcasts[0], null);
 
   // 分支 render 不应清掉；主课 render 才清
   await render.execute({ title: '子分支', parentLessonId: 'p1', branchAnchorQuote: 'q' }, { agent: { id: 's1' } });

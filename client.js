@@ -18,6 +18,7 @@ window.__ModuleLoader__.load({
     const API = '/api/custom-learning';
     const ID = 'custom-learning';
     const STYLE_ID = 'dsh-custom-learning/client.css';
+    let pluginCtx = null;
 
     const CSS = `
 .cl-dsh-root {
@@ -453,10 +454,6 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .wb-meta-focus { color: var(--fg-2); font-weight: 600; }
 .cl-dsh-root .wb-refresh { flex-shrink: 0; white-space: nowrap; }
 
-.cl-dsh-root .wb-view-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-.cl-dsh-root .wb-view-pill { border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-2); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.5; }
-.cl-dsh-root .wb-view-pill:hover { border-color: var(--accent); color: #14b8a6; }
-.cl-dsh-root .wb-view-pill.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .cl-dsh-root .wb-view-question { margin: 0 0 10px; padding: 7px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 12px; color: var(--fg-2); line-height: 1.65; word-break: break-word; user-select: text; }
 
 .cl-dsh-root .wb-block-label { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; font-size: 11.5px; font-weight: 700; color: var(--fg-2); }
@@ -583,16 +580,7 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .wb-testidea { font-size: 11px; color: var(--fg-2); line-height: 1.6; margin-bottom: 4px; }
 .cl-dsh-root .wb-col-verdict .wb-focus-tag { margin-left: 4px; }
 
-/* ===== v1.3.1 工作台：理解代码（流程/数据/依赖）与验收两板块 ===== */
-.cl-dsh-root .wb-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
-.cl-dsh-root .wb-section-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-2); font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1.5; padding: 8px 10px; border-radius: 11px; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
-.cl-dsh-root .wb-section-tab:hover { border-color: var(--accent); color: var(--accent-strong); }
-.cl-dsh-root .wb-section-tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(13, 148, 136, 0.24); }
-.cl-dsh-root .wb-section-tab.is-active:hover { color: #fff; }
-.cl-dsh-root .wb-section-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; line-height: 1; }
-.cl-dsh-root .wb-section-tab.is-active .wb-section-badge { background: rgba(255, 255, 255, 0.26); }
-.cl-dsh-root .wb-section-body { min-width: 0; }
-.cl-dsh-root .wb-section-hint { margin: 0 0 8px; font-size: 11.5px; color: var(--fg-3); line-height: 1.7; word-break: break-word; }
+/* ===== v1.3.1 起：代码辅助理解三视角（流程/数据/依赖）与验收表格的基础样式 ===== */
 .cl-dsh-root .wb-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
 .cl-dsh-root .wb-kind-tab { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-width: 0; text-align: left; border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-2); border-radius: 11px; padding: 7px 9px 8px; cursor: pointer; font-family: inherit; line-height: 1.45; transition: background 0.15s, border-color 0.15s; }
 .cl-dsh-root .wb-kind-tab:hover { border-color: var(--accent); }
@@ -615,14 +603,42 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .wb-subview:hover { border-color: var(--accent); color: var(--accent-strong); }
 .cl-dsh-root .wb-subview.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent) inset; }
 .cl-dsh-root .wb-kind-empty { padding: 18px 12px; text-align: center; border: 1px dashed var(--bd-1); border-radius: 10px; background: var(--bg-2); color: var(--fg-2); font-size: 12px; line-height: 1.8; word-break: break-word; }
-.cl-dsh-root .wb-review-head { display: flex; flex-direction: column; gap: 3px; margin: 0 0 9px; }
-.cl-dsh-root .wb-review-title { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--fg-1); word-break: break-word; }
-.cl-dsh-root .wb-review-hint { margin: 0; }
 .cl-dsh-root .wb-review-summary { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; margin: 0 0 9px; padding: 5px 10px; border: 1px solid var(--bd-2); border-radius: 9px; background: var(--bg-2); color: var(--fg-2); font-size: 11.5px; font-weight: 600; line-height: 1.6; }
 @media (max-width: 480px) {
   .cl-dsh-root .wb-kinds { grid-template-columns: 1fr; }
   .cl-dsh-root .wb-kind-tab { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 2px 6px; }
 }
+
+/* ===== v1.4：代码辅助理解 / 项目验收 拆成两个独立标签（共用 helper，各自 root） ===== */
+.cl-dsh-root .tab-bar { flex-wrap: wrap; row-gap: 2px; }
+.cl-dsh-root .tab-btn { white-space: nowrap; }
+.cl-dsh-root .wb-kind-tab { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 2px 4px; }
+.cl-dsh-root .wb-kind-tab-head { flex: 1 1 auto; min-width: 0; }
+.cl-dsh-root .wb-kind-tab-head .wb-kind-sub { display: inline; font-size: 10.5px; }
+.cl-dsh-root .wb-kind-dot { color: var(--fg-3); font-size: 10.5px; }
+.cl-dsh-root .wb-accept-head { border-color: rgba(34, 197, 94, 0.36); background: linear-gradient(160deg, rgba(34, 197, 94, 0.14), var(--bg-2) 62%); }
+.cl-dsh-root .wb-accept-head .wb-brand { color: #16a34a; }
+.cl-dsh-root .wb-review-subviews { margin-bottom: 8px; }
+.cl-dsh-root .wb-accept-question { margin: 0 0 9px; }
+
+/* ===== v1.4 全局：聊天输入框下方「启动」入口（不在 .cl-dsh-root 内） ===== */
+.cl-start-dock { display: flex; justify-content: center; padding: 4px 0 2px; }
+.cl-start-dock-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; border: 1px solid var(--dsw-alias-border-default, rgba(127, 127, 127, 0.35)); background: var(--dsw-alias-bg-overlay, rgba(127, 127, 127, 0.08)); color: var(--dsw-alias-label-primary, #1f2937); font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.5; padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+.cl-start-dock-btn:hover { border-color: #0d9488; background: rgba(13, 148, 136, 0.14); color: var(--dsw-alias-label-primary, #0f766e); }
+.cl-start-dock-btn:active { transform: translateY(0.5px); }
+
+/* ===== v1.4 全局：结果通知弹窗（fixed 右上堆叠，不覆盖 DSH 自带 toast） ===== */
+.cl-notice-stack { position: fixed; top: 14px; right: 16px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; max-width: 360px; }
+.cl-notice { pointer-events: auto; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: #1f2937; color: #f3f4f6; border: 1px solid rgba(96, 165, 250, 0.55); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); animation: cl-notice-in 0.18s ease-out; }
+.cl-notice-icon { flex-shrink: 0; font-size: 20px; line-height: 1; }
+.cl-notice-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.cl-notice-title { font-size: 13px; font-weight: 700; line-height: 1.5; word-break: break-word; }
+.cl-notice-sub { font-size: 11.5px; color: rgba(243, 244, 246, 0.72); line-height: 1.5; word-break: break-word; }
+.cl-notice-open { flex-shrink: 0; border: 1px solid rgba(96, 165, 250, 0.6); background: rgba(37, 99, 235, 0.24); color: #eff6ff; font-family: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.5; padding: 4px 9px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.cl-notice-open:hover { background: rgba(37, 99, 235, 0.42); }
+.cl-notice-close { flex-shrink: 0; border: none; background: transparent; color: rgba(243, 244, 246, 0.66); font-size: 16px; line-height: 1; padding: 3px 4px; cursor: pointer; border-radius: 6px; }
+.cl-notice-close:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+@keyframes cl-notice-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
 `;
 
@@ -728,11 +744,17 @@ window.__ModuleLoader__.load({
       return out;
     }
 
-    // 生成模板：与 CONTRACT 3.2 逐字对齐（wb-generate / wb-refresh 共用）。
-    function buildWorkbenchPrompt(lesson) {
+    // v1.4 生成模板：代码辅助理解 / 项目验收 是两个独立模块，各自只更新自己的视图（与 CONTRACT B2 逐字对齐）。
+    function buildCodePrompt(lesson) {
       const title = String((lesson && lesson.title) || '未命名课程');
       const id = String((lesson && lesson.lessonId) || '');
-      return '【生成工作台】请为《' + title + '》（lessonId: ' + id + '）生成/更新代码理解工作台：先看真实代码与测试，按「流程 / 数据 / 依赖 / 验收对照」多视图组织，所有视图共用同一组业务对象；每个视图只回答一个 review 问题，区分「结果等价」和「过程等价」；把「结果看起来对、过程有问题」的地方标成 risk 并给 testIdea。调用 custom_learning_workbench 写回。';
+      return '【生成代码辅助理解】请为《' + title + '》（lessonId: ' + id + '）生成/更新代码辅助理解工作台：先看真实代码与测试，按「流程 / 数据 / 依赖」三个视角组织（只更新 flow / data / deps 视图，不要生成或改动 review 视图）；共用一组业务对象，每个视角只回答一件事；流程步骤说清顺序与读/写/风险，数据写清读写了什么与范围量级，依赖只留真实影响关系；调用 custom_learning_workbench 写回。';
+    }
+
+    function buildAcceptPrompt(lesson) {
+      const title = String((lesson && lesson.title) || '未命名课程');
+      const id = String((lesson && lesson.lessonId) || '');
+      return '【生成项目验收】请为《' + title + '》（lessonId: ' + id + '）生成/更新项目验收：先看真实代码、测试与已有代码辅助理解，输出 review 视图（需求｜结果等价｜过程等价｜判定 ok/risk/unverified｜建议测试）；区分「结果对」和「过程对」，把结果看起来对但过程有问题的标 risk 并给 testIdea；调用 custom_learning_workbench 写回（只更新 review 视图）。';
     }
 
     // 单条补测试：与 CONTRACT 3.3 逐字对齐。
@@ -740,7 +762,7 @@ window.__ModuleLoader__.load({
       const finding = f || {};
       const verdict = wbVerdictOf(finding.verdict);
       const desc = String(finding.desc || '（未填写问题描述）');
-      return '【工作台·补测试】lessonId=' + String(lessonId == null ? '' : lessonId) + '；发现：' + String(finding.title || '未命名发现') + ' → ' + desc + '（判定：' + verdict + '）。请把它变成一条自动化测试/验证要求并补进项目（能跑就跑）；完成后更新这课的 workbench 对应条目与验收判定。';
+      return '【项目验收·补测试】lessonId=' + String(lessonId == null ? '' : lessonId) + '；发现：' + String(finding.title || '未命名发现') + ' → ' + desc + '（判定：' + verdict + '）。请把它变成一条自动化测试/验证要求并补进项目（能跑就跑）；完成后更新这课的 workbench 对应条目与验收判定。';
     }
 
     // 汇总补测试：≤10 条，每条一行「1. [流程] …」，仍以「请把它们变成…更新…」结尾。
@@ -750,18 +772,33 @@ window.__ModuleLoader__.load({
         const verdict = wbVerdictOf(f && f.verdict);
         return (i + 1) + '. [' + String((f && f.tag) || '发现') + '] ' + String((f && f.title) || '未命名发现') + ' → ' + String((f && f.desc) || '（未填写问题描述）') + '（判定：' + verdict + '）';
       });
-      return '【工作台·补测试】lessonId=' + String(lessonId == null ? '' : lessonId) + '；发现：\n' + lines.join('\n') + '\n请把它们变成一条自动化测试/验证要求并补进项目（能跑就跑）；完成后更新这课的 workbench 对应条目与验收判定。';
+      return '【项目验收·补测试】lessonId=' + String(lessonId == null ? '' : lessonId) + '；发现：\n' + lines.join('\n') + '\n请把它们变成一条自动化测试/验证要求并补进项目（能跑就跑）；完成后更新这课的 workbench 对应条目与验收判定。';
     }
 
-    function renderWbEmptyState(lesson) {
+    // v1.4：两个模块各自空态（没有 code 视图 / 没有 review 视图）。
+    function renderWbCodeEmptyState(lesson) {
       const hasLesson = !!(lesson && lesson.lessonId);
-      const desc = '把同一份代码从流程 / 数据 / 依赖 / 验收四个角度摊开；切换视图时聚焦的业务对象不变。每个视图只回答一个 review 问题，AI 会先看真实代码与测试，再把「结果看起来对、过程有问题」的地方标成 risk 并给 testIdea。';
       return '<div class="wb-empty">'
         + '<div class="wb-empty-icon">🧭</div>'
-        + '<h2>' + (hasLesson ? '这门课还没有评审工作台' : '还没有打开课程') + '</h2>'
-        + '<p class="wb-empty-desc">' + (hasLesson ? desc : '先在左侧让 AI 用「定制化学习」拆解一个项目；打开课程后，' + desc) + '</p>'
-        + (hasLesson ? '<div class="wb-empty-lesson">当前课程：' + esc(lesson.title || lesson.lessonId || '未命名课程') + '</div>' : '')
-        + '<div class="wb-empty-actions"><button data-cl="wb-generate" class="btn btn-primary" type="button">🧭 让 AI 生成评审工作台</button></div>'
+        + '<h2>代码辅助理解</h2>'
+        + '<p class="wb-empty-desc">把同一份代码从流程 / 数据 / 依赖三个视角摊开；和「项目验收」是两个独立模块，不看验收也能用。</p>'
+        + (hasLesson
+          ? '<div class="wb-empty-lesson">当前课程：' + esc(lesson.title || lesson.lessonId || '未命名课程') + '</div>'
+          : '<div class="wb-empty-lesson">还没有打开课程 — 先在左侧让 AI 用「定制化学习」拆解一个项目。</div>')
+        + '<div class="wb-empty-actions"><button data-cl="wb-generate-code" class="btn btn-primary" type="button">让 AI 生成代码辅助理解</button></div>'
+        + '</div>';
+    }
+
+    function renderWbAcceptEmptyState(lesson) {
+      const hasLesson = !!(lesson && lesson.lessonId);
+      return '<div class="wb-empty">'
+        + '<div class="wb-empty-icon">✅</div>'
+        + '<h2>项目验收</h2>'
+        + '<p class="wb-empty-desc">独立模块，按需使用：结果等价看测试/现象，过程等价看实现方式。不点「补测试」就不会动项目测试。</p>'
+        + (hasLesson
+          ? '<div class="wb-empty-lesson">当前课程：' + esc(lesson.title || lesson.lessonId || '未命名课程') + '</div>'
+          : '<div class="wb-empty-lesson">还没有打开课程 — 先在左侧让 AI 用「定制化学习」拆解一个项目。</div>')
+        + '<div class="wb-empty-actions"><button data-cl="wb-generate-accept" class="btn btn-primary" type="button">✅ 让 AI 生成项目验收</button></div>'
         + '</div>';
     }
 
@@ -960,7 +997,7 @@ window.__ModuleLoader__.load({
         + '</tbody></table></div>';
     }
 
-    // v1.3.1：同一组内多于 1 个视图才出现子切换（按钮只带 data-wb-view，不再混用 data-wb-kind）。
+    // v1.4：代码辅助理解的同一 kind 内多于 1 个视图才出现子切换（按钮只带 data-wb-view，不再混用 data-wb-kind）。
     function wbSubviewsHtml(list, activeId) {
       if (!Array.isArray(list) || list.length <= 1) return '';
       return '<div data-cl="wb-subviews" class="wb-subviews">'
@@ -968,6 +1005,18 @@ window.__ModuleLoader__.load({
           const id = String(v.id);
           const label = String(v.title || wbViewKindTitle(v.kind));
           return '<button type="button" class="wb-subview' + (id === activeId ? ' is-active' : '') + '" data-wb-view="' + esc(id) + '" title="' + esc(label) + '">' + esc(label) + '</button>';
+        }).join('')
+        + '</div>';
+    }
+
+    // v1.4：项目验收的 review 子视图（独立 data-cl / data-wb-review-view，与代码辅助理解的 wbView 互不影响）。
+    function wbReviewSubviewsHtml(list, activeId) {
+      if (!Array.isArray(list) || list.length <= 1) return '';
+      return '<div data-cl="wb-review-subviews" class="wb-subviews wb-review-subviews">'
+        + list.map((v) => {
+          const id = String(v.id);
+          const label = String(v.title || wbViewKindTitle(v.kind));
+          return '<button type="button" class="wb-subview' + (id === activeId ? ' is-active' : '') + '" data-wb-review-view="' + esc(id) + '" title="' + esc(label) + '">' + esc(label) + '</button>';
         }).join('')
         + '</div>';
     }
@@ -986,7 +1035,7 @@ window.__ModuleLoader__.load({
       return '<div data-cl="wb-review-summary" class="wb-review-summary">✅ ok ' + ok + ' · ⚠️ risk ' + risk + ' · ❓ 未验证 ' + unverified + '</div>';
     }
 
-    // 发现汇总：只在验收板块渲染（理解代码板块不放 wb-risks）；findings 仍是 collectWorkbenchFindings(wb) 全量。
+    // 发现汇总：只在项目验收模块渲染（代码辅助理解不放 wb-risks）；findings 仍是 collectWorkbenchFindings(wb) 全量。
     function wbRisksHtml(findings) {
       const list = Array.isArray(findings) ? findings : [];
       return '<div data-cl="wb-risks" class="wb-risks' + (list.length ? ' has-risks' : '') + '">'
@@ -996,19 +1045,15 @@ window.__ModuleLoader__.load({
         + '</div>';
     }
 
-    function renderWorkbenchHtml(ctx) {
+    // v1.4：代码辅助理解（flow / data / deps 三视角 + 共享业务对象；不渲染验收汇总与补测试总按钮）。
+    function renderWbCodeHtml(ctx) {
       const wb = (ctx && ctx.wb) || {};
-      const views = Array.isArray(ctx && ctx.views) ? ctx.views : [];
       const objects = Array.isArray(ctx && ctx.objects) ? ctx.objects : [];
       const view = ctx && ctx.view;
       const focus = String((ctx && ctx.focus) || '');
-      const findings = Array.isArray(ctx && ctx.findings) ? ctx.findings : [];
-      const section = (ctx && ctx.section) === 'review' ? 'review' : 'understand';
       const kind = (ctx && WB_KIND_KEYS.indexOf(ctx.kind) >= 0) ? ctx.kind : 'flow';
       const kindViews = Array.isArray(ctx && ctx.kindViews) ? ctx.kindViews : [];
       const kindCounts = (ctx && ctx.kindCounts) || {};
-      const reviewCount = Number(ctx && ctx.reviewCount) || 0;
-      const reviewViews = views.filter((v) => String(v && v.kind != null ? v.kind : '') === 'review');
       const map = {};
       objects.forEach((o) => { map[String(o.id)] = o; });
       const vid = String(view && view.id != null ? view.id : '');
@@ -1017,20 +1062,13 @@ window.__ModuleLoader__.load({
       const countOf = (k) => Number(kindCounts[k]) || 0;
       let html = '<div class="wb-head">'
         + '<div class="wb-head-main">'
-        + '<div class="wb-title-row"><span class="wb-brand">🧭 评审工作台</span><h2 data-cl="wb-title" class="wb-title">' + esc(wb.title || '评审工作台') + '</h2></div>'
+        + '<div class="wb-title-row"><span class="wb-brand">🧭 代码辅助理解</span><h2 data-cl="wb-title" class="wb-title">' + esc(wb.title || '代码辅助理解') + '</h2></div>'
         + '<p data-cl="wb-question" class="wb-question' + (question ? '' : ' hidden') + '">' + esc(question) + '</p>'
-        + '<div class="wb-meta">' + objects.length + ' 个业务对象 · 流程 ' + countOf('flow') + ' / 数据 ' + countOf('data') + ' / 依赖 ' + countOf('deps') + ' 个视角 · 验收 ' + reviewCount + ' 个视图 · <span class="wb-meta-focus">当前聚焦：' + esc(focus ? wbObjLabel(map, focus) : '未选择') + '</span></div>'
+        + '<div class="wb-meta">流程 ' + countOf('flow') + ' / 数据 ' + countOf('data') + ' / 依赖 ' + countOf('deps') + ' · ' + objects.length + ' 个业务对象 · <span class="wb-meta-focus">当前聚焦：' + esc(focus ? wbObjLabel(map, focus) : '未选择') + '</span></div>'
         + '</div>'
-        + '<button type="button" data-cl="wb-refresh" class="btn btn-secondary btn-sm wb-refresh">🔄 让 AI 更新工作台</button>'
+        + '<button type="button" data-cl="wb-refresh-code" class="btn btn-secondary btn-sm wb-refresh">🔄 让 AI 更新代码辅助理解</button>'
         + '</div>';
-      // 两个大板块：多角度理解代码 / 验收
-      html += '<div data-cl="wb-sections" class="wb-sections" role="tablist" aria-label="工作台板块">'
-        + '<button type="button" role="tab" aria-selected="' + (section === 'understand' ? 'true' : 'false') + '" data-wb-section="understand" class="wb-section-tab' + (section === 'understand' ? ' is-active' : '') + '">🔎 多角度理解代码</button>'
-        + '<button type="button" role="tab" aria-selected="' + (section === 'review' ? 'true' : 'false') + '" data-wb-section="review" class="wb-section-tab' + (section === 'review' ? ' is-active' : '') + '">✅ 验收'
-        + (findings.length ? '<span class="wb-section-badge" title="' + esc('工作台标出 ' + findings.length + ' 条风险 / 待验证') + '">' + findings.length + '</span>' : '')
-        + '</button>'
-        + '</div>';
-      // 共享业务对象条 + 详情：两个板块都看得到
+      // 共享业务对象条 + 对象详情（data-open-file 文件按钮沿用）
       html += '<div class="wb-objects-block">'
         + '<div class="wb-block-label">🎯 业务对象 <span class="wb-block-hint">聚焦后跨视角保持一致</span></div>'
         + '<div data-cl="wb-objects" class="wb-objects">'
@@ -1044,56 +1082,60 @@ window.__ModuleLoader__.load({
         + '</div>'
         + '</div>';
       html += renderWbObjectDetail(objects, map, focus);
-      if (section === 'understand') {
-        // 理解代码板块：流程 / 数据 / 依赖 三个固定视角
-        html += '<div class="wb-section-body wb-section-understand">';
-        html += '<div data-cl="wb-section-hint" class="wb-section-hint">流程 = 它按什么顺序跑 · 数据 = 读了什么、写了什么 · 依赖 = 改一处会牵连谁</div>';
-        html += '<div data-cl="wb-kinds" class="wb-kinds" role="tablist" aria-label="理解代码的视角">'
-          + WB_KIND_TABS.map((k) => {
-            const n = countOf(k.key);
-            const active = k.key === kind;
-            return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" data-wb-kind="' + k.key + '" class="wb-kind-tab' + (active ? ' is-active' : '') + (n > 0 ? '' : ' is-empty') + '" title="' + esc(k.name + '：' + k.hint) + '">'
-              + '<span class="wb-kind-tab-head"><span class="wb-kind-no">' + k.no + '</span> <span class="wb-kind-name">' + k.name + '</span><span class="wb-kind-count">' + n + '</span></span>'
-              + '<span class="wb-kind-sub">' + k.hint + '</span>'
-              + '</button>';
-          }).join('')
+      // 三个固定主视角：流程 / 数据 / 依赖
+      html += '<div data-cl="wb-kinds" class="wb-kinds" role="tablist" aria-label="代码辅助理解的视角">'
+        + WB_KIND_TABS.map((k) => {
+          const n = countOf(k.key);
+          const active = k.key === kind;
+          return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" data-wb-kind="' + k.key + '" class="wb-kind-tab' + (active ? ' is-active' : '') + (n > 0 ? '' : ' is-empty') + '" title="' + esc(k.no + ' ' + k.name + ' · ' + k.hint) + '">'
+            + '<span class="wb-kind-tab-head"><span class="wb-kind-no">' + k.no + '</span> <span class="wb-kind-name">' + k.name + '</span><span class="wb-kind-dot"> · </span><span class="wb-kind-sub">' + k.hint + '</span><span class="wb-kind-count">' + n + '</span></span>'
+            + '</button>';
+        }).join('')
+        + '</div>';
+      if (kindViews.length) {
+        const kindName = wbViewKindTitle(kind);
+        html += '<div data-cl="wb-kind-head" class="wb-kind-head">'
+          + '<span class="wb-kind-badge">' + esc(kindName) + '</span>'
+          + '<h3>' + esc((view && view.title) || kindName) + '</h3>'
           + '</div>';
-        if (kindViews.length) {
-          const kindName = wbViewKindTitle(kind);
-          html += '<div data-cl="wb-kind-head" class="wb-kind-head">'
-            + '<span class="wb-kind-badge">' + esc(kindName) + '</span>'
-            + '<h3>' + esc((view && view.title) || kindName) + '</h3>'
-            + '</div>';
-          html += wbSubviewsHtml(kindViews, vid);
-          html += '<div data-cl="wb-view-question" class="wb-view-question' + (viewQuestion ? '' : ' hidden') + '">' + esc(viewQuestion) + '</div>';
-          html += '<div data-cl="wb-view-body" class="wb-view-body wb-kind-' + wbViewKindKey(view && view.kind) + '">'
-            + renderWbViewBody(view, map, focus)
-            + '</div>';
-        } else {
-          html += '<div data-cl="wb-kind-empty" class="wb-kind-empty">还没有「' + esc(wbViewKindTitle(kind)) + '」视角的内容 — 点右上角「让 AI 更新工作台」让它补上。</div>';
-        }
-        html += '</div>';
+        html += wbSubviewsHtml(kindViews, vid);
+        html += '<div data-cl="wb-view-question" class="wb-view-question' + (viewQuestion ? '' : ' hidden') + '">' + esc(viewQuestion) + '</div>';
+        html += '<div data-cl="wb-view-body" class="wb-view-body wb-kind-' + wbViewKindKey(view && view.kind) + '">'
+          + renderWbViewBody(view, map, focus)
+          + '</div>';
       } else {
-        // 验收板块：结果对 ≠ 过程对
-        html += '<div class="wb-section-body wb-section-review">';
-        html += '<div data-cl="wb-review-head" class="wb-review-head">'
-          + '<h3 class="wb-review-title">✅ 验收：结果对 ≠ 过程对</h3>'
-          + '<div class="wb-section-hint wb-review-hint">结果等价看测试/现象，过程等价看实现方式；ok 需要两者都有依据</div>'
-          + '</div>';
-        if (reviewViews.length) {
-          html += wbSubviewsHtml(reviewViews, vid);
-          html += '<div data-cl="wb-view-question" class="wb-view-question' + (viewQuestion ? '' : ' hidden') + '">' + esc(viewQuestion) + '</div>';
-          html += wbReviewSummaryHtml(view);
-          html += wbRisksHtml(findings);
-          html += '<div data-cl="wb-view-body" class="wb-view-body wb-kind-' + wbViewKindKey(view && view.kind) + '">'
-            + renderWbViewBody(view, map, focus)
-            + '</div>';
-        } else {
-          html += '<div data-cl="wb-review-empty" class="wb-kind-empty">还没有「验收」视图 — 点右上角「让 AI 更新工作台」生成。</div>';
-          if (findings.length) html += wbRisksHtml(findings);
-        }
-        html += '</div>';
+        html += '<div data-cl="wb-kind-empty" class="wb-kind-empty">还没有「' + esc(wbViewKindTitle(kind)) + '」视角的内容 — 点右上角「让 AI 更新代码辅助理解」让它补上。</div>';
       }
+      return html;
+    }
+
+    // v1.4：项目验收（review 视图 + 判定统计 + 发现汇总 + 补测试；不渲染对象条与 kind 标签）。
+    function renderWbAcceptHtml(ctx) {
+      const wb = (ctx && ctx.wb) || {};
+      const objects = Array.isArray(ctx && ctx.objects) ? ctx.objects : [];
+      const view = ctx && ctx.view;
+      const focus = String((ctx && ctx.focus) || '');
+      const findings = Array.isArray(ctx && ctx.findings) ? ctx.findings : [];
+      const reviewViews = Array.isArray(ctx && ctx.reviewViews) ? ctx.reviewViews : [];
+      const map = {};
+      objects.forEach((o) => { map[String(o.id)] = o; });
+      const vid = String(view && view.id != null ? view.id : '');
+      const question = String(wb.question || '');
+      const viewQuestion = String((view && view.question) || '');
+      const acceptQuestion = viewQuestion || question;
+      let html = '<div class="wb-head wb-accept-head">'
+        + '<div class="wb-head-main">'
+        + '<div class="wb-title-row"><span class="wb-brand">✅ 项目验收</span><h2 data-cl="wb-accept-title" class="wb-title">项目验收</h2></div>'
+        + '</div>'
+        + '<button type="button" data-cl="wb-refresh-accept" class="btn btn-secondary btn-sm wb-refresh">🔄 让 AI 更新项目验收</button>'
+        + '</div>';
+      html += wbReviewSubviewsHtml(reviewViews, vid);
+      html += '<div data-cl="wb-accept-question" class="wb-view-question wb-accept-question' + (acceptQuestion ? '' : ' hidden') + '">' + esc(acceptQuestion) + '</div>';
+      html += wbReviewSummaryHtml(view);
+      html += wbRisksHtml(findings);
+      html += '<div data-cl="wb-accept-body" class="wb-view-body wb-kind-review">'
+        + renderWbReview(view, map, focus)
+        + '</div>';
       return html;
     }
 
@@ -1386,7 +1428,8 @@ window.__ModuleLoader__.load({
         '      <button class="tab-btn active" data-tab="reader" type="button">📖 学习画板</button>' +
         '      <button class="tab-btn" data-tab="tree" type="button">🌳 学习树地图 <span data-cl="tree-count" class="tab-count">0</span></button>' +
         '      <button class="tab-btn" data-tab="profile" type="button">🧠 知识地图</button>' +
-        '      <button class="tab-btn" data-tab="workbench" type="button">🧭 工作台 <span data-cl="wb-risk-badge" class="tab-count hidden"></span></button>' +
+        '      <button class="tab-btn" data-tab="code" type="button">🧭 代码辅助理解</button>' +
+        '      <button class="tab-btn" data-tab="accept" type="button">✅ 项目验收 <span data-cl="wb-risk-badge" class="tab-count hidden"></span></button>' +
         '    </nav>' +
         '  </header>' +
         '  <div data-cl="versions-panel" class="side-panel versions-panel hidden"></div>' +
@@ -1397,7 +1440,7 @@ window.__ModuleLoader__.load({
         '      <div data-cl="reader-empty" class="empty-state">' +
         '        <div class="empty-icon">🗺️</div>' +
         '        <h2>「定制化学习」已就绪</h2>' +
-        '        <p class="empty-desc">在左侧对话发送「用定制化学习拆解当前项目」，课程就会在这里打开。<br>支持 <strong>30 秒客户推介页 → 逐块精读 → 轻重划词 → 复述双图对比</strong>。</p>' +
+        '        <p class="empty-desc">点下面的「🚀 开始拆解当前项目」（或在左侧说「用定制化学习拆解当前项目」）。<br>选好深度，课程会在右侧打开：30 秒客户推介页 → 逐块精读 → 轻重划词 → 复述双图对比。</p>' +
         '        <div class="start-opts">' +
         '          <div class="start-opt-row"><span class="start-opt-label">本次讲解深度</span><div data-cl="start-depth" class="start-depth-group">' +
         '            <button type="button" class="start-depth-btn" data-start-depth="L1" title="L1 鸟瞰速通版">L1 鸟瞰</button>' +
@@ -1408,7 +1451,7 @@ window.__ModuleLoader__.load({
         '          <label class="start-skeleton"><input type="checkbox" data-cl="start-skeleton" /> 按需展开版（省 token）</label>' +
         '        </div>' +
         '        <div class="empty-actions">' +
-        '          <button data-cl="btn-start" class="btn btn-primary" type="button">🚀 拆解当前项目</button>' +
+        '          <button data-cl="btn-start" class="btn btn-primary" type="button">🚀 开始拆解当前项目</button>' +
         '          <button data-cl="btn-go-profile" class="btn btn-secondary" type="button">先建我的知识地图</button>' +
         '        </div>' +
         '      </div>' +
@@ -1472,8 +1515,11 @@ window.__ModuleLoader__.load({
         '      <div class="card"><div class="card-header"><h3>已掌握概念库</h3><span data-cl="mastered-count" class="pill-subtle">0</span></div><div data-cl="mastered-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-m-domain" data-draft-key="pf:new-m-domain" class="input" placeholder="领域"/><input data-cl="new-m-concept" data-draft-key="pf:new-m-concept" class="input" placeholder="概念名"/><input data-cl="new-m-intuition" data-draft-key="pf:new-m-intuition" class="input span-2" placeholder="一句话直觉"/><button data-cl="btn-add-mastered" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加已掌握</button></div></div>' +
         '      <div class="card"><div class="card-header"><h3>待补课 / 薄弱点</h3></div><div data-cl="weakness-list" class="tag-list"></div><div class="inline-add-row"><input data-cl="new-weakness" data-draft-key="pf:new-weakness" class="input" placeholder="输入觉得抽象的概念…"/><button data-cl="btn-add-weakness" class="btn btn-secondary btn-sm" type="button">添加</button></div></div>' +
         '    </section>' +
-        '    <section data-cl="tab-workbench" class="hidden">' +
-        '      <div data-cl="wb-root"></div>' +
+        '    <section data-cl="tab-code" class="hidden">' +
+        '      <div data-cl="wb-code-root"></div>' +
+        '    </section>' +
+        '    <section data-cl="tab-accept" class="hidden">' +
+        '      <div data-cl="wb-accept-root"></div>' +
         '    </section>' +
         '  </main>' +
         '</div>' +
@@ -1520,15 +1566,18 @@ window.__ModuleLoader__.load({
       let loadSeq = 0;
       let sseTimer = null;
       let sseLesson = null;
+      let myUiState = null;
       const expandTimers = {};
       let versionsSeq = 0;
       let exportBarTimer = null;
 
       const st = {
         activeTab: 'reader',
-        wbSection: 'understand',
+        sessionId: '',
+        sessionTabRestored: false,
         wbKind: 'flow',
         wbView: '',
+        wbReviewView: '',
         wbFocus: '',
         currentLesson: null,
         lessonsIndex: [],
@@ -1581,6 +1630,8 @@ window.__ModuleLoader__.load({
         profileImport: null,
         pkgImport: null,
       };
+      // v1.4：本挂载实例所属会话（早于 loadState / syncUiState）。
+      st.sessionId = String(getSessionId() || '');
 
       const toast = (msg, ms) => {
         const el = q('toast');
@@ -1654,20 +1705,20 @@ window.__ModuleLoader__.load({
         }
       }
 
-      // v1.3.1 工作台：按 lessonId 记住板块 / 视角 / 视图 / 聚焦对象（无效值由 renderWorkbench 回落到默认）。
+      // v1.4 工作台：按 lessonId 记住代码辅助理解的视角/视图、项目验收的 review 视图与聚焦对象（无效值由 renderWorkbench 回落到默认）。
       function restoreWorkbenchStateFor(lid) {
-        st.wbSection = '';
         st.wbKind = '';
         st.wbView = '';
+        st.wbReviewView = '';
         st.wbFocus = '';
         if (!lid) return;
-        const s = lsGet('cl:wbSection:' + lid);
         const k = lsGet('cl:wbKind:' + lid);
         const v = lsGet('cl:wbView:' + lid);
+        const rv = lsGet('cl:wbReviewView:' + lid);
         const f = lsGet('cl:wbFocus:' + lid);
-        if (s === 'understand' || s === 'review') st.wbSection = s;
         if (WB_KIND_KEYS.indexOf(k) >= 0) st.wbKind = String(k);
         if (v != null) st.wbView = String(v);
+        if (rv != null) st.wbReviewView = String(rv);
         if (f != null) st.wbFocus = String(f);
       }
 
@@ -3492,30 +3543,29 @@ window.__ModuleLoader__.load({
           : '<div class="muted-text" style="padding:6px 2px;">还没有圈选内容。划词或点「❓ 不懂」即可加进来。</div>';
       }
 
-      // ---------- v1.3 评审工作台 ----------
+      // ---------- v1.4 工作台：代码辅助理解（flow/data/deps）与项目验收（review）两个独立模块 ----------
       function renderWorkbench() {
-        const root = q('wb-root');
+        const codeRoot = q('wb-code-root');
+        const acceptRoot = q('wb-accept-root');
         const badge = q('wb-risk-badge');
         const lesson = st.currentLesson;
         const wb = lesson && lesson.workbench && typeof lesson.workbench === 'object' && !Array.isArray(lesson.workbench) ? lesson.workbench : null;
         const views = wb && Array.isArray(wb.views)
           ? wb.views.filter((v) => v && typeof v === 'object' && v.id != null && String(v.id) !== '')
           : [];
-        const valid = !!(wb && views.length);
-        const findings = valid ? collectWorkbenchFindings(wb) : [];
+        const findings = collectWorkbenchFindings(wb);
         if (badge) {
           badge.textContent = findings.length ? String(findings.length) : '';
           badge.classList.toggle('hidden', !findings.length);
-          badge.title = findings.length ? ('工作台标出 ' + findings.length + ' 条风险 / 待验证') : '';
+          badge.title = findings.length ? ('项目验收标出 ' + findings.length + ' 条风险 / 待验证') : '';
         }
-        if (!root) return;
-        if (!valid) { root.innerHTML = renderWbEmptyState(lesson); return; }
+        if (!codeRoot && !acceptRoot) return;
         const lessonId = lesson && lesson.lessonId ? String(lesson.lessonId) : '';
         const objects = wb && Array.isArray(wb.objects)
           ? wb.objects.filter((o) => o && typeof o === 'object' && o.id != null && String(o.id) !== '')
           : [];
         const objIds = objects.map((o) => String(o.id));
-        // v1.3.1：按 kind 分组——flow/data/deps 归「多角度理解代码」，review 单独一块；组内保持数据原顺序。
+        // 两个模块各自按 kind 分组：flow/data/deps 归代码辅助理解；review 归项目验收；组内保持数据原顺序。
         const kindViews = { flow: [], data: [], deps: [] };
         const reviewViews = [];
         views.forEach((v) => {
@@ -3524,26 +3574,8 @@ window.__ModuleLoader__.load({
           else if (k === 'review') reviewViews.push(v);
         });
         const kindCounts = { flow: kindViews.flow.length, data: kindViews.data.length, deps: kindViews.deps.length };
-        const understandCount = kindCounts.flow + kindCounts.data + kindCounts.deps;
-        const reviewCount = reviewViews.length;
-        // 板块：合法的持久值优先（即使该板块暂时没有视图，也保留以显示空提示）；无/无效时按默认规则回落。
-        let section = (st.wbSection === 'understand' || st.wbSection === 'review') ? st.wbSection : '';
-        if (!section) section = understandCount > 0 ? 'understand' : (reviewCount > 0 ? 'review' : 'understand');
-        // 视角：合法的持久值优先（即使该视角暂时 0 个视图，也保留以显示空提示）；无/无效时取第一个有视图的，否则 flow。
-        let kind = WB_KIND_KEYS.indexOf(st.wbKind) >= 0 ? st.wbKind : '';
-        if (!kind) kind = WB_KIND_KEYS.find((k) => kindCounts[k] > 0) || 'flow';
-        st.wbSection = section;
-        st.wbKind = kind;
-        if (lessonId) {
-          lsSet('cl:wbSection:' + lessonId, section);
-          lsSet('cl:wbKind:' + lessonId, kind);
-        }
-        // 选视图：understand 在所属 kind 内找；review 在 reviewViews 里找；找不到取该组第一个；没有则 null。
-        const pool = section === 'review' ? reviewViews : (kindViews[kind] || []);
-        let view = pool.find((v) => String(v.id) === String(st.wbView || '')) || pool[0] || null;
-        const nextViewId = view ? String(view.id) : '';
-        st.wbView = nextViewId;
-        if (lessonId) lsSet('cl:wbView:' + lessonId, st.wbView);
+        const codeCount = kindCounts.flow + kindCounts.data + kindCounts.deps;
+        // 聚焦对象：两个模块共用；沿用 v1.3 的回落规则（st.wbFocus → wb.focus → 第一个对象）。
         let focus = objIds.indexOf(String(st.wbFocus || '')) >= 0 ? String(st.wbFocus) : '';
         if (!focus) {
           const wbFocus = wb && wb.focus != null ? String(wb.focus) : '';
@@ -3553,11 +3585,34 @@ window.__ModuleLoader__.load({
         } else if (st.wbFocus !== focus) {
           st.wbFocus = focus;
         }
-        root.innerHTML = renderWorkbenchHtml({
-          lesson, wb, views, objects, view, focus, findings,
-          section, kind, kindViews: kindViews[kind] || [], reviewViews,
-          understandCount, reviewCount, kindCounts,
-        });
+        // 代码辅助理解：没有任何 code 视图（或没有 workbench）→ 空态；否则按 wbKind / wbView 回落渲染。
+        if (codeRoot) {
+          if (!codeCount) {
+            codeRoot.innerHTML = renderWbCodeEmptyState(lesson);
+          } else {
+            // 合法的持久 kind 优先（即使该视角暂时 0 个视图，也保留以显示空提示）；否则取第一个有视图的，再否则 flow。
+            let kind = WB_KIND_KEYS.indexOf(st.wbKind) >= 0 ? st.wbKind : '';
+            if (!kind) kind = WB_KIND_KEYS.find((k) => kindViews[k].length > 0) || 'flow';
+            st.wbKind = kind;
+            if (lessonId) lsSet('cl:wbKind:' + lessonId, kind);
+            const pool = kindViews[kind] || [];
+            const view = pool.find((v) => String(v.id) === String(st.wbView || '')) || pool[0] || null;
+            st.wbView = view ? String(view.id) : '';
+            if (lessonId) lsSet('cl:wbView:' + lessonId, st.wbView);
+            codeRoot.innerHTML = renderWbCodeHtml({ wb, objects, view, focus, kind, kindViews: pool, kindCounts });
+          }
+        }
+        // 项目验收：st.wbReviewView 无效 → 第一个 review view；与 wbKind / wbView 互不影响。
+        if (acceptRoot) {
+          if (!reviewViews.length) {
+            acceptRoot.innerHTML = renderWbAcceptEmptyState(lesson);
+          } else {
+            const view = reviewViews.find((v) => String(v.id) === String(st.wbReviewView || '')) || reviewViews[0];
+            st.wbReviewView = view ? String(view.id) : '';
+            if (lessonId) lsSet('cl:wbReviewView:' + lessonId, st.wbReviewView);
+            acceptRoot.innerHTML = renderWbAcceptHtml({ wb, objects, view, focus, findings, reviewViews });
+          }
+        }
       }
 
       function renderAll() {
@@ -3605,6 +3660,25 @@ window.__ModuleLoader__.load({
           + '<div class="start-prompt-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="start-prompt-go">开始生成</button><button type="button" class="btn btn-ghost btn-sm" data-cl="start-prompt-cancel">取消</button></div>';
       }
 
+      // v1.4：同步 UI 状态给结果通知（shell.overlay）判断「用户是否已在对应页面」。
+      function syncUiState() {
+        try {
+          if (typeof window === 'undefined') return;
+          myUiState = {
+            sessionId: st.sessionId,
+            tab: st.activeTab,
+            lessonId: (st.currentLesson && st.currentLesson.lessonId) || '',
+          };
+          window.__clUiState = myUiState;
+          window.dispatchEvent(new CustomEvent('cl:ui-changed'));
+        } catch { /* ignore */ }
+      }
+
+      // v1.4：按会话记住上次停留的标签（新会话无课时强制回 reader，见 hydrate）。
+      function saveSessionTab(name) {
+        if (st.sessionId) lsSet('cl:sessionTab:' + st.sessionId, name);
+      }
+
       function switchTab(name) {
         st.activeTab = name;
         if (name !== 'reader') {
@@ -3617,7 +3691,10 @@ window.__ModuleLoader__.load({
         q('tab-reader').classList.toggle('hidden', name !== 'reader');
         q('tab-tree').classList.toggle('hidden', name !== 'tree');
         q('tab-profile').classList.toggle('hidden', name !== 'profile');
-        q('tab-workbench').classList.toggle('hidden', name !== 'workbench');
+        q('tab-code').classList.toggle('hidden', name !== 'code');
+        q('tab-accept').classList.toggle('hidden', name !== 'accept');
+        saveSessionTab(name);
+        syncUiState();
       }
 
       // ---------- 选区 → 浮层 / 查词确认条 ----------
@@ -3921,7 +3998,19 @@ window.__ModuleLoader__.load({
         if (disposed) return;
         loadSeq += 1;
         const prevLesson = st.currentLesson;
-        if ('currentLesson' in data) st.currentLesson = data.currentLesson || null;
+        if ('currentLesson' in data) {
+          const rawCl = data.currentLesson;
+          st.currentLesson = rawCl || null;
+          if (st.sessionId) {
+            if (st.currentLesson && st.currentLesson.lessonId) {
+              // v1.4：按会话记住当前课（切回旧对话恢复自己的课；新对话起始页不串课）。
+              lsSet('cl:sessionLesson:' + st.sessionId, String(st.currentLesson.lessonId));
+            } else if (rawCl === null) {
+              st.currentLesson = null;
+              try { window.localStorage.removeItem('cl:sessionLesson:' + st.sessionId); } catch { /* ignore */ }
+            }
+          }
+        }
         if (Array.isArray(data.lessonsIndex)) st.lessonsIndex = data.lessonsIndex;
         if (data.profile) st.profile = data.profile;
         if (data.profilePath) st.profilePath = data.profilePath;
@@ -3929,7 +4018,11 @@ window.__ModuleLoader__.load({
         if ('profileStats' in data) st.profileMeta.profileStats = data.profileStats || null;
         if ('profileDraft' in data) st.profileMeta.profileDraft = data.profileDraft || null;
         if (Array.isArray(data.snapshots)) st.profileMeta.snapshots = data.snapshots;
-        if ('pendingStart' in data) st.pendingStart = data.pendingStart || null;
+        if ('pendingStart' in data) {
+          const ps = data.pendingStart;
+          // v1.4：pendingStart 只在本会话显示（其它对话的 pending 不弹）。
+          st.pendingStart = (ps && (!ps.sessionId || ps.sessionId === st.sessionId)) ? ps : null;
+        }
         const nextLesson = st.currentLesson;
         const changed = !!(nextLesson && (!prevLesson || prevLesson.lessonId !== nextLesson.lessonId));
         if (changed) {
@@ -3939,6 +4032,14 @@ window.__ModuleLoader__.load({
         } else if (!nextLesson && prevLesson) {
           resetLessonScoped();
           restoreWorkbenchStateFor('');
+        }
+        // v1.4：首次 hydrate 恢复本会话上次停留的标签；没有课（起始页）时强制回 reader。
+        if (!st.sessionTabRestored) {
+          st.sessionTabRestored = true;
+          const savedTab = st.sessionId ? lsGet('cl:sessionTab:' + st.sessionId) : '';
+          const validTabs = ['reader', 'tree', 'profile', 'code', 'accept'];
+          st.activeTab = (st.currentLesson && validTabs.indexOf(savedTab) >= 0) ? savedTab : 'reader';
+          switchTab(st.activeTab);
         }
         // v1.2 版本列表：当前课变化时重置并拉取；同一课内容更新（updatedAt 变了）也刷新计数。
         let versionsStale = false;
@@ -4009,11 +4110,32 @@ window.__ModuleLoader__.load({
           toast('已自动整理画像：合并 ' + merged + ' 条、归档 ' + archived + ' 条（可在知识地图撤销）', 4600);
         }
         if (openAfter) openTerm(openAfter);
+        syncUiState();
       }
+      // v1.4：应用「结果通知 → 查看」写入的待打开目标（会话不匹配则留给对应会话的实例处理）。
+      async function applyPendingOpen() {
+        if (disposed || typeof window === 'undefined') return;
+        const po = window.__clPendingOpen;
+        if (!po || typeof po !== 'object') return;
+        const poSid = po.sessionId ? String(po.sessionId) : '';
+        if (poSid && st.sessionId && poSid !== st.sessionId) return;
+        try { window.__clPendingOpen = null; } catch { /* ignore */ }
+        const rawTab = String(po.tab || 'reader');
+        const tab = ['reader', 'code', 'accept', 'profile'].indexOf(rawTab) >= 0 ? rawTab : 'reader';
+        const wantLesson = po.lessonId ? String(po.lessonId) : '';
+        const curLid = st.currentLesson && st.currentLesson.lessonId ? String(st.currentLesson.lessonId) : '';
+        if (wantLesson && wantLesson !== curLid) {
+          try { await loadState(wantLesson, { force: true }); } catch { /* ignore */ }
+        }
+        if (disposed) return;
+        switchTab(tab);
+      }
+      const onOpenTarget = () => { Promise.resolve(applyPendingOpen()).catch(() => { /* ignore */ }); };
       async function loadState(lessonId, opts) {
         const seq = ++loadSeq;
         try {
-          const qs = lessonId ? '?lessonId=' + encodeURIComponent(lessonId) : '';
+          // v1.4：/state 始终按会话作用域查询（host 按 sessionId 返回本会话的课与 pendingStart）。
+          const qs = '?sessionId=' + encodeURIComponent(st.sessionId || '') + (lessonId ? '&lessonId=' + encodeURIComponent(lessonId) : '');
           const data = await jget('/state' + qs);
           if (disposed || seq !== loadSeq) return;
           const force = !!(opts && opts.force);
@@ -4072,7 +4194,7 @@ window.__ModuleLoader__.load({
         if (tabBtn) return switchTab(tabBtn.dataset.tab);
 
         if (t.closest('[data-cl="btn-go-profile"]')) return switchTab('profile');
-        // v1.3 评审工作台：补测试 / 视图切换 / 对象聚焦 / 生成与更新（只重画 wb-root，不改 wbFocus）
+        // v1.4 工作台：补测试 / 代码辅助理解的 kind 与子视图 / 项目验收的 review 子视图 / 对象聚焦 / 生成与更新（只重画两个 root，不改 wbFocus）
         const wbTestBtn = t.closest('[data-wb-test]');
         if (wbTestBtn) {
           const key = wbTestBtn.getAttribute('data-wb-test') || '';
@@ -4091,35 +4213,7 @@ window.__ModuleLoader__.load({
           await sendToChat(buildWorkbenchTestAllMessage(lesson.lessonId, findings), '已发给 AI，正在把发现补成测试/验证… 🧪');
           return;
         }
-        // v1.3.1 工作台：板块切换（多角度理解代码 / 验收）与视角切换（流程 / 数据 / 依赖）；wbFocus 不动。
-        const wbSectionBtn = t.closest('[data-wb-section]');
-        if (wbSectionBtn) {
-          const sec = String(wbSectionBtn.getAttribute('data-wb-section') || '');
-          if (sec === 'understand' || sec === 'review') {
-            const lesson = st.currentLesson;
-            const lid = lesson && lesson.lessonId ? String(lesson.lessonId) : '';
-            const wb = lesson && lesson.workbench && typeof lesson.workbench === 'object' && !Array.isArray(lesson.workbench) ? lesson.workbench : null;
-            const views = wb && Array.isArray(wb.views)
-              ? wb.views.filter((v) => v && typeof v === 'object' && v.id != null && String(v.id) !== '')
-              : [];
-            st.wbSection = sec;
-            if (lid) lsSet('cl:wbSection:' + lid, sec);
-            if (sec === 'review') {
-              const first = views.find((v) => String(v.kind || '') === 'review');
-              st.wbView = first ? String(first.id) : '';
-            } else {
-              if (WB_KIND_KEYS.indexOf(st.wbKind) < 0) {
-                st.wbKind = WB_KIND_KEYS.find((k) => views.some((v) => String(v.kind || '') === k)) || 'flow';
-                if (lid) lsSet('cl:wbKind:' + lid, st.wbKind);
-              }
-              const first = views.find((v) => String(v.kind || '') === st.wbKind);
-              st.wbView = first ? String(first.id) : '';
-            }
-            if (lid) lsSet('cl:wbView:' + lid, st.wbView);
-            renderWorkbench();
-          }
-          return;
-        }
+        // v1.4 代码辅助理解：三个 kind 主标签（流程 / 数据 / 依赖）；wbFocus 不动。
         const wbKindBtn = t.closest('[data-wb-kind]');
         if (wbKindBtn) {
           const kind = String(wbKindBtn.getAttribute('data-wb-kind') || '');
@@ -4131,12 +4225,10 @@ window.__ModuleLoader__.load({
               ? wb.views.filter((v) => v && typeof v === 'object' && v.id != null && String(v.id) !== '')
               : [];
             st.wbKind = kind;
-            st.wbSection = 'understand';
             const first = views.find((v) => String(v.kind || '') === kind);
             st.wbView = first ? String(first.id) : '';
             if (lid) {
               lsSet('cl:wbKind:' + lid, kind);
-              lsSet('cl:wbSection:' + lid, 'understand');
               lsSet('cl:wbView:' + lid, st.wbView);
             }
             renderWorkbench();
@@ -4153,6 +4245,17 @@ window.__ModuleLoader__.load({
           }
           return;
         }
+        // v1.4 项目验收：review 子视图切换（只改 wbReviewView；不影响 wbKind / wbView）。
+        const wbReviewViewBtn = t.closest('[data-wb-review-view]');
+        if (wbReviewViewBtn) {
+          const vid = wbReviewViewBtn.getAttribute('data-wb-review-view') || '';
+          if (vid) {
+            st.wbReviewView = vid;
+            if (st.currentLesson && st.currentLesson.lessonId) lsSet('cl:wbReviewView:' + st.currentLesson.lessonId, vid);
+            renderWorkbench();
+          }
+          return;
+        }
         const wbObjBtn = t.closest('[data-wb-object]');
         if (wbObjBtn) {
           const oid = wbObjBtn.getAttribute('data-wb-object') || '';
@@ -4163,10 +4266,16 @@ window.__ModuleLoader__.load({
           }
           return;
         }
-        if (t.closest('[data-cl="wb-generate"], [data-cl="wb-refresh"]')) {
+        if (t.closest('[data-cl="wb-generate-code"], [data-cl="wb-refresh-code"]')) {
           const lesson = st.currentLesson;
-          if (!lesson) { toast('还没有打开的课程：先在左侧让 AI 拆解一门课，再生成评审工作台'); return; }
-          await sendToChat(buildWorkbenchPrompt(lesson), '已发给 AI，正在生成/更新评审工作台… 🧭');
+          if (!lesson) { toast('还没有打开的课程：先在左侧让 AI 拆解一门课，再生成代码辅助理解'); return; }
+          await sendToChat(buildCodePrompt(lesson), '已发给 AI，正在生成/更新代码辅助理解… 🧭');
+          return;
+        }
+        if (t.closest('[data-cl="wb-generate-accept"], [data-cl="wb-refresh-accept"]')) {
+          const lesson = st.currentLesson;
+          if (!lesson) { toast('还没有打开的课程：先在左侧让 AI 拆解一门课，再生成项目验收'); return; }
+          await sendToChat(buildAcceptPrompt(lesson), '已发给 AI，正在生成/更新项目验收… ✅');
           return;
         }
         // v1.2：开课表单（深度 / 按需展开版）
@@ -4836,13 +4945,16 @@ window.__ModuleLoader__.load({
       document.addEventListener('mousedown', onDocDown);
       document.addEventListener('keydown', onDocKeyDown);
       window.addEventListener('resize', onResize);
+      window.addEventListener('cl:open-target', onOpenTarget);
       scrollEl.addEventListener('scroll', onScroll, { passive: true });
 
       fillDrafts();
       if (st.drafts['tree-search']) st.treeQuery = st.drafts['tree-search'];
       updateLookupButton();
       renderHeader();
-      loadState();
+      // v1.4：按会话恢复自己的课（saved 作为 lessonId 显式带过去）；loadState 完成后再应用「查看 →」待打开目标。
+      const saved = st.sessionId ? lsGet('cl:sessionLesson:' + st.sessionId) : '';
+      loadState(saved || undefined).then(() => { if (!disposed) applyPendingOpen(); }).catch(() => { /* ignore */ });
 
       let es = null;
       if (typeof EventSource === 'function') {
@@ -4852,6 +4964,8 @@ window.__ModuleLoader__.load({
             try {
               const msg = JSON.parse(ev.data || '{}');
               if (msg.hello) return;
+              // v1.4：别的对话的 SSE 事件一律忽略（不刷新当前对话的课）。
+              if (msg.sessionId && st.sessionId && String(msg.sessionId) !== String(st.sessionId)) return;
               if (msg.lessonId) sseLesson = msg.lessonId;
               if (sseTimer) clearTimeout(sseTimer);
               sseTimer = setTimeout(() => {
@@ -4887,7 +5001,13 @@ window.__ModuleLoader__.load({
         document.removeEventListener('mousedown', onDocDown);
         document.removeEventListener('keydown', onDocKeyDown);
         window.removeEventListener('resize', onResize);
+        window.removeEventListener('cl:open-target', onOpenTarget);
         scrollEl.removeEventListener('scroll', onScroll);
+        // v1.4：清理本实例的 UI 状态（供结果通知判断「是否已在对应页面」）。
+        try {
+          if (typeof window !== 'undefined' && myUiState && window.__clUiState === myUiState) window.__clUiState = null;
+          if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('cl:ui-changed'));
+        } catch { /* ignore */ }
       };
     }
 
@@ -4898,7 +5018,7 @@ window.__ModuleLoader__.load({
       React.useEffect(() => {
         if (!ref.current) return undefined;
         return mountReader(ref.current, () => sidRef.current);
-      }, []);
+      }, [props?.sessionId]);
       return h('div', { ref, className: 'cl-dsh-root' });
     }
 
@@ -4906,7 +5026,207 @@ window.__ModuleLoader__.load({
       return h('span', null, '🗺️ 定制化学习');
     }
 
+    // ===== v1.4：结果通知（shell.overlay）与聊天下方「启动」入口（conversation.composer.dock） =====
+    // 当前在屏的会话 id（DSH sidebarRight.mounted 是 ObservableSnapshot<SessionId | undefined>）；取不到返回 ''。
+    function getCurSid() {
+      try {
+        const sr = pluginCtx && pluginCtx.sidebarRight;
+        if (!sr || !sr.mounted || typeof sr.mounted.getSnapshot !== 'function') return '';
+        const snap = sr.mounted.getSnapshot();
+        if (snap == null) return '';
+        if (typeof snap === 'string') return snap;
+        if (typeof snap === 'object') return String(snap.sessionId || snap.sid || snap.id || '');
+        return String(snap);
+      } catch { return ''; }
+    }
+
+    // notify.kind → 应该跳到的标签（与 B5 文案表一致）。
+    function mapNotifyTab(kind) {
+      const k = String(kind == null ? '' : kind);
+      if (k === 'workbench') return 'code';
+      if (k === 'profile-draft' || k === 'profile') return 'profile';
+      return 'reader';
+    }
+
+    // 把 host 发来的 notify 元数据转成弹窗展示项（文案逐字对齐 CONTRACT B5）。
+    function noticeItemOf(notify) {
+      const n = (notify && typeof notify === 'object') ? notify : {};
+      const kind = String(n.kind || '');
+      const title = String(n.title || '');
+      let text = '定制化学习有新结果';
+      let sub = '点「查看」打开定制化学习';
+      let icon = '🎉';
+      if (kind === 'lesson') {
+        text = n.branch ? ('分支课《' + title + '》已生成') : ('《' + title + '》已生成');
+        sub = '点「查看」打开学习画板';
+        icon = '🎉';
+      } else if (kind === 'workbench') {
+        text = title ? ('《' + title + '》的代码辅助理解/项目验收已更新') : '工作台已更新';
+        sub = '点「查看」打开代码辅助理解';
+        icon = '🧭';
+      } else if (kind === 'profile-draft') {
+        text = '画像草稿已生成，等你审核';
+        sub = '去「知识地图」看看';
+        icon = '🧠';
+      } else if (kind === 'profile') {
+        text = '知识地图已更新';
+        sub = '点「查看」打开知识地图';
+        icon = '✅';
+      } else if (kind === 'section') {
+        text = '《' + title + '》有新内容';
+        sub = '点「查看」回学习画板';
+        icon = '🎉';
+      }
+      return {
+        kind,
+        title: text,
+        sub,
+        icon,
+        tab: mapNotifyTab(kind),
+        sessionId: String(n.sessionId || ''),
+        lessonId: String(n.lessonId || ''),
+      };
+    }
+
+    // 用户是否已在该通知对应的页面（同会话 + 本插件展开且激活 + 对应标签 + 对应课）；全部 try/catch，避免槽崩。
+    function isOnCorrespondingPage(notify) {
+      try {
+        const sr = pluginCtx && pluginCtx.sidebarRight;
+        if (!sr) return false;
+        if (typeof sr.isExpanded === 'function' && !sr.isExpanded()) return false;
+        const active = typeof sr.active === 'function' ? sr.active() : null;
+        if (!active || active.kind !== ID) return false;
+        const ui = typeof window !== 'undefined' ? window.__clUiState : null;
+        if (!ui || !ui.sessionId) return false;
+        if (notify && notify.sessionId && ui.sessionId !== notify.sessionId) return false;
+        const want = (notify && notify.tab) || 'reader';
+        if (want === 'code') { if (!(ui.tab === 'code' || ui.tab === 'accept')) return false; }
+        else if (ui.tab !== want) return false;
+        if (notify && notify.lessonId && ui.lessonId !== notify.lessonId) return false;
+        return true;
+      } catch { return false; }
+    }
+
+    // 聊天下方「启动」入口：点一下直接打开/展开本插件的右侧标签。
+    function StartDock() {
+      return h('div', { className: 'cl-start-dock' },
+        h('button', {
+          type: 'button',
+          className: 'cl-start-dock-btn',
+          'data-cl': 'start-entry',
+          title: '点这里打开右侧「定制化学习」；也可以直接在对话里说「用定制化学习拆解当前项目」',
+          onClick: () => {
+            try { pluginCtx.sidebarRight.openTab(ID); } catch (e) { try { console.warn('[custom-learning] openTab failed', e); } catch { /* ignore */ } }
+          },
+        }, '🧭 定制化学习 · 点我打开')
+      );
+    }
+
+    // 结果通知弹窗：订阅 /events 的 notify，不在对应页面时显示；「查看 →」写入待打开目标并打开本插件标签。
+    function NoticeOverlay() {
+      const [notices, setNotices] = React.useState([]);
+      const [sid, setSid] = React.useState('');
+      const sidRef = React.useRef('');
+      const idSeqRef = React.useRef(0);
+      React.useEffect(() => {
+        let alive = true;
+        let es = null;
+        let unsub = null;
+        const prune = () => {
+          if (!alive) return;
+          try {
+            setNotices((list) => {
+              if (!Array.isArray(list) || !list.length) return list;
+              const next = list.filter((n) => !isOnCorrespondingPage(n));
+              return next.length === list.length ? list : next;
+            });
+          } catch { /* ignore */ }
+        };
+        const syncMounted = () => {
+          if (!alive) return;
+          try {
+            const cur = getCurSid();
+            sidRef.current = cur;
+            setSid(cur);
+          } catch { /* ignore */ }
+          prune();
+        };
+        try {
+          const sr = pluginCtx && pluginCtx.sidebarRight;
+          const mounted = sr && sr.mounted;
+          if (mounted && typeof mounted.subscribe === 'function') {
+            const off = mounted.subscribe(syncMounted);
+            if (typeof off === 'function') unsub = off;
+            else if (off && typeof off.unsubscribe === 'function') unsub = () => off.unsubscribe();
+            else if (off && typeof off.dispose === 'function') unsub = () => off.dispose();
+          }
+        } catch { /* ignore */ }
+        try { syncMounted(); } catch { /* ignore */ }
+        const onMessage = (ev) => {
+          try {
+            const msg = JSON.parse((ev && ev.data) || '{}');
+            if (!msg || msg.hello || !msg.notify) return;
+            // host 的 SSE 把 sessionId / lessonId 放在顶层（notify 里只有 kind/title/branch 等）：
+            // 先合并成完整 notify，再按 kind 映射出对应页面，判断「是否已在该页面」。
+            const rawN = msg.notify || {};
+            const notify = Object.assign({}, rawN, {
+              sessionId: rawN.sessionId || msg.sessionId || '',
+              lessonId: rawN.lessonId || msg.lessonId || '',
+              tab: mapNotifyTab(rawN.kind),
+            });
+            const cur = getCurSid();
+            if (notify.sessionId && cur && notify.sessionId !== cur) return;
+            if (notify.sessionId && !cur) return;
+            if (isOnCorrespondingPage(notify)) return;
+            if (!alive) return;
+            const item = noticeItemOf(notify);
+            idSeqRef.current += 1;
+            item._id = 'cl-notice-' + Date.now().toString(36) + '-' + idSeqRef.current;
+            setNotices((list) => [...list.slice(-3), item]);
+          } catch { /* ignore bad event */ }
+        };
+        if (typeof EventSource === 'function') {
+          try {
+            es = new EventSource(API + '/events');
+            es.onmessage = onMessage;
+          } catch { es = null; }
+        }
+        try { window.addEventListener('cl:ui-changed', prune); } catch { /* ignore */ }
+        return () => {
+          alive = false;
+          try { if (es) es.close(); } catch { /* ignore */ }
+          try { if (typeof unsub === 'function') unsub(); } catch { /* ignore */ }
+          try { window.removeEventListener('cl:ui-changed', prune); } catch { /* ignore */ }
+        };
+      }, []);
+      if (!notices.length) return null;
+      const openNotice = (n) => {
+        const tab = mapNotifyTab(n.kind);
+        try {
+          window.__clPendingOpen = { sessionId: n.sessionId || '', lessonId: n.lessonId || '', tab };
+        } catch { /* ignore */ }
+        try { pluginCtx.sidebarRight.openTab(ID); } catch (e) { try { console.warn('[custom-learning] openTab failed', e); } catch { /* ignore */ } }
+        try { window.dispatchEvent(new CustomEvent('cl:open-target')); } catch { /* ignore */ }
+        try { setNotices((list) => list.filter((x) => x._id !== n._id)); } catch { /* ignore */ }
+      };
+      const closeNotice = (n) => {
+        try { setNotices((list) => list.filter((x) => x._id !== n._id)); } catch { /* ignore */ }
+      };
+      return h('div', { className: 'cl-notice-stack', 'data-cl': 'notify-stack', 'data-session-id': sid || '' },
+        notices.map((n) => h('div', { key: n._id, className: 'cl-notice', 'data-cl': 'notify-item', 'data-notify-kind': n.kind },
+          h('div', { className: 'cl-notice-icon', 'aria-hidden': 'true' }, n.icon),
+          h('div', { className: 'cl-notice-main' },
+            h('div', { className: 'cl-notice-title' }, n.title),
+            h('div', { className: 'cl-notice-sub' }, n.sub)
+          ),
+          h('button', { type: 'button', className: 'cl-notice-open', 'data-cl': 'notify-open', onClick: () => openNotice(n) }, '查看 →'),
+          h('button', { type: 'button', className: 'cl-notice-close', 'data-cl': 'notify-close', 'aria-label': '关闭', onClick: () => closeNotice(n) }, '×')
+        ))
+      );
+    }
+
     function apply(ctx) {
+      pluginCtx = ctx;
       const styleEl = document.createElement('style');
       styleEl.setAttribute('data-plugin', 'dsh-custom-learning');
       styleEl.setAttribute('data-plugin-css', STYLE_ID);
@@ -4914,26 +5234,46 @@ window.__ModuleLoader__.load({
       document.head.appendChild(styleEl);
       ctx.effect(() => () => { if (styleEl.parentNode) styleEl.parentNode.removeChild(styleEl); });
 
-      ctx.effect(() =>
-        ctx.sidebarRightTabs.register({
-          id: ID,
-          kind: ID,
-          patterns: [],
-          title: () => '定制化学习',
-          guide: [{
-            order: 25,
+      ctx.effect(() => {
+        try {
+          return ctx.sidebarRightTabs.register({
+            id: ID,
+            kind: ID,
+            patterns: [],
             title: () => '定制化学习',
-            description: () => '先当 30 秒客户看懂，再逐块精读、划词秒懂/开分支、费曼复述双图检验与知识地图',
-          }],
-        })
-      );
+            guide: [{
+              order: 25,
+              title: () => '定制化学习',
+              description: () => '先当 30 秒客户看懂，再逐块精读、划词秒懂/开分支、费曼复述双图检验与知识地图',
+            }],
+          });
+        } catch (e) { try { console.warn('[custom-learning] sidebarRightTabs register failed', e); } catch { /* ignore */ } return () => {}; }
+      });
 
-      ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({ name: 'sidebar.right.pane.tab', key: ID }, ReaderPane)));
-      ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register({ name: 'sidebar.right.pane.tab.title', key: ID }, ReaderTitle)));
+      ctx.effect(() => {
+        try { return ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({ name: 'sidebar.right.pane.tab', key: ID }, ReaderPane)); }
+        catch (e) { try { console.warn('[custom-learning] pane tab register failed', e); } catch { /* ignore */ } return () => {}; }
+      });
+      ctx.effect(() => {
+        try { return ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register({ name: 'sidebar.right.pane.tab.title', key: ID }, ReaderTitle)); }
+        catch (e) { try { console.warn('[custom-learning] pane title register failed', e); } catch { /* ignore */ } return () => {}; }
+      });
+      // v1.4：聊天下方「启动」入口（composer.dock 槽）
+      ctx.effect(() => {
+        try {
+          return ctx.slots.inject('conversation.composer.dock', () => ctx.slots.register({ name: 'conversation.composer.dock', id: 'cl-start-entry', order: 40 }, StartDock));
+        } catch (e) { try { console.warn('[custom-learning] composer dock register failed', e); } catch { /* ignore */ } return () => {}; }
+      });
+      // v1.4：结果通知（shell.overlay 根槽）
+      ctx.effect(() => {
+        try {
+          return ctx.slots.inject('shell.overlay', () => ctx.slots.register({ name: 'shell.overlay', id: 'cl-result-notice' }, NoticeOverlay));
+        } catch (e) { try { console.warn('[custom-learning] overlay register failed', e); } catch { /* ignore */ } return () => {}; }
+      });
     }
 
     exports.name = 'dsh-custom-learning';
-    exports.inject = ['slots', 'sidebarRightTabs'];
+    exports.inject = ['slots', 'sidebarRightTabs', 'sidebarRight'];
     exports.apply = apply;
     return module.exports;
   },

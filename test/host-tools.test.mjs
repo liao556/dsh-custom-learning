@@ -464,7 +464,7 @@ test('propose_profile：只写草稿、广播、返回固定提示', async () =>
   assert.equal(res.text, '已生成画像精简草稿，请在右侧「知识地图」预览并确认。');
   assert.deepEqual(calls, [args]);
   assert.equal(h.broadcasts.length, 1);
-  assert.equal(h.broadcasts[0], undefined);
+  assert.equal(h.broadcasts[0], null);
   assert.deepEqual(h.sessions, ['sess-5']);
 });
 
@@ -624,10 +624,10 @@ test('update_profile：replace* 与原有字段原样透传，广播并返回路
   assert.equal(res.text, '已安全更新个人知识地图：C:/tmp/cl-test/learner-profile.md');
   assert.deepEqual(calls, [args]);
   assert.equal(h.broadcasts.length, 1);
-  assert.equal(h.broadcasts[0], undefined);
+  assert.equal(h.broadcasts[0], null);
   assert.deepEqual(h.sessions, ['sess-7']);
 });
 
-test('VERSION 为 1.3.1', () => {
-  assert.equal(VERSION, '1.3.1');
+test('VERSION 为 1.4.0', () => {
+  assert.equal(VERSION, '1.4.0');
 });
