@@ -426,6 +426,14 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .draft-evidence-item { font-size: 11.5px; line-height: 1.9; word-break: break-word; }
 .cl-dsh-root .draft-evidence-label { color: var(--fg-2); }
 .cl-dsh-root .tree-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 6px; }
+.cl-dsh-root .start-prompt { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(37, 99, 235, 0.5); background: linear-gradient(160deg, rgba(37, 99, 235, 0.16), var(--bg-2) 60%); }
+.cl-dsh-root .start-prompt-head { font-size: 12px; font-weight: 700; color: #60a5fa; margin-bottom: 4px; }
+.cl-dsh-root .start-prompt-title { font-size: 15px; font-weight: 700; line-height: 1.5; }
+.cl-dsh-root .start-prompt-sub { font-size: 11.5px; color: var(--fg-2); margin-top: 2px; }
+.cl-dsh-root .start-prompt-hint { font-size: 11.5px; color: var(--fg-3); margin-top: 4px; word-break: break-word; }
+.cl-dsh-root .start-prompt .start-opt-row { margin-top: 10px; }
+.cl-dsh-root .start-prompt .start-skeleton { margin-top: 8px; display: inline-flex; }
+.cl-dsh-root .start-prompt-actions { display: flex; gap: 6px; margin-top: 10px; }
 
 `;
 
@@ -633,7 +641,8 @@ window.__ModuleLoader__.load({
       try { draft = d.profileDraft ? JSON.stringify(d.profileDraft) : ''; } catch { draft = ''; }
       try { stats = d.profileStats ? JSON.stringify(d.profileStats) : ''; } catch { stats = ''; }
       try { settings = d.settings ? JSON.stringify(d.settings) : ''; } catch { settings = ''; }
-      return [lessonId, lessonUpdated, idx, draft, stats, settings].join('|');
+      const pendingStartId = d.pendingStart && d.pendingStart.id ? d.pendingStart.id : '';
+      return [lessonId, lessonUpdated, idx, draft, stats, settings, pendingStartId].join('|');
     }
     // 查词消息模板：逐字对齐 CONTRACT 4.2（供 skill 识别，不要随意改标点/空格）。
     function buildTermMessage(lessonId, items, opts) {
@@ -732,6 +741,7 @@ window.__ModuleLoader__.load({
         '  <div data-cl="branch-panel" class="side-panel branch-panel hidden"></div>' +
         '  <main class="app-main">' +
         '    <section data-cl="tab-reader">' +
+        '      <div data-cl="start-prompt" class="start-prompt hidden"></div>' +
         '      <div data-cl="reader-empty" class="empty-state">' +
         '        <div class="empty-icon">🗺️</div>' +
         '        <h2>「定制化学习」已就绪</h2>' +
@@ -886,6 +896,8 @@ window.__ModuleLoader__.load({
         pendingExpand: {},
         markIndex: null,
         stateSig: '',
+        pendingStart: null,
+        promptAutoShownId: '',
         startOpts: (() => {
           try {
             const raw = lsGet('cl:startOpts');
@@ -2816,7 +2828,36 @@ window.__ModuleLoader__.load({
           renderProfile();
           renderTray();
           renderTermLayer();
+          renderStartPrompt();
         });
+      }
+
+      // v1.2.1：聊天发起新主课时，AI 先调用 custom_learning_request_start，把深度选择推到阅读器
+      function buildPromptStartMessage(ps) {
+        const depth = currentStartDepth();
+        const skel = !!(st.startOpts && st.startOpts.skeleton);
+        return '【开始课程】请讲解《' + ps.title + '》这个项目（' + (ps.projectType || '新项目') + '）。本次 depth=' + depth + '（仅本次）。'
+          + (skel ? '本次用按需展开版：sections 只给 id/title/summary（≤6 块），我点到哪块再展开。' : '')
+          + '请按定制化学习流程：先 30 秒客户视角，再调用 custom_learning_render 推到右侧阅读器。';
+      }
+      function renderStartPrompt() {
+        const box = q('start-prompt');
+        if (!box) return;
+        const ps = st.pendingStart;
+        if (!ps || !ps.title) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+        const depth = currentStartDepth();
+        const skel = !!(st.startOpts && st.startOpts.skeleton);
+        const labels = { L1: 'L1 鸟瞰', L2: 'L2 通俗', L3: 'L3 底层', L4: 'L4 精读' };
+        box.classList.remove('hidden');
+        box.innerHTML = '<div class="start-prompt-head">🚀 准备开始新课程 · 请选择讲解深度</div>'
+          + '<div class="start-prompt-title">' + esc(ps.title) + '</div>'
+          + (ps.projectType ? '<div class="start-prompt-sub">' + esc(ps.projectType) + '</div>' : '')
+          + (ps.hint ? '<div class="start-prompt-hint">' + esc(ps.hint) + '</div>' : '')
+          + '<div class="start-opt-row"><span class="start-opt-label">本次讲解深度</span><div class="start-depth-group">'
+          + ['L1', 'L2', 'L3', 'L4'].map((d) => '<button type="button" class="start-depth-btn' + (d === depth ? ' active' : '') + '" data-prompt-depth="' + d + '">' + labels[d] + '</button>').join('')
+          + '</div></div>'
+          + '<label class="start-skeleton"><input type="checkbox" data-cl="start-prompt-skeleton"' + (skel ? ' checked' : '') + ' /> 按需展开版（省 token）</label>'
+          + '<div class="start-prompt-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="start-prompt-go">开始生成</button><button type="button" class="btn btn-ghost btn-sm" data-cl="start-prompt-cancel">取消</button></div>';
       }
 
       function switchTab(name) {
@@ -3142,6 +3183,7 @@ window.__ModuleLoader__.load({
         if ('profileStats' in data) st.profileMeta.profileStats = data.profileStats || null;
         if ('profileDraft' in data) st.profileMeta.profileDraft = data.profileDraft || null;
         if (Array.isArray(data.snapshots)) st.profileMeta.snapshots = data.snapshots;
+        if ('pendingStart' in data) st.pendingStart = data.pendingStart || null;
         const nextLesson = st.currentLesson;
         const changed = !!(nextLesson && (!prevLesson || prevLesson.lessonId !== nextLesson.lessonId));
         if (changed) {
@@ -3202,6 +3244,12 @@ window.__ModuleLoader__.load({
         }
         st.stateSig = computeStateSig(data);
         renderAll();
+        if (st.pendingStart && st.pendingStart.id && st.pendingStart.id !== st.promptAutoShownId) {
+          st.promptAutoShownId = st.pendingStart.id;
+          switchTab('reader');
+          try { scrollEl.scrollTop = 0; } catch { /* ignore */ }
+          toast('请在右侧选择讲解深度后点「开始生成」🚀', 3600);
+        }
         if (nextLesson && versionsStale) {
           st.versions.updatedAt = String(nextLesson.updatedAt || '');
           refreshVersions(nextLesson.lessonId);
@@ -3288,6 +3336,35 @@ window.__ModuleLoader__.load({
           return;
         }
         if (t.closest('[data-cl="btn-start"]')) return sendToChat(buildStartMessage());
+        // v1.2.1：聊天发起开课时的深度选择面板
+        const pdBtn = t.closest('[data-prompt-depth]');
+        if (pdBtn) {
+          const d = String(pdBtn.getAttribute('data-prompt-depth') || '');
+          if (/^L[1-4]$/.test(d)) {
+            st.startOpts = { depth: d, skeleton: !!(st.startOpts && st.startOpts.skeleton) };
+            persistStartOpts();
+            syncStartForm();
+            renderStartPrompt();
+          }
+          return;
+        }
+        if (t.closest('[data-cl="start-prompt-go"]')) {
+          const ps = st.pendingStart;
+          if (!ps || !ps.title) return;
+          const msg = buildPromptStartMessage(ps);
+          try { await jpost('/start-dismiss', { id: ps.id }); } catch { /* 忽略：render 成功也会清 */ }
+          st.pendingStart = null;
+          renderStartPrompt();
+          await sendToChat(msg, '已把深度选择发给 AI，正在生成课程…');
+          return;
+        }
+        if (t.closest('[data-cl="start-prompt-cancel"]')) {
+          const ps = st.pendingStart;
+          st.pendingStart = null;
+          renderStartPrompt();
+          try { await jpost('/start-dismiss', { id: ps && ps.id }); } catch { /* ignore */ }
+          return;
+        }
         // v1.2：版本面板 / 分支面板 / 面包屑 / 兄弟切换 / 锚点
         if (t.closest('[data-cl="btn-versions"]')) { await toggleVersionsPanel(); return; }
         if (t.closest('[data-cl="versions-close"]')) { st.versionsOpen = false; renderVersionsPanel(); updateVersionsBtn(); return; }
@@ -3788,6 +3865,13 @@ window.__ModuleLoader__.load({
           st.startOpts = { depth: currentStartDepth(), skeleton: !!t.checked };
           persistStartOpts();
           syncStartForm();
+          return;
+        }
+        if (t.matches('[data-cl="start-prompt-skeleton"]')) {
+          st.startOpts = { depth: currentStartDepth(), skeleton: !!t.checked };
+          persistStartOpts();
+          syncStartForm();
+          renderStartPrompt();
           return;
         }
         if (t.matches('[data-cl="profile-import-file"]')) { await onProfileImportFileChange(t); return; }

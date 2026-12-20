@@ -18,6 +18,7 @@ const TOOL_NAMES = [
   'custom_learning_explain_terms',
   'custom_learning_update_section',
   'custom_learning_propose_profile',
+  'custom_learning_request_start',
 ];
 
 function makeReq({ method = 'GET', url = '/api/custom-learning/state', headers = {}, body, rawBody } = {}) {
@@ -184,7 +185,7 @@ async function callRoute(routeHandler, opts = {}) {
 // apply()：工具 / skill / 路由注册与真实数据落盘
 // ---------------------------------------------------------------------------
 
-test('apply()：注册 8 个工具、skill、路由；工具写入临时目录并反映到 /state', async () => {
+test('apply()：注册 9 个工具、skill、路由；工具写入临时目录并反映到 /state', async () => {
   const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-cl-apply-'));
   const dataDir = path.join(tmpRoot, 'data');
   const profilePath = path.join(tmpRoot, 'gemini', 'learner-profile.md');

@@ -6,8 +6,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const RENDER_BUDGET = 2400;
-export const TOTAL_BUDGET = 4500;
-export const EXPECTED_TOOLS = 8;
+// v1.2.1 起新增 custom_learning_request_start（共 9 个工具），总预算由 4500 调到 4700——
+// 仍远低于 v1.0.0 的 5 工具 8238 字；name→output 口径 4500，register 口径 4653。
+export const TOTAL_BUDGET = 4700;
+export const EXPECTED_TOOLS = 9;
 
 export function measureToolChars(source) {
   const re = /name:\s*'(custom_learning_[a-z_]+)'/g;

@@ -1,5 +1,15 @@
 # 变更记录
 
+## v1.2.1（2026-12-21）
+
+修复：从对话里说“讲解 X 项目”时不会出现深度选择（只有阅读器空状态的按钮有表单）。
+
+- 新工具 `custom_learning_request_start`（title / projectType / hint）：新开主课且用户没指定深度时，AI 必须先调用它而不是直接 `custom_learning_render`；阅读器收到后把「准备开始新课程 · 请选择讲解深度」面板推到最上方（当前有课也显示，并自动切到阅读器标签），选 L1–L4 + 按需展开 →「开始生成」后客户端发 `【开始课程】…depth=Lx…` 消息，AI 再按该深度 render；「取消」清掉待开课状态。
+- `/state` 增加 `pendingStart`；新增 `POST /start-dismiss`；主课 render 成功后自动清 pendingStart。
+- 用户原话已指定深度（如“用 L3 讲…”）或 `【开始课程】` 消息时直接 render，不经过 request_start；分支/重写/模块展开不走此流程；用户说“先给画像审核，随后再讲”时只出画像草稿、等审核。
+- 工具定义总字符：9 个工具 4500（name→output；register 口径 4650 左右），总预算由 4500 调到 4700；新增 `test/host-start-prompt.test.mjs`。
+- 测试：144 / 144。
+
 ## v1.2.0（2026-12-21）
 
 依据双系统 Go2 测试反馈包（`custom-learning_反馈包_20261221.zip`）实现。

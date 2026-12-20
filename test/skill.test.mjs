@@ -51,10 +51,10 @@ test('SKILL_BODY：画像精简', () => {
   );
 });
 
-test('SKILL_BODY：开课深度（本次 depth 覆盖，仅本次，不改画像默认）', () => {
+test('SKILL_BODY：开课深度（先 request_start 等用户选，不直接 render）', () => {
   assertIncludesAll(
     sectionOf('开课深度'),
-    ['本次 depth=L1..L4', 'render', 'depth', '仅本次', '不改画像默认', '没指定时用画像默认'],
+    ['custom_learning_request_start', '不要直接调用 custom_learning_render', '【开始课程】', '按需展开', 'request_start', '停下等用户点开始', '先给画像审核'],
     '开课深度'
   );
 });
@@ -89,8 +89,8 @@ test('SKILL_BODY：画像推断（证据口径、confidence/evidence/basis、只
   );
 });
 
-test('SKILL_BODY：v1.2 增补后仍精炼（≤2800 字）', () => {
-  assert.ok(SKILL_BODY.length <= 2800, `SKILL_BODY ${SKILL_BODY.length} > 2800`);
+test('SKILL_BODY：v1.2 增补后仍精炼（≤3400 字）', () => {
+  assert.ok(SKILL_BODY.length <= 3400, `SKILL_BODY ${SKILL_BODY.length} > 3400`);
   assert.ok(SKILL_BODY.length > 2089, '应包含 v1.2 新增两节');
 });
 
@@ -148,9 +148,9 @@ test('SKILL_BODY：保留核心铁律（pitch 零术语、80–160、禁复合�
   assert.match(SKILL_BODY, /pitch[^\n]*零术语/);
 });
 
-test('SKILL_BODY：覆盖全部 8 个工具名（新增工具不缺席）', () => {
+test('SKILL_BODY：覆盖全部 9 个工具名（新增工具不缺席）', () => {
   const tools = buildTools({ store: {} });
-  assert.equal(tools.length, 8);
+  assert.equal(tools.length, 9);
   for (const tool of tools) {
     assert.ok(SKILL_BODY.includes(tool.name), `SKILL_BODY 未提到 ${tool.name}`);
   }
@@ -217,7 +217,7 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
       notesDir: path.join(tmpRoot, 'gemini', 'notes'),
     });
 
-    assert.equal(captured.tools.size, 8);
+    assert.equal(captured.tools.size, 9);
     for (const tool of captured.tools.values()) assert.equal(tool.output, OK_OUTPUT);
     assert.equal(captured.skills.length, 1);
 
@@ -246,5 +246,5 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
 test('插件名与 skill 描述稳定', () => {
   assert.equal(name, 'dsh-custom-learning');
   const skill = buildTools({ store: {} });
-  assert.equal(skill.length, 8);
+  assert.equal(skill.length, 9);
 });
