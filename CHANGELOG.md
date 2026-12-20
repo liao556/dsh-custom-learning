@@ -1,5 +1,28 @@
 # 变更记录
 
+## v1.3.0（2026-12-21）
+
+借鉴视频《Vibe Coding时代，绝对不要逐行读AI写的代码》的「评审工作台（Workbench Review）」思路：不逐行读，用多维视图理解同一业务对象；区分结果等价与过程等价；把发现变回测试。
+
+### 新功能
+
+- **第 4 个标签「🧭 工作台」**（每课一份可选 `lesson.workbench`）：
+  - 四类视图：`flow`（有序步骤 + 读/写 badge + 风险）、`data`（实体/存储 + read/write/create/delete 操作 + 范围/量级/风险）、`deps`（对象依赖矩阵 + 边：calls/reads/writes/depends/affects）、`review`（验收对照：需求｜结果等价｜过程等价｜判定 ok/risk/unverified｜建议测试）。
+  - **共享业务对象** `objects`（ui/api/service/function/file/table/store/external + 可选文件链接）；对象条点选聚焦，跨视图/跨标签保持（localStorage `cl:wbFocus:<lessonId>`），命中项高亮；对象详情里的文件按钮复用源码查看层。
+  - **风险汇总**：来自 flow 步骤 risk、data 操作 risk、review 非 ok 行；每条有 `[data-wb-test]`「让 AI 补测试」按钮（review 行 / 流程步骤 / 数据操作），另有 `wb-test-all` 一次发全部发现（≤10 条）；消息模板 `【工作台·补测试】…`，让 AI 把发现转成自动化测试/验证要求、补进项目并回写判定。
+  - 空状态提供「🧭 让 AI 生成评审工作台」（`【生成工作台】…` 模板）；头部有「🔄 让 AI 更新工作台」；**默认不自动生成**，省 token。
+- **新工具 `custom_learning_workbench`**（第 10 个）：`{lessonId, workbench}`；store `saveWorkbench` 按 id 合并（objects/views 同 id 覆盖、新 id 追加），normalize（白名单、截断、上限：30 对象/6 视图/24 步/16 实体/60 边/20 行、悬空引用清理 + warnings）。
+- **store 集成**：`normalizeWorkbench` 导出；`workbench` 计入 `contentSignature`（整课重写归档的旧版含它）；`saveLesson` 保留已有 workbench；`summarizeLesson` 增 `hasWorkbench/workbenchViewCount`；课程包导出/导入保留并归一化；`formatLessonAsMarkdown` 增「工作台」段；`saveWorkbench` 不产生历史版本。
+- **SKILL**：新增 `## 工作台`（触发/生成规则/结果等价 vs 过程等价/risk·unverified·ok/testIdea/两条消息处理/上限/默认不自动生成），`whenToUse` 加工作台/评审视角/实现对不对/结果对过程对不对。
+- 工具定义：10 个 / 4748 字符（name→output；register 口径 4918），预算 4700→6200；render 仍 873。
+
+### 测试 / 验证
+
+- 单测 **181 / 181**（144 旧 + 37 新：store-v13 24、host-v13 13）。
+- 分页 fixture 真实 host+store+Edge 冒烟 **69 / 69**（四视图、聚焦跨视图、文件查看、四类补测试消息、空/有切换、持久化、无未捕获错误）。
+- 性能对比 PASS（7 项 within-noise；`buildState` 0.357→0.363ms，+1.7%；`/state` 无显著变化）；兼容 **32/32 ×2**（对 v1.0.0 与回退目标 v1.2.1）。
+- 新增 HTTP：无（走工具 + 现有 /state、/export、课程包）。回退：tag `v1.2.1` / `releases/v1.2.1/`；注意 v1.2.1 的 `saveLesson` 重写整课会丢掉不认识的 `workbench` 字段（旧版停用后数据仍可读）。
+
 ## v1.2.1（2026-12-21）
 
 修复：从对话里说“讲解 X 项目”时不会出现深度选择（只有阅读器空状态的按钮有表单）。

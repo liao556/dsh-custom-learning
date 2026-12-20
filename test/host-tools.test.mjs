@@ -14,6 +14,7 @@ const TOOL_NAMES = [
   'custom_learning_update_section',
   'custom_learning_propose_profile',
   'custom_learning_request_start',
+  'custom_learning_workbench',
 ];
 
 const PROFILE_CATEGORIES = ['skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history'];
@@ -84,10 +85,10 @@ function profileStore(overrides = {}) {
 // 定义与预算
 // ---------------------------------------------------------------------------
 
-test('注册 9 个工具，全部沿用 OK_OUTPUT', () => {
+test('注册 10 个工具，全部沿用 OK_OUTPUT', () => {
   const { tools } = makeHarness({});
   assert.deepEqual(tools.map((t) => t.name), TOOL_NAMES);
-  assert.equal(tools.length, 9);
+  assert.equal(tools.length, 10);
   for (const tool of tools) {
     assert.equal(tool.output, OK_OUTPUT, `${tool.name} 应沿用 OK_OUTPUT`);
     assert.equal(typeof tool.execute, 'function');
@@ -627,6 +628,6 @@ test('update_profile：replace* 与原有字段原样透传，广播并返回路
   assert.deepEqual(h.sessions, ['sess-7']);
 });
 
-test('VERSION 为 1.2.1', () => {
-  assert.equal(VERSION, '1.2.1');
+test('VERSION 为 1.3.0', () => {
+  assert.equal(VERSION, '1.3.0');
 });

@@ -435,6 +435,154 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .start-prompt .start-skeleton { margin-top: 8px; display: inline-flex; }
 .cl-dsh-root .start-prompt-actions { display: flex; gap: 6px; margin-top: 10px; }
 
+/* ===== v1.3 评审工作台 ===== */
+.cl-dsh-root .wb-empty { text-align: center; padding: 34px 16px; background: var(--bg-2); border: 1px dashed var(--bd-1); border-radius: 14px; margin-top: 4px; }
+.cl-dsh-root .wb-empty-icon { font-size: 32px; margin-bottom: 8px; }
+.cl-dsh-root .wb-empty h2 { margin: 0 0 8px; font-size: 15.5px; }
+.cl-dsh-root .wb-empty-desc { margin: 0 auto 10px; max-width: 360px; color: var(--fg-2); font-size: 12.5px; line-height: 1.8; }
+.cl-dsh-root .wb-empty-lesson { font-size: 11.5px; color: var(--fg-3); margin-bottom: 12px; word-break: break-word; }
+.cl-dsh-root .wb-empty-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+
+.cl-dsh-root .wb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 12px 13px; border-radius: 12px; border: 1px solid rgba(13, 148, 136, 0.34); background: linear-gradient(160deg, var(--accent-soft), var(--bg-2) 62%); margin-bottom: 10px; }
+.cl-dsh-root .wb-head-main { min-width: 0; flex: 1; }
+.cl-dsh-root .wb-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 3px; }
+.cl-dsh-root .wb-brand { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--bg-1); color: #14b8a6; white-space: nowrap; }
+.cl-dsh-root .wb-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; word-break: break-word; }
+.cl-dsh-root .wb-question { margin: 4px 0 0; font-size: 12.5px; color: var(--fg-2); line-height: 1.65; word-break: break-word; user-select: text; }
+.cl-dsh-root .wb-meta { margin-top: 6px; font-size: 11px; color: var(--fg-3); line-height: 1.6; }
+.cl-dsh-root .wb-meta-focus { color: var(--fg-2); font-weight: 600; }
+.cl-dsh-root .wb-refresh { flex-shrink: 0; white-space: nowrap; }
+
+.cl-dsh-root .wb-view-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.cl-dsh-root .wb-view-pill { border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-2); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.5; }
+.cl-dsh-root .wb-view-pill:hover { border-color: var(--accent); color: #14b8a6; }
+.cl-dsh-root .wb-view-pill.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cl-dsh-root .wb-view-question { margin: 0 0 10px; padding: 7px 10px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; font-size: 12px; color: var(--fg-2); line-height: 1.65; word-break: break-word; user-select: text; }
+
+.cl-dsh-root .wb-block-label { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 0 0 6px; font-size: 11.5px; font-weight: 700; color: var(--fg-2); }
+.cl-dsh-root .wb-block-hint { font-weight: 400; font-size: 10.5px; color: var(--fg-3); }
+.cl-dsh-root .wb-objects { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.cl-dsh-root .wb-obj-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; border: 1px solid var(--bd-1); background: var(--bg-1); color: var(--fg-1); border-radius: 9px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; text-align: left; line-height: 1.45; }
+.cl-dsh-root .wb-obj-chip:hover { border-color: var(--accent); }
+.cl-dsh-root .wb-obj-chip.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--fg-1); box-shadow: 0 0 0 1px var(--accent) inset; }
+.cl-dsh-root .wb-obj-chip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+.cl-dsh-root .wb-obj-chip-kind { flex-shrink: 0; font-size: 10px; font-weight: 600; padding: 0 5px; border-radius: 999px; background: var(--bg-3); color: var(--fg-3); }
+.cl-dsh-root .wb-obj-chip.is-active .wb-obj-chip-kind { background: var(--bg-1); color: var(--accent-strong); }
+
+.cl-dsh-root .wb-object-detail { border: 1px solid var(--bd-2); background: var(--bg-2); border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; }
+.cl-dsh-root .wb-obj-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.cl-dsh-root .wb-obj-title { font-size: 13px; font-weight: 700; word-break: break-word; }
+.cl-dsh-root .wb-kind-pill { font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: #14b8a6; white-space: nowrap; }
+.cl-dsh-root .wb-obj-id { font-size: 10.5px; color: var(--fg-3); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+.cl-dsh-root .wb-obj-desc { margin-top: 5px; font-size: 12px; color: var(--fg-2); line-height: 1.7; word-break: break-word; user-select: text; }
+.cl-dsh-root .wb-obj-files { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.cl-dsh-root .wb-obj-files-empty { margin-top: 5px; }
+.cl-dsh-root .wb-obj-empty { line-height: 1.6; }
+
+.cl-dsh-root .wb-risks { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 8px; padding: 8px 11px; margin-bottom: 10px; border-radius: 10px; border: 1px solid var(--bd-2); background: var(--bg-2); }
+.cl-dsh-root .wb-risks.has-risks { border-color: rgba(249, 115, 22, 0.45); background: var(--warn-bg); }
+.cl-dsh-root .wb-risks-main { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.cl-dsh-root .wb-risks-title { font-size: 12.5px; font-weight: 700; color: var(--fg-1); }
+.cl-dsh-root .wb-risks.has-risks .wb-risks-title { color: var(--warn-fg); }
+.cl-dsh-root .wb-risks-hint { font-size: 10.5px; color: var(--fg-3); }
+.cl-dsh-root .wb-test-all { flex-shrink: 0; }
+
+.cl-dsh-root .wb-view-body { min-width: 0; }
+.cl-dsh-root .wb-empty-view { padding: 18px 10px; text-align: center; border: 1px dashed var(--bd-1); border-radius: 10px; }
+.cl-dsh-root .wb-empty-view .empty-icon { font-size: 22px; margin-bottom: 4px; }
+
+.cl-dsh-root .wb-mini-chip { display: inline-flex; align-items: center; border: 1px solid var(--bd-1); background: var(--bg-1); color: #60a5fa; border-radius: 999px; padding: 1px 8px; font-size: 10.5px; font-weight: 600; cursor: pointer; font-family: inherit; max-width: 100%; text-align: left; line-height: 1.6; }
+.cl-dsh-root .wb-mini-chip:hover { border-color: #60a5fa; background: var(--blue-soft); }
+.cl-dsh-root .wb-mini-missing { color: var(--fg-3); cursor: default; }
+.cl-dsh-root .wb-focus-tag { font-size: 9.5px; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; line-height: 1.7; white-space: nowrap; }
+
+.cl-dsh-root .wb-risk-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-top: 6px; padding: 5px 7px; border-radius: 7px; background: var(--danger-soft); border-left: 3px solid var(--danger); }
+.cl-dsh-root .wb-risk-text { font-size: 11.5px; font-weight: 600; color: var(--danger); line-height: 1.55; word-break: break-word; user-select: text; }
+.cl-dsh-root .wb-test-btn { flex-shrink: 0; display: inline-flex; align-items: center; gap: 3px; border: 1px solid rgba(249, 115, 22, 0.55); background: var(--bg-1); color: var(--warn-fg); font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; cursor: pointer; font-family: inherit; white-space: nowrap; line-height: 1.6; }
+.cl-dsh-root .wb-test-btn:hover { background: var(--warn-bg); border-color: var(--warn-fg); }
+.cl-dsh-root .wb-test-btn-right { margin-left: auto; }
+
+.cl-dsh-root .wb-flow { display: flex; flex-direction: column; gap: 7px; }
+.cl-dsh-root .wb-step { border: 1px solid var(--bd-2); background: var(--bg-2); border-radius: 10px; padding: 8px 10px 8px 12px; }
+.cl-dsh-root .wb-step.is-focus { border-color: var(--accent); background: linear-gradient(90deg, var(--accent-soft), var(--bg-2) 70%); box-shadow: inset 3px 0 0 var(--accent); }
+.cl-dsh-root .wb-step-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 6px; }
+.cl-dsh-root .wb-step-no { flex-shrink: 0; width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; background: var(--bg-3); color: var(--fg-2); font-size: 10.5px; font-weight: 700; }
+.cl-dsh-root .wb-step.is-focus .wb-step-no { background: var(--accent); color: #fff; }
+.cl-dsh-root .wb-step-label { font-size: 12.5px; font-weight: 700; word-break: break-word; }
+.cl-dsh-root .wb-step-detail { margin-top: 4px; font-size: 12px; color: var(--fg-2); line-height: 1.65; word-break: break-word; user-select: text; }
+.cl-dsh-root .wb-step-io { display: flex; flex-wrap: wrap; gap: 4px 5px; margin-top: 6px; }
+.cl-dsh-root .wb-io { display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; padding: 1px 6px 1px 2px; font-size: 11px; background: var(--bg-1); border: 1px solid var(--bd-2); max-width: 100%; }
+.cl-dsh-root .wb-io-act { flex-shrink: 0; font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 5px; line-height: 1.7; }
+.cl-dsh-root .wb-io-read .wb-io-act { background: var(--blue-soft); color: #60a5fa; }
+.cl-dsh-root .wb-io-write .wb-io-act { background: var(--warn-bg); color: var(--warn-fg); }
+.cl-dsh-root .wb-io-val { overflow-wrap: anywhere; }
+
+.cl-dsh-root .wb-data { display: flex; flex-direction: column; gap: 7px; }
+.cl-dsh-root .wb-entity { border: 1px solid var(--bd-2); background: var(--bg-2); border-radius: 10px; padding: 8px 10px; }
+.cl-dsh-root .wb-entity.is-focus { border-color: var(--accent); background: linear-gradient(90deg, var(--accent-soft), var(--bg-2) 70%); box-shadow: inset 3px 0 0 var(--accent); }
+.cl-dsh-root .wb-entity-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 6px; margin-bottom: 5px; }
+.cl-dsh-root .wb-entity-name { font-size: 12.5px; font-weight: 700; word-break: break-word; }
+.cl-dsh-root .wb-store-tag { font-size: 10.5px; color: var(--fg-3); background: var(--bg-3); border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-all; }
+.cl-dsh-root .wb-ops { display: flex; flex-direction: column; gap: 5px; }
+.cl-dsh-root .wb-op { padding: 5px 7px; border-radius: 8px; background: var(--bg-1); border: 1px solid var(--bd-2); }
+.cl-dsh-root .wb-op.has-risk { border-color: rgba(239, 68, 68, 0.35); }
+.cl-dsh-root .wb-op-main { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.cl-dsh-root .wb-act { flex-shrink: 0; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 6px; line-height: 1.65; white-space: nowrap; }
+.cl-dsh-root .wb-act-read { background: var(--blue-soft); color: #60a5fa; }
+.cl-dsh-root .wb-act-write { background: var(--warn-bg); color: var(--warn-fg); }
+.cl-dsh-root .wb-act-create { background: var(--ok-bg); color: var(--ok-fg); }
+.cl-dsh-root .wb-act-delete { background: var(--danger-soft); color: var(--danger); }
+.cl-dsh-root .wb-act-other { background: var(--bg-3); color: var(--fg-2); }
+.cl-dsh-root .wb-op-where { font-size: 11.5px; font-weight: 600; word-break: break-word; user-select: text; }
+.cl-dsh-root .wb-kv { font-size: 10.5px; color: var(--fg-2); background: var(--bg-2); border-radius: 5px; padding: 1px 6px; word-break: break-word; user-select: text; }
+.cl-dsh-root .wb-kv em { font-style: normal; color: var(--fg-3); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.03em; margin-right: 3px; }
+.cl-dsh-root .wb-op .wb-risk-line { margin-top: 5px; }
+.cl-dsh-root .wb-ops-empty { padding: 3px 2px; }
+
+.cl-dsh-root .wb-matrix-wrap { overflow-x: auto; border: 1px solid var(--bd-2); border-radius: 10px; background: var(--bg-1); margin-bottom: 9px; }
+.cl-dsh-root .wb-matrix { border-collapse: collapse; width: 100%; min-width: 300px; font-size: 11px; }
+.cl-dsh-root .wb-matrix th, .cl-dsh-root .wb-matrix td { border: 1px solid var(--bd-2); padding: 4px 5px; text-align: center; vertical-align: middle; }
+.cl-dsh-root .wb-matrix-corner { background: var(--bg-3); color: var(--fg-3); font-size: 9.5px; font-weight: 600; white-space: nowrap; }
+.cl-dsh-root .wb-matrix-col { background: var(--bg-2); }
+.cl-dsh-root .wb-matrix-rowhead { background: var(--bg-2); text-align: left !important; }
+.cl-dsh-root .wb-matrix .wb-mini-chip { font-size: 10px; padding: 1px 6px; white-space: nowrap; line-height: 1.5; }
+.cl-dsh-root .wb-matrix-col.is-focus { background: var(--accent-soft); }
+.cl-dsh-root .wb-matrix-row.is-focus .wb-matrix-rowhead { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.cl-dsh-root .wb-matrix-cell.is-focus { background: rgba(13, 148, 136, 0.07); }
+.cl-dsh-root .wb-matrix-cell.has-edge { background: var(--blue-soft); }
+.cl-dsh-root .wb-matrix-cell.has-edge.is-focus { background: var(--accent-soft); }
+.cl-dsh-root .wb-matrix-none { color: var(--fg-3); opacity: 0.5; }
+.cl-dsh-root .wb-matrix-edge { display: inline-block; padding: 1px 5px; margin: 1px; border-radius: 5px; background: var(--bg-1); border: 1px solid var(--bd-2); color: #60a5fa; font-weight: 700; font-size: 10.5px; line-height: 1.5; white-space: nowrap; max-width: 100%; overflow-wrap: anywhere; }
+.cl-dsh-root .wb-matrix-edge.wb-edge-kind-reads { color: #0d9488; border-color: rgba(13, 148, 136, 0.4); }
+.cl-dsh-root .wb-matrix-edge.wb-edge-kind-writes { color: var(--warn-fg); border-color: rgba(249, 115, 22, 0.4); }
+.cl-dsh-root .wb-edge-list { border: 1px solid var(--bd-2); background: var(--bg-2); border-radius: 10px; padding: 8px 10px; }
+.cl-dsh-root .wb-edge-item { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 5px; padding: 3px 0; font-size: 11.5px; border-bottom: 1px dashed var(--bd-2); }
+.cl-dsh-root .wb-edge-item:last-child { border-bottom: none; }
+.cl-dsh-root .wb-edge-from, .cl-dsh-root .wb-edge-to { font-weight: 600; word-break: break-word; }
+.cl-dsh-root .wb-edge-arrow { color: var(--accent); font-weight: 700; }
+.cl-dsh-root .wb-edge-meta { color: var(--fg-3); font-size: 10.5px; word-break: break-word; }
+
+.cl-dsh-root .wb-review-wrap { overflow-x: auto; border: 1px solid var(--bd-2); border-radius: 10px; background: var(--bg-1); }
+.cl-dsh-root .wb-review { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 11.5px; }
+.cl-dsh-root .wb-review th { background: var(--bg-2); padding: 6px 7px; text-align: left; font-size: 10.5px; color: var(--fg-2); border-bottom: 1px solid var(--bd-1); white-space: nowrap; }
+.cl-dsh-root .wb-review td { padding: 6px 7px; border-bottom: 1px solid var(--bd-2); vertical-align: top; line-height: 1.6; word-break: break-word; user-select: text; }
+.cl-dsh-root .wb-review tr:last-child td { border-bottom: none; }
+.cl-dsh-root .wb-review-row.wb-review-risk { background: rgba(239, 68, 68, 0.05); }
+.cl-dsh-root .wb-review-row.wb-review-unverified { background: rgba(249, 115, 22, 0.05); }
+.cl-dsh-root .wb-review-row.is-focus { background: var(--accent-soft); }
+.cl-dsh-root .wb-review-row.is-focus td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.cl-dsh-root .wb-col-req { min-width: 118px; }
+.cl-dsh-root .wb-req-text { font-weight: 600; color: var(--fg-1); }
+.cl-dsh-root .wb-col-req .wb-mini-chip { margin-top: 4px; }
+.cl-dsh-root .wb-col-verdict { white-space: nowrap; }
+.cl-dsh-root .wb-verdict { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.cl-dsh-root .wb-verdict-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.cl-dsh-root .wb-verdict-risk { background: var(--danger-soft); color: var(--danger); }
+.cl-dsh-root .wb-verdict-unverified { background: var(--warn-bg); color: var(--warn-fg); }
+.cl-dsh-root .wb-col-test { min-width: 120px; }
+.cl-dsh-root .wb-testidea { font-size: 11px; color: var(--fg-2); line-height: 1.6; margin-bottom: 4px; }
+.cl-dsh-root .wb-col-verdict .wb-focus-tag { margin-left: 4px; }
+
 `;
 
     function esc(str) {
@@ -444,6 +592,375 @@ window.__ModuleLoader__.load({
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    // ===== v1.3 评审工作台：纯渲染 / 发现汇总 / 消息模板（对齐 CONTRACT 第 3 节） =====
+    const WB_OBJ_KIND_LABEL = { ui: '界面', api: '接口', service: '服务', function: '函数', file: '文件', table: '表', store: '存储', external: '外部', other: '其他' };
+    const WB_VIEW_KIND_TITLE = { flow: '流程', data: '数据', deps: '依赖', review: '验收' };
+    const WB_ACT_LABEL = { read: '读', write: '写', create: '增', delete: '删' };
+    const WB_EDGE_SYMBOL = { calls: '→', reads: '⇠', writes: '⇢', depends: '⇢', affects: '⇢' };
+    const WB_VERDICT_META = {
+      ok: { icon: '✅', label: '通过' },
+      risk: { icon: '⚠️', label: '有风险' },
+      unverified: { icon: '❓', label: '待验证' },
+    };
+
+    function wbObjKindKey(kind) {
+      const k = String(kind == null ? '' : kind);
+      return Object.prototype.hasOwnProperty.call(WB_OBJ_KIND_LABEL, k) ? k : 'other';
+    }
+    function wbObjKindLabel(kind) { return WB_OBJ_KIND_LABEL[wbObjKindKey(kind)]; }
+    function wbViewKindTitle(kind) { const k = String(kind == null ? '' : kind); return WB_VIEW_KIND_TITLE[k] || k || '视图'; }
+    function wbViewKindKey(kind) { const k = String(kind == null ? '' : kind); return WB_VIEW_KIND_TITLE[k] ? k : 'unknown'; }
+    function wbActLabel(act) { const a = String(act == null ? '' : act); return WB_ACT_LABEL[a] || a || '—'; }
+    function wbEdgeKind(kind) { const k = String(kind == null ? '' : kind); return /^(calls|reads|writes|depends|affects)$/.test(k) ? k : 'depends'; }
+    function wbVerdictOf(v) { const s = String(v == null ? '' : v); return s === 'ok' || s === 'risk' ? s : 'unverified'; }
+    function wbStepId(step, i) { return String(step && step.id != null && String(step.id) !== '' ? step.id : ('s' + ((i || 0) + 1))); }
+    function wbEntityId(ent, i) { return String(ent && ent.id != null && String(ent.id) !== '' ? ent.id : ('e' + ((i || 0) + 1))); }
+    function wbRowId(row, i) { return String(row && row.id != null && String(row.id) !== '' ? row.id : ('q' + ((i || 0) + 1))); }
+    function wbObjLabel(map, id) {
+      const oid = String(id == null ? '' : id);
+      const o = map && map[oid];
+      return String((o && (o.label || o.id)) || oid);
+    }
+    function wbMiniChipHtml(map, id) {
+      const oid = String(id == null ? '' : id);
+      if (!oid) return '';
+      const obj = map && map[oid];
+      if (!obj) return '<span class="wb-mini-chip wb-mini-missing">' + esc(oid) + '</span>';
+      return '<button type="button" class="wb-mini-chip" data-wb-object="' + esc(oid) + '" title="' + esc('聚焦对象：' + wbObjLabel(map, oid)) + '">' + esc(wbObjLabel(map, oid)) + '</button>';
+    }
+
+    // 汇总全部视图里的发现：flow.steps[].risk、data.entities[].ops[].risk、review.rows[verdict !== 'ok']。
+    function collectWorkbenchFindings(wb) {
+      const out = [];
+      const views = wb && Array.isArray(wb.views) ? wb.views : [];
+      views.forEach((v) => {
+        if (!v || typeof v !== 'object' || v.id == null || String(v.id) === '') return;
+        const vid = String(v.id);
+        const kind = String(v.kind || '');
+        if (kind === 'flow' && Array.isArray(v.steps)) {
+          v.steps.forEach((s, i) => {
+            if (!s || typeof s !== 'object' || !s.risk) return;
+            const sid = wbStepId(s, i);
+            out.push({
+              key: 'flow|' + vid + '|' + sid,
+              type: 'flow', tag: '流程', viewId: vid, stepId: sid,
+              title: String(s.label || ('步骤 ' + (i + 1))), desc: String(s.risk), verdict: 'risk',
+            });
+          });
+        } else if (kind === 'data' && Array.isArray(v.entities)) {
+          v.entities.forEach((e, ei) => {
+            if (!e || typeof e !== 'object' || !Array.isArray(e.ops)) return;
+            const eid = wbEntityId(e, ei);
+            e.ops.forEach((op, oi) => {
+              if (!op || typeof op !== 'object' || !op.risk) return;
+              out.push({
+                key: 'data|' + vid + '|' + eid + '|' + oi,
+                type: 'data', tag: '数据', viewId: vid, entityId: eid, opIndex: oi,
+                title: String(e.name || eid), desc: String(op.risk), verdict: 'risk',
+              });
+            });
+          });
+        } else if (kind === 'review' && Array.isArray(v.rows)) {
+          v.rows.forEach((r, ri) => {
+            if (!r || typeof r !== 'object') return;
+            const verdict = wbVerdictOf(r.verdict);
+            if (verdict === 'ok') return;
+            const rid = wbRowId(r, ri);
+            out.push({
+              key: 'review|' + rid,
+              type: 'review', tag: '验收', viewId: vid, rowId: rid,
+              title: String(r.requirement || ('验收项 ' + (ri + 1))),
+              desc: String(r.process || r.result || ''), verdict,
+            });
+          });
+        }
+      });
+      return out;
+    }
+
+    // 生成模板：与 CONTRACT 3.2 逐字对齐（wb-generate / wb-refresh 共用）。
+    function buildWorkbenchPrompt(lesson) {
+      const title = String((lesson && lesson.title) || '未命名课程');
+      const id = String((lesson && lesson.lessonId) || '');
+      return '【生成工作台】请为《' + title + '》（lessonId: ' + id + '）生成/更新代码理解工作台：先看真实代码与测试，按「流程 / 数据 / 依赖 / 验收对照」多视图组织，所有视图共用同一组业务对象；每个视图只回答一个 review 问题，区分「结果等价」和「过程等价」；把「结果看起来对、过程有问题」的地方标成 risk 并给 testIdea。调用 custom_learning_workbench 写回。';
+    }
+
+    // 单条补测试：与 CONTRACT 3.3 逐字对齐。
+    function buildWorkbenchTestMessage(lessonId, f) {
+      const finding = f || {};
+      const verdict = wbVerdictOf(finding.verdict);
+      const desc = String(finding.desc || '（未填写问题描述）');
+      return '【工作台·补测试】lessonId=' + String(lessonId == null ? '' : lessonId) + '；发现：' + String(finding.title || '未命名发现') + ' → ' + desc + '（判定：' + verdict + '）。请把它变成一条自动化测试/验证要求并补进项目（能跑就跑）；完成后更新这课的 workbench 对应条目与验收判定。';
+    }
+
+    // 汇总补测试：≤10 条，每条一行「1. [流程] …」，仍以「请把它们变成…更新…」结尾。
+    function buildWorkbenchTestAllMessage(lessonId, findings) {
+      const list = (Array.isArray(findings) ? findings : []).slice(0, 10);
+      const lines = list.map((f, i) => {
+        const verdict = wbVerdictOf(f && f.verdict);
+        return (i + 1) + '. [' + String((f && f.tag) || '发现') + '] ' + String((f && f.title) || '未命名发现') + ' → ' + String((f && f.desc) || '（未填写问题描述）') + '（判定：' + verdict + '）';
+      });
+      return '【工作台·补测试】lessonId=' + String(lessonId == null ? '' : lessonId) + '；发现：\n' + lines.join('\n') + '\n请把它们变成一条自动化测试/验证要求并补进项目（能跑就跑）；完成后更新这课的 workbench 对应条目与验收判定。';
+    }
+
+    function renderWbEmptyState(lesson) {
+      const hasLesson = !!(lesson && lesson.lessonId);
+      const desc = '把同一份代码从流程 / 数据 / 依赖 / 验收四个角度摊开；切换视图时聚焦的业务对象不变。每个视图只回答一个 review 问题，AI 会先看真实代码与测试，再把「结果看起来对、过程有问题」的地方标成 risk 并给 testIdea。';
+      return '<div class="wb-empty">'
+        + '<div class="wb-empty-icon">🧭</div>'
+        + '<h2>' + (hasLesson ? '这门课还没有评审工作台' : '还没有打开课程') + '</h2>'
+        + '<p class="wb-empty-desc">' + (hasLesson ? desc : '先在左侧让 AI 用「定制化学习」拆解一个项目；打开课程后，' + desc) + '</p>'
+        + (hasLesson ? '<div class="wb-empty-lesson">当前课程：' + esc(lesson.title || lesson.lessonId || '未命名课程') + '</div>' : '')
+        + '<div class="wb-empty-actions"><button data-cl="wb-generate" class="btn btn-primary" type="button">🧭 让 AI 生成评审工作台</button></div>'
+        + '</div>';
+    }
+
+    function renderWbObjectDetail(objects, map, focus) {
+      const obj = focus ? map[focus] : null;
+      let inner;
+      if (!objects.length) {
+        inner = '<div class="wb-obj-empty muted-text">这个工作台还没有业务对象；AI 生成时会从真实代码里挑出关键对象。</div>';
+      } else if (!obj) {
+        inner = '<div class="wb-obj-empty muted-text">点上方任意业务对象，查看它的说明和关联文件。</div>';
+      } else {
+        const files = Array.isArray(obj.files) ? obj.files.filter((f) => f && f.uri) : [];
+        inner = '<div class="wb-obj-head">'
+          + '<span class="wb-obj-title">' + esc(obj.label || String(obj.id)) + '</span>'
+          + '<span class="wb-kind-pill" title="' + esc('对象类型：' + wbObjKindKey(obj.kind) + '（' + wbObjKindLabel(obj.kind) + '）') + '">' + esc(wbObjKindLabel(obj.kind)) + '</span>'
+          + '<span class="wb-obj-id">' + esc(String(obj.id)) + '</span>'
+          + '</div>'
+          + '<div class="wb-obj-desc">' + esc(obj.detail || '（还没有填写说明）') + '</div>'
+          + (files.length
+            ? '<div class="wb-obj-files">' + files.map((f) => {
+              const uri = String(f.uri);
+              const label = String(f.label || uri);
+              return '<button type="button" class="file-link-btn" data-open-file="' + esc(uri) + '" data-file-label="' + esc(label) + '" title="' + esc(uri) + '">📄 ' + esc(label) + '</button>';
+            }).join('') + '</div>'
+            : '<div class="wb-obj-files-empty muted-text">这个对象还没有关联文件。</div>');
+      }
+      return '<div data-cl="wb-object-detail" class="wb-object-detail">' + inner + '</div>';
+    }
+
+    function renderWbViewBody(view, map, focus) {
+      if (!view || typeof view !== 'object') return '<div class="wb-empty-view"><div class="muted-text">还没有选择视图。</div></div>';
+      const kind = String(view.kind || '');
+      if (kind === 'flow') return renderWbFlow(view, map, focus);
+      if (kind === 'data') return renderWbData(view, map, focus);
+      if (kind === 'deps') return renderWbDeps(view, map, focus);
+      if (kind === 'review') return renderWbReview(view, map, focus);
+      return '<div class="wb-empty-view"><div class="muted-text">不支持的视图类型：' + esc(kind || '未知') + '</div></div>';
+    }
+
+    function renderWbFlow(view, map, focus) {
+      const vid = String(view.id);
+      const steps = Array.isArray(view.steps) ? view.steps : [];
+      if (!steps.length) return '<div class="wb-empty-view"><div class="empty-icon">🧵</div><div class="muted-text">这个流程视图还没有步骤。</div></div>';
+      return '<div class="wb-flow">' + steps.map((s, i) => {
+        if (!s || typeof s !== 'object') return '';
+        const sid = wbStepId(s, i);
+        const objId = s.objectId != null ? String(s.objectId) : '';
+        const focused = !!objId && objId === focus;
+        const reads = Array.isArray(s.reads) ? s.reads.filter((x) => x != null && String(x) !== '') : [];
+        const writes = Array.isArray(s.writes) ? s.writes.filter((x) => x != null && String(x) !== '') : [];
+        const risk = String(s.risk || '');
+        return '<div class="wb-step' + (focused ? ' is-focus' : '') + '" data-wb-step="' + esc(sid) + '">'
+          + '<div class="wb-step-head">'
+          + '<span class="wb-step-no">' + (i + 1) + '</span>'
+          + '<span class="wb-step-label">' + esc(s.label || ('步骤 ' + (i + 1))) + '</span>'
+          + (objId ? wbMiniChipHtml(map, objId) : '')
+          + (focused ? '<span class="wb-focus-tag">聚焦</span>' : '')
+          + '</div>'
+          + (s.detail ? '<div class="wb-step-detail">' + esc(s.detail) + '</div>' : '')
+          + ((reads.length || writes.length)
+            ? '<div class="wb-step-io">'
+              + reads.map((x) => '<span class="wb-io wb-io-read"><span class="wb-io-act">读</span><span class="wb-io-val">' + esc(x) + '</span></span>').join('')
+              + writes.map((x) => '<span class="wb-io wb-io-write"><span class="wb-io-act">写</span><span class="wb-io-val">' + esc(x) + '</span></span>').join('')
+              + '</div>'
+            : '')
+          + (risk
+            ? '<div class="wb-risk-line"><span class="wb-risk-text">⚠️ ' + esc(risk) + '</span><button type="button" class="wb-test-btn" data-wb-test="' + esc('flow|' + vid + '|' + sid) + '" title="让 AI 把这条风险补成自动化测试/验证">🧪 补测试</button></div>'
+            : '')
+          + '</div>';
+      }).join('') + '</div>';
+    }
+
+    function renderWbData(view, map, focus) {
+      const vid = String(view.id);
+      const entities = Array.isArray(view.entities) ? view.entities : [];
+      if (!entities.length) return '<div class="wb-empty-view"><div class="empty-icon">🗄️</div><div class="muted-text">这个数据视图还没有实体。</div></div>';
+      return '<div class="wb-data">' + entities.map((e, ei) => {
+        if (!e || typeof e !== 'object') return '';
+        const eid = wbEntityId(e, ei);
+        const objId = e.objectId != null ? String(e.objectId) : '';
+        const focused = !!objId && objId === focus;
+        const ops = Array.isArray(e.ops) ? e.ops : [];
+        const store = String(e.store || '');
+        return '<div class="wb-entity' + (focused ? ' is-focus' : '') + '" data-wb-entity="' + esc(eid) + '">'
+          + '<div class="wb-entity-head">'
+          + '<span class="wb-entity-name">' + esc(e.name || eid) + '</span>'
+          + (store ? '<span class="wb-store-tag">store：' + esc(store) + '</span>' : '')
+          + (objId ? wbMiniChipHtml(map, objId) : '')
+          + (focused ? '<span class="wb-focus-tag">聚焦</span>' : '')
+          + '</div>'
+          + '<div class="wb-ops">'
+          + (ops.length ? ops.map((op, oi) => {
+            if (!op || typeof op !== 'object') return '';
+            const act = String(op.act || '');
+            const actCls = /^(read|write|create|delete)$/.test(act) ? act : 'other';
+            const risk = String(op.risk || '');
+            return '<div class="wb-op wb-op-' + actCls + (risk ? ' has-risk' : '') + '" data-wb-op="' + oi + '">'
+              + '<div class="wb-op-main">'
+              + '<span class="wb-act wb-act-' + actCls + '">' + esc(wbActLabel(act)) + '</span>'
+              + '<span class="wb-op-where">' + esc(op.where || '（未写 where）') + '</span>'
+              + (op.scope ? '<span class="wb-kv"><em>scope</em>' + esc(op.scope) + '</span>' : '')
+              + (op.scale ? '<span class="wb-kv"><em>scale</em>' + esc(op.scale) + '</span>' : '')
+              + (risk ? '<button type="button" class="wb-test-btn wb-test-btn-right" data-wb-test="' + esc('data|' + vid + '|' + eid + '|' + oi) + '" title="让 AI 把这条风险补成自动化测试/验证">🧪 补测试</button>' : '')
+              + '</div>'
+              + (risk ? '<div class="wb-risk-line"><span class="wb-risk-text">⚠️ ' + esc(risk) + '</span></div>' : '')
+              + '</div>';
+          }).join('') : '<div class="muted-text wb-ops-empty">没有记录读写操作。</div>')
+          + '</div>'
+          + '</div>';
+      }).join('') + '</div>';
+    }
+
+    function renderWbDeps(view, map, focus) {
+      const nodesRaw = Array.isArray(view.nodes) ? view.nodes : [];
+      const nodes = [];
+      nodesRaw.forEach((n) => { const s = n == null ? '' : String(n); if (s && nodes.indexOf(s) < 0) nodes.push(s); });
+      const edges = (Array.isArray(view.edges) ? view.edges : []).filter((e) => e && typeof e === 'object' && e.from != null && e.to != null);
+      const pairKey = (from, to) => String(from) + '\u0001' + String(to);
+      const byPair = {};
+      edges.forEach((e) => {
+        const k = pairKey(e.from, e.to);
+        if (!byPair[k]) byPair[k] = [];
+        byPair[k].push(e);
+      });
+      let html = '';
+      if (nodes.length) {
+        html += '<div class="wb-matrix-wrap"><table class="wb-matrix"><thead><tr>'
+          + '<th class="wb-matrix-corner">从 ↓ / 到 →</th>'
+          + nodes.map((n) => '<th class="wb-matrix-col' + (n === focus ? ' is-focus' : '') + '">' + wbMiniChipHtml(map, n) + '</th>').join('')
+          + '</tr></thead><tbody>'
+          + nodes.map((row) => {
+            const rowFocus = row === focus;
+            return '<tr class="wb-matrix-row' + (rowFocus ? ' is-focus' : '') + '">'
+              + '<th class="wb-matrix-rowhead' + (rowFocus ? ' is-focus' : '') + '">' + wbMiniChipHtml(map, row) + '</th>'
+              + nodes.map((col) => {
+                const list = byPair[pairKey(row, col)] || [];
+                const colFocus = col === focus;
+                return '<td class="wb-matrix-cell' + (list.length ? ' has-edge' : '') + ((rowFocus || colFocus) ? ' is-focus' : '') + '">'
+                  + (list.length ? list.map((e) => {
+                    const kind = wbEdgeKind(e.kind);
+                    const label = String(e.label || '');
+                    const text = label || WB_EDGE_SYMBOL[kind] || '→';
+                    return '<span class="wb-matrix-edge wb-edge-kind-' + kind + '" title="' + esc(wbObjLabel(map, row) + ' → ' + wbObjLabel(map, col) + '（' + kind + (label ? ' / ' + label : '') + '）') + '">' + esc(text) + '</span>';
+                  }).join('') : '<span class="wb-matrix-none">·</span>')
+                  + '</td>';
+              }).join('')
+              + '</tr>';
+          }).join('')
+          + '</tbody></table></div>';
+      } else {
+        html += '<div class="wb-empty-view"><div class="muted-text">这个依赖视图还没有节点。</div></div>';
+      }
+      html += '<div class="wb-edge-list"><div class="wb-block-label">🔗 连接 <span class="wb-block-hint">from → to（kind / label）</span></div>';
+      if (edges.length) {
+        html += edges.map((e) => {
+          const kind = wbEdgeKind(e.kind);
+          const label = String(e.label || '');
+          return '<div class="wb-edge-item">'
+            + '<span class="wb-edge-from">' + esc(wbObjLabel(map, e.from)) + '</span>'
+            + '<span class="wb-edge-arrow">→</span>'
+            + '<span class="wb-edge-to">' + esc(wbObjLabel(map, e.to)) + '</span>'
+            + '<span class="wb-edge-meta">（' + esc(kind + (label ? ' / ' + label : '')) + '）</span>'
+            + '</div>';
+        }).join('');
+      } else {
+        html += '<div class="muted-text">还没有连接关系。</div>';
+      }
+      html += '</div>';
+      return '<div class="wb-deps">' + html + '</div>';
+    }
+
+    function renderWbReview(view, map, focus) {
+      const rows = Array.isArray(view.rows) ? view.rows : [];
+      if (!rows.length) return '<div class="wb-empty-view"><div class="empty-icon">✅</div><div class="muted-text">这个验收视图还没有对照行。</div></div>';
+      return '<div class="wb-review-wrap"><table class="wb-review"><thead><tr>'
+        + '<th class="wb-col-req">需求</th><th class="wb-col-result">结果等价</th><th class="wb-col-process">过程等价</th><th class="wb-col-verdict">判定</th><th class="wb-col-test">建议测试</th>'
+        + '</tr></thead><tbody>'
+        + rows.map((r, ri) => {
+          if (!r || typeof r !== 'object') return '';
+          const rid = wbRowId(r, ri);
+          const verdict = wbVerdictOf(r.verdict);
+          const meta = WB_VERDICT_META[verdict];
+          const objId = r.objectId != null ? String(r.objectId) : '';
+          const focused = !!objId && objId === focus;
+          const needTest = verdict !== 'ok';
+          return '<tr class="wb-review-row wb-review-' + verdict + (focused ? ' is-focus' : '') + '" data-wb-row="' + esc(rid) + '">'
+            + '<td class="wb-col-req"><div class="wb-req-text">' + esc(r.requirement || ('验收项 ' + (ri + 1))) + '</div>' + (objId ? wbMiniChipHtml(map, objId) : '') + '</td>'
+            + '<td class="wb-col-result">' + esc(r.result || '—') + '</td>'
+            + '<td class="wb-col-process">' + esc(r.process || '—') + '</td>'
+            + '<td class="wb-col-verdict"><span class="wb-verdict wb-verdict-' + verdict + '">' + meta.icon + ' ' + meta.label + '</span>' + (focused ? '<span class="wb-focus-tag">聚焦</span>' : '') + '</td>'
+            + '<td class="wb-col-test"><div class="wb-testidea">' + esc(r.testIdea || '—') + '</div>'
+            + (needTest ? '<button type="button" class="wb-test-btn" data-wb-test="' + esc('review|' + rid) + '" title="让 AI 把这条发现补成自动化测试/验证">🧪 补测试</button>' : '')
+            + '</td>'
+            + '</tr>';
+        }).join('')
+        + '</tbody></table></div>';
+    }
+
+    function renderWorkbenchHtml(ctx) {
+      const wb = (ctx && ctx.wb) || {};
+      const views = Array.isArray(ctx && ctx.views) ? ctx.views : [];
+      const objects = Array.isArray(ctx && ctx.objects) ? ctx.objects : [];
+      const view = ctx && ctx.view;
+      const focus = String((ctx && ctx.focus) || '');
+      const findings = Array.isArray(ctx && ctx.findings) ? ctx.findings : [];
+      const map = {};
+      objects.forEach((o) => { map[String(o.id)] = o; });
+      const vid = String(view && view.id != null ? view.id : '');
+      const question = String(wb.question || '');
+      const viewQuestion = String((view && view.question) || '');
+      let html = '<div class="wb-head">'
+        + '<div class="wb-head-main">'
+        + '<div class="wb-title-row"><span class="wb-brand">🧭 评审工作台</span><h2 data-cl="wb-title" class="wb-title">' + esc(wb.title || '评审工作台') + '</h2></div>'
+        + '<p data-cl="wb-question" class="wb-question' + (question ? '' : ' hidden') + '">' + esc(question) + '</p>'
+        + '<div class="wb-meta">' + views.length + ' 个视图 · ' + objects.length + ' 个业务对象 · <span class="wb-meta-focus">当前聚焦：' + esc(focus ? wbObjLabel(map, focus) : '未选择') + '</span></div>'
+        + '</div>'
+        + '<button type="button" data-cl="wb-refresh" class="btn btn-secondary btn-sm wb-refresh">🔄 让 AI 更新工作台</button>'
+        + '</div>';
+      html += '<div data-cl="wb-view-pills" class="wb-view-pills">'
+        + views.map((v) => {
+          const id = String(v.id);
+          return '<button type="button" class="wb-view-pill' + (id === vid ? ' is-active' : '') + '" data-wb-view="' + esc(id) + '" data-wb-kind="' + esc(String(v.kind || '')) + '">' + esc(v.title || wbViewKindTitle(v.kind)) + '</button>';
+        }).join('')
+        + '</div>';
+      html += '<div data-cl="wb-view-question" class="wb-view-question' + (viewQuestion ? '' : ' hidden') + '">' + esc(viewQuestion) + '</div>';
+      html += '<div class="wb-objects-block">'
+        + '<div class="wb-block-label">🎯 业务对象 <span class="wb-block-hint">聚焦后跨视图保持一致</span></div>'
+        + '<div data-cl="wb-objects" class="wb-objects">'
+        + (objects.length ? objects.map((o) => {
+          const oid = String(o.id);
+          return '<button type="button" data-wb-object="' + esc(oid) + '" class="wb-obj-chip' + (oid === focus ? ' is-active' : '') + '" title="' + esc(o.detail || o.label || oid) + '">'
+            + '<span class="wb-obj-chip-label">' + esc(o.label || oid) + '</span>'
+            + '<span class="wb-obj-chip-kind">' + esc(wbObjKindLabel(o.kind)) + '</span>'
+            + '</button>';
+        }).join('') : '<span class="muted-text">这个工作台还没有业务对象。</span>')
+        + '</div>'
+        + '</div>';
+      html += renderWbObjectDetail(objects, map, focus);
+      html += '<div data-cl="wb-risks" class="wb-risks' + (findings.length ? ' has-risks' : '') + '">'
+        + '<div class="wb-risks-main"><span class="wb-risks-title">' + (findings.length ? '⚠️ 发现 ' + findings.length + ' 条' : '暂未标出风险') + '</span>'
+        + (findings.length ? '<span class="wb-risks-hint">来自流程 risk、数据 risk 与验收非 ok 项</span>' : '<span class="wb-risks-hint">验收为 ok 需结果与过程都有依据</span>') + '</div>'
+        + (findings.length ? '<button type="button" data-cl="wb-test-all" class="btn btn-accent btn-sm wb-test-all">🧪 让 AI 补测试/验证</button>' : '')
+        + '</div>';
+      html += '<div data-cl="wb-view-body" class="wb-view-body wb-kind-' + wbViewKindKey(view && view.kind) + '">'
+        + renderWbViewBody(view, map, focus)
+        + '</div>';
+      return html;
     }
 
     async function parseJsonLoose(res) {
@@ -735,6 +1252,7 @@ window.__ModuleLoader__.load({
         '      <button class="tab-btn active" data-tab="reader" type="button">📖 学习画板</button>' +
         '      <button class="tab-btn" data-tab="tree" type="button">🌳 学习树地图 <span data-cl="tree-count" class="tab-count">0</span></button>' +
         '      <button class="tab-btn" data-tab="profile" type="button">🧠 知识地图</button>' +
+        '      <button class="tab-btn" data-tab="workbench" type="button">🧭 工作台 <span data-cl="wb-risk-badge" class="tab-count hidden"></span></button>' +
         '    </nav>' +
         '  </header>' +
         '  <div data-cl="versions-panel" class="side-panel versions-panel hidden"></div>' +
@@ -820,6 +1338,9 @@ window.__ModuleLoader__.load({
         '      <div class="card"><div class="card-header"><h3>已掌握概念库</h3><span data-cl="mastered-count" class="pill-subtle">0</span></div><div data-cl="mastered-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-m-domain" data-draft-key="pf:new-m-domain" class="input" placeholder="领域"/><input data-cl="new-m-concept" data-draft-key="pf:new-m-concept" class="input" placeholder="概念名"/><input data-cl="new-m-intuition" data-draft-key="pf:new-m-intuition" class="input span-2" placeholder="一句话直觉"/><button data-cl="btn-add-mastered" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加已掌握</button></div></div>' +
         '      <div class="card"><div class="card-header"><h3>待补课 / 薄弱点</h3></div><div data-cl="weakness-list" class="tag-list"></div><div class="inline-add-row"><input data-cl="new-weakness" data-draft-key="pf:new-weakness" class="input" placeholder="输入觉得抽象的概念…"/><button data-cl="btn-add-weakness" class="btn btn-secondary btn-sm" type="button">添加</button></div></div>' +
         '    </section>' +
+        '    <section data-cl="tab-workbench" class="hidden">' +
+        '      <div data-cl="wb-root"></div>' +
+        '    </section>' +
         '  </main>' +
         '</div>' +
         '<aside data-cl="tray" class="highlight-tray hidden">' +
@@ -871,6 +1392,8 @@ window.__ModuleLoader__.load({
 
       const st = {
         activeTab: 'reader',
+        wbView: '',
+        wbFocus: '',
         currentLesson: null,
         lessonsIndex: [],
         profile: null,
@@ -993,6 +1516,17 @@ window.__ModuleLoader__.load({
           st.globalStepMode = profileDefault;
           st.activeStage[lid] = 0;
         }
+      }
+
+      // v1.3 工作台：按 lessonId 记住当前视图与聚焦对象（无效值由 renderWorkbench 回落到默认）。
+      function restoreWorkbenchStateFor(lid) {
+        st.wbView = '';
+        st.wbFocus = '';
+        if (!lid) return;
+        const v = lsGet('cl:wbView:' + lid);
+        const f = lsGet('cl:wbFocus:' + lid);
+        if (v != null) st.wbView = String(v);
+        if (f != null) st.wbFocus = String(f);
       }
 
       // ---------- 草稿（st.drafts + data-draft-key） ----------
@@ -2816,6 +3350,49 @@ window.__ModuleLoader__.load({
           : '<div class="muted-text" style="padding:6px 2px;">还没有圈选内容。划词或点「❓ 不懂」即可加进来。</div>';
       }
 
+      // ---------- v1.3 评审工作台 ----------
+      function renderWorkbench() {
+        const root = q('wb-root');
+        const badge = q('wb-risk-badge');
+        const lesson = st.currentLesson;
+        const wb = lesson && lesson.workbench && typeof lesson.workbench === 'object' && !Array.isArray(lesson.workbench) ? lesson.workbench : null;
+        const views = wb && Array.isArray(wb.views)
+          ? wb.views.filter((v) => v && typeof v === 'object' && v.id != null && String(v.id) !== '')
+          : [];
+        const valid = !!(wb && views.length);
+        const findings = valid ? collectWorkbenchFindings(wb) : [];
+        if (badge) {
+          badge.textContent = findings.length ? String(findings.length) : '';
+          badge.classList.toggle('hidden', !findings.length);
+          badge.title = findings.length ? ('工作台标出 ' + findings.length + ' 条风险 / 待验证') : '';
+        }
+        if (!root) return;
+        if (!valid) { root.innerHTML = renderWbEmptyState(lesson); return; }
+        const lessonId = lesson && lesson.lessonId ? String(lesson.lessonId) : '';
+        const objects = wb && Array.isArray(wb.objects)
+          ? wb.objects.filter((o) => o && typeof o === 'object' && o.id != null && String(o.id) !== '')
+          : [];
+        const objIds = objects.map((o) => String(o.id));
+        let view = views.find((v) => String(v.id) === String(st.wbView || ''));
+        if (!view) {
+          view = views[0];
+          st.wbView = String(view.id);
+          if (lessonId) lsSet('cl:wbView:' + lessonId, st.wbView);
+        } else {
+          st.wbView = String(view.id);
+        }
+        let focus = objIds.indexOf(String(st.wbFocus || '')) >= 0 ? String(st.wbFocus) : '';
+        if (!focus) {
+          const wbFocus = wb && wb.focus != null ? String(wb.focus) : '';
+          focus = (wbFocus && objIds.indexOf(wbFocus) >= 0) ? wbFocus : (objIds[0] || '');
+          st.wbFocus = focus;
+          if (lessonId && focus) lsSet('cl:wbFocus:' + lessonId, focus);
+        } else if (st.wbFocus !== focus) {
+          st.wbFocus = focus;
+        }
+        root.innerHTML = renderWorkbenchHtml({ lesson, wb, views, objects, view, focus, findings });
+      }
+
       function renderAll() {
         return perfTimed('renderAll', () => {
           renderHeader();
@@ -2826,6 +3403,7 @@ window.__ModuleLoader__.load({
           renderLookupBars();
           renderTree();
           renderProfile();
+          renderWorkbench();
           renderTray();
           renderTermLayer();
           renderStartPrompt();
@@ -2872,6 +3450,7 @@ window.__ModuleLoader__.load({
         q('tab-reader').classList.toggle('hidden', name !== 'reader');
         q('tab-tree').classList.toggle('hidden', name !== 'tree');
         q('tab-profile').classList.toggle('hidden', name !== 'profile');
+        q('tab-workbench').classList.toggle('hidden', name !== 'workbench');
       }
 
       // ---------- 选区 → 浮层 / 查词确认条 ----------
@@ -3189,8 +3768,10 @@ window.__ModuleLoader__.load({
         if (changed) {
           resetLessonScoped();
           restoreProgressFor(nextLesson.lessonId, st.profile);
+          restoreWorkbenchStateFor(nextLesson.lessonId);
         } else if (!nextLesson && prevLesson) {
           resetLessonScoped();
+          restoreWorkbenchStateFor('');
         }
         // v1.2 版本列表：当前课变化时重置并拉取；同一课内容更新（updatedAt 变了）也刷新计数。
         let versionsStale = false;
@@ -3324,6 +3905,51 @@ window.__ModuleLoader__.load({
         if (tabBtn) return switchTab(tabBtn.dataset.tab);
 
         if (t.closest('[data-cl="btn-go-profile"]')) return switchTab('profile');
+        // v1.3 评审工作台：补测试 / 视图切换 / 对象聚焦 / 生成与更新（只重画 wb-root，不改 wbFocus）
+        const wbTestBtn = t.closest('[data-wb-test]');
+        if (wbTestBtn) {
+          const key = wbTestBtn.getAttribute('data-wb-test') || '';
+          const lesson = st.currentLesson;
+          if (!lesson) { toast('还没有打开的课程'); return; }
+          const f = collectWorkbenchFindings(lesson.workbench).find((x) => x.key === key);
+          if (!f) { toast('这条发现已经不在工作台里了，请刷新后再试'); return; }
+          await sendToChat(buildWorkbenchTestMessage(lesson.lessonId, f), '已发给 AI，正在把这条发现补成测试/验证… 🧪');
+          return;
+        }
+        if (t.closest('[data-cl="wb-test-all"]')) {
+          const lesson = st.currentLesson;
+          if (!lesson) { toast('还没有打开的课程'); return; }
+          const findings = collectWorkbenchFindings(lesson.workbench);
+          if (!findings.length) { toast('暂未标出风险，不用补测试'); return; }
+          await sendToChat(buildWorkbenchTestAllMessage(lesson.lessonId, findings), '已发给 AI，正在把发现补成测试/验证… 🧪');
+          return;
+        }
+        const wbViewBtn = t.closest('[data-wb-view]');
+        if (wbViewBtn) {
+          const vid = wbViewBtn.getAttribute('data-wb-view') || '';
+          if (vid) {
+            st.wbView = vid;
+            if (st.currentLesson && st.currentLesson.lessonId) lsSet('cl:wbView:' + st.currentLesson.lessonId, vid);
+            renderWorkbench();
+          }
+          return;
+        }
+        const wbObjBtn = t.closest('[data-wb-object]');
+        if (wbObjBtn) {
+          const oid = wbObjBtn.getAttribute('data-wb-object') || '';
+          if (oid) {
+            st.wbFocus = oid;
+            if (st.currentLesson && st.currentLesson.lessonId) lsSet('cl:wbFocus:' + st.currentLesson.lessonId, oid);
+            renderWorkbench();
+          }
+          return;
+        }
+        if (t.closest('[data-cl="wb-generate"], [data-cl="wb-refresh"]')) {
+          const lesson = st.currentLesson;
+          if (!lesson) { toast('还没有打开的课程：先在左侧让 AI 拆解一门课，再生成评审工作台'); return; }
+          await sendToChat(buildWorkbenchPrompt(lesson), '已发给 AI，正在生成/更新评审工作台… 🧭');
+          return;
+        }
         // v1.2：开课表单（深度 / 按需展开版）
         const sdBtn = t.closest('[data-start-depth]');
         if (sdBtn) {

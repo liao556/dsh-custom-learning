@@ -89,8 +89,8 @@ test('SKILL_BODY：画像推断（证据口径、confidence/evidence/basis、只
   );
 });
 
-test('SKILL_BODY：v1.2 增补后仍精炼（≤3400 字）', () => {
-  assert.ok(SKILL_BODY.length <= 3400, `SKILL_BODY ${SKILL_BODY.length} > 3400`);
+test('SKILL_BODY：v1.3 增补后仍精炼（≤4000 字）', () => {
+  assert.ok(SKILL_BODY.length <= 4000, `SKILL_BODY ${SKILL_BODY.length} > 4000`);
   assert.ok(SKILL_BODY.length > 2089, '应包含 v1.2 新增两节');
 });
 
@@ -148,9 +148,9 @@ test('SKILL_BODY：保留核心铁律（pitch 零术语、80–160、禁复合�
   assert.match(SKILL_BODY, /pitch[^\n]*零术语/);
 });
 
-test('SKILL_BODY：覆盖全部 9 个工具名（新增工具不缺席）', () => {
+test('SKILL_BODY：覆盖全部 10 个工具名（新增工具不缺席）', () => {
   const tools = buildTools({ store: {} });
-  assert.equal(tools.length, 9);
+  assert.equal(tools.length, 10);
   for (const tool of tools) {
     assert.ok(SKILL_BODY.includes(tool.name), `SKILL_BODY 未提到 ${tool.name}`);
   }
@@ -217,7 +217,7 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
       notesDir: path.join(tmpRoot, 'gemini', 'notes'),
     });
 
-    assert.equal(captured.tools.size, 9);
+    assert.equal(captured.tools.size, 10);
     for (const tool of captured.tools.values()) assert.equal(tool.output, OK_OUTPUT);
     assert.equal(captured.skills.length, 1);
 
@@ -231,6 +231,10 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
     assert.match(skill.whenToUse, /展开模块/);
     assert.match(skill.whenToUse, /画像精简/);
     assert.match(skill.whenToUse, /复述/);
+    assert.match(skill.whenToUse, /工作台/);
+    assert.match(skill.whenToUse, /评审视角/);
+    assert.match(skill.whenToUse, /实现对不对/);
+    assert.match(skill.whenToUse, /结果对过程对不对/);
     assert.equal(captured.routes.length, 1);
     assert.equal(captured.routes[0].kind, 'prefix');
     assert.equal(captured.routes[0].path, '/api/custom-learning');
@@ -246,5 +250,5 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
 test('插件名与 skill 描述稳定', () => {
   assert.equal(name, 'dsh-custom-learning');
   const skill = buildTools({ store: {} });
-  assert.equal(skill.length, 9);
+  assert.equal(skill.length, 10);
 });

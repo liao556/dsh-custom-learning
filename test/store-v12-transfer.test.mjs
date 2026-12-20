@@ -964,6 +964,7 @@ test('sanitizeImportedLesson: whitelist, caps, truncation, defaults', () => {
     'quickNotes',
     'restateFeedbacks',
     'termNotes',
+    'workbench',
     'createdAt',
     'updatedAt',
     'schemaVersion',
