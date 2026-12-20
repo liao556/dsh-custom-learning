@@ -53,8 +53,8 @@ function assertIncludesAll(text, phrases, label) {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('VERSION 升到 1.3.0，第 10 个工具是 custom_learning_workbench', () => {
-  assert.equal(VERSION, '1.3.0');
+test('VERSION 升到 1.3.1，第 10 个工具是 custom_learning_workbench', () => {
+  assert.equal(VERSION, '1.3.1');
   assert.equal(EXPECTED_TOOLS, 10);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
@@ -292,6 +292,39 @@ test('SKILL_BODY：识别【生成工作台】/【工作台·补测试】两条�
     ],
     '工作台消息识别'
   );
+});
+
+test('SKILL_BODY：工作台三视角/验收分块与写法要求（v1.3.1）', () => {
+  const section = sectionOf('工作台');
+  assertIncludesAll(
+    section,
+    [
+      '流程 / 数据 / 依赖 是「理解代码」的三个固定视角（kind: flow/data/deps）',
+      '验收（kind: review）是单独一块',
+      '别把验收写成别的 kind',
+      '也别把数据/依赖内容塞进 flow',
+      '同一视角可有多个视图',
+      'view.title 写清具体对象或版本',
+      '595 版：亮度怎么变成 64 位开关',
+      '视角名由 kind 决定',
+      '界面以 流程/数据/依赖/验收 为主标签',
+      '每个视角建议 1–3 个视图',
+      'label 用动词短语（≤12 字',
+      '读一帧特征',
+      '更新亮度缓冲',
+      'detail 用 1–2 句大白话',
+      '「坑」放 risk，别混进 detail',
+      '「表 / 数组 / 缓冲区」级',
+      '别把每列拆成一个 entity',
+      'where+scope+scale',
+      '只留真正的影响关系',
+      '谁依赖谁、谁读谁、谁写谁',
+      '边别堆太多',
+    ],
+    '工作台写法'
+  );
+  // 验收 rows 仍保持 要求/结果/过程/判定/建议测试 五段式
+  assert.match(section, /review：rows 写 requirement\/result\/process\/verdict\/testIdea/);
 });
 
 // ---------------------------------------------------------------------------

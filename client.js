@@ -583,6 +583,47 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .wb-testidea { font-size: 11px; color: var(--fg-2); line-height: 1.6; margin-bottom: 4px; }
 .cl-dsh-root .wb-col-verdict .wb-focus-tag { margin-left: 4px; }
 
+/* ===== v1.3.1 工作台：理解代码（流程/数据/依赖）与验收两板块 ===== */
+.cl-dsh-root .wb-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.cl-dsh-root .wb-section-tab { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-2); font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1.5; padding: 8px 10px; border-radius: 11px; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+.cl-dsh-root .wb-section-tab:hover { border-color: var(--accent); color: var(--accent-strong); }
+.cl-dsh-root .wb-section-tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(13, 148, 136, 0.24); }
+.cl-dsh-root .wb-section-tab.is-active:hover { color: #fff; }
+.cl-dsh-root .wb-section-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 10px; font-weight: 700; line-height: 1; }
+.cl-dsh-root .wb-section-tab.is-active .wb-section-badge { background: rgba(255, 255, 255, 0.26); }
+.cl-dsh-root .wb-section-body { min-width: 0; }
+.cl-dsh-root .wb-section-hint { margin: 0 0 8px; font-size: 11.5px; color: var(--fg-3); line-height: 1.7; word-break: break-word; }
+.cl-dsh-root .wb-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
+.cl-dsh-root .wb-kind-tab { display: flex; flex-direction: column; align-items: stretch; gap: 2px; min-width: 0; text-align: left; border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-2); border-radius: 11px; padding: 7px 9px 8px; cursor: pointer; font-family: inherit; line-height: 1.45; transition: background 0.15s, border-color 0.15s; }
+.cl-dsh-root .wb-kind-tab:hover { border-color: var(--accent); }
+.cl-dsh-root .wb-kind-tab-head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; }
+.cl-dsh-root .wb-kind-no { font-size: 12.5px; font-weight: 700; color: var(--accent-strong); }
+.cl-dsh-root .wb-kind-name { font-size: 13px; font-weight: 700; color: var(--fg-1); }
+.cl-dsh-root .wb-kind-count { margin-left: auto; font-size: 10px; font-weight: 700; padding: 0 5px; border-radius: 999px; background: var(--bg-3); color: var(--fg-3); line-height: 1.7; }
+.cl-dsh-root .wb-kind-sub { display: block; font-size: 10px; color: var(--fg-3); line-height: 1.5; word-break: break-word; }
+.cl-dsh-root .wb-kind-tab.is-active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent) inset; }
+.cl-dsh-root .wb-kind-tab.is-active .wb-kind-name { color: var(--accent-strong); }
+.cl-dsh-root .wb-kind-tab.is-active .wb-kind-count { background: var(--accent); color: #fff; }
+.cl-dsh-root .wb-kind-tab.is-empty .wb-kind-no, .cl-dsh-root .wb-kind-tab.is-empty .wb-kind-name, .cl-dsh-root .wb-kind-tab.is-empty .wb-kind-sub { opacity: 0.55; }
+.cl-dsh-root .wb-kind-tab.is-empty.is-active { border-style: dashed; background: var(--bg-2); box-shadow: none; }
+.cl-dsh-root .wb-kind-tab.is-empty.is-active .wb-kind-count { background: var(--bg-3); color: var(--fg-2); }
+.cl-dsh-root .wb-kind-head { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; margin: 0 0 8px; }
+.cl-dsh-root .wb-kind-badge { flex-shrink: 0; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent); color: #fff; white-space: nowrap; line-height: 1.5; }
+.cl-dsh-root .wb-kind-head h3 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--fg-1); word-break: break-word; }
+.cl-dsh-root .wb-subviews { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.cl-dsh-root .wb-subview { border: 1px solid var(--bd-1); background: var(--bg-1); color: var(--fg-2); font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.5; padding: 4px 10px; border-radius: 8px; cursor: pointer; text-align: left; max-width: 100%; word-break: break-word; }
+.cl-dsh-root .wb-subview:hover { border-color: var(--accent); color: var(--accent-strong); }
+.cl-dsh-root .wb-subview.is-active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-strong); box-shadow: 0 0 0 1px var(--accent) inset; }
+.cl-dsh-root .wb-kind-empty { padding: 18px 12px; text-align: center; border: 1px dashed var(--bd-1); border-radius: 10px; background: var(--bg-2); color: var(--fg-2); font-size: 12px; line-height: 1.8; word-break: break-word; }
+.cl-dsh-root .wb-review-head { display: flex; flex-direction: column; gap: 3px; margin: 0 0 9px; }
+.cl-dsh-root .wb-review-title { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--fg-1); word-break: break-word; }
+.cl-dsh-root .wb-review-hint { margin: 0; }
+.cl-dsh-root .wb-review-summary { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px 4px; margin: 0 0 9px; padding: 5px 10px; border: 1px solid var(--bd-2); border-radius: 9px; background: var(--bg-2); color: var(--fg-2); font-size: 11.5px; font-weight: 600; line-height: 1.6; }
+@media (max-width: 480px) {
+  .cl-dsh-root .wb-kinds { grid-template-columns: 1fr; }
+  .cl-dsh-root .wb-kind-tab { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 2px 6px; }
+}
+
 `;
 
     function esc(str) {
@@ -597,6 +638,13 @@ window.__ModuleLoader__.load({
     // ===== v1.3 评审工作台：纯渲染 / 发现汇总 / 消息模板（对齐 CONTRACT 第 3 节） =====
     const WB_OBJ_KIND_LABEL = { ui: '界面', api: '接口', service: '服务', function: '函数', file: '文件', table: '表', store: '存储', external: '外部', other: '其他' };
     const WB_VIEW_KIND_TITLE = { flow: '流程', data: '数据', deps: '依赖', review: '验收' };
+    // v1.3.1：流程 / 数据 / 依赖 是「多角度理解代码」的三个固定主视角；验收（review）单独一块。
+    const WB_KIND_KEYS = ['flow', 'data', 'deps'];
+    const WB_KIND_TABS = [
+      { key: 'flow', no: '①', name: '流程', hint: '按什么顺序跑' },
+      { key: 'data', no: '②', name: '数据', hint: '读了什么、写了什么' },
+      { key: 'deps', no: '③', name: '依赖', hint: '改一处会牵连谁' },
+    ];
     const WB_ACT_LABEL = { read: '读', write: '写', create: '增', delete: '删' };
     const WB_EDGE_SYMBOL = { calls: '→', reads: '⇠', writes: '⇢', depends: '⇢', affects: '⇢' };
     const WB_VERDICT_META = {
@@ -912,6 +960,42 @@ window.__ModuleLoader__.load({
         + '</tbody></table></div>';
     }
 
+    // v1.3.1：同一组内多于 1 个视图才出现子切换（按钮只带 data-wb-view，不再混用 data-wb-kind）。
+    function wbSubviewsHtml(list, activeId) {
+      if (!Array.isArray(list) || list.length <= 1) return '';
+      return '<div data-cl="wb-subviews" class="wb-subviews">'
+        + list.map((v) => {
+          const id = String(v.id);
+          const label = String(v.title || wbViewKindTitle(v.kind));
+          return '<button type="button" class="wb-subview' + (id === activeId ? ' is-active' : '') + '" data-wb-view="' + esc(id) + '" title="' + esc(label) + '">' + esc(label) + '</button>';
+        }).join('')
+        + '</div>';
+    }
+
+    // 验收判定计数：从当前 review 视图的 rows 里数 ok / risk / unverified。
+    function wbReviewSummaryHtml(view) {
+      const rows = view && Array.isArray(view.rows) ? view.rows : [];
+      let ok = 0, risk = 0, unverified = 0;
+      rows.forEach((r) => {
+        if (!r || typeof r !== 'object') return;
+        const verdict = wbVerdictOf(r.verdict);
+        if (verdict === 'ok') ok += 1;
+        else if (verdict === 'risk') risk += 1;
+        else unverified += 1;
+      });
+      return '<div data-cl="wb-review-summary" class="wb-review-summary">✅ ok ' + ok + ' · ⚠️ risk ' + risk + ' · ❓ 未验证 ' + unverified + '</div>';
+    }
+
+    // 发现汇总：只在验收板块渲染（理解代码板块不放 wb-risks）；findings 仍是 collectWorkbenchFindings(wb) 全量。
+    function wbRisksHtml(findings) {
+      const list = Array.isArray(findings) ? findings : [];
+      return '<div data-cl="wb-risks" class="wb-risks' + (list.length ? ' has-risks' : '') + '">'
+        + '<div class="wb-risks-main"><span class="wb-risks-title">' + (list.length ? '⚠️ 发现 ' + list.length + ' 条' : '暂未标出风险') + '</span>'
+        + (list.length ? '<span class="wb-risks-hint">来自流程 risk、数据 risk 与验收非 ok 项</span>' : '<span class="wb-risks-hint">验收为 ok 需结果与过程都有依据</span>') + '</div>'
+        + (list.length ? '<button type="button" data-cl="wb-test-all" class="btn btn-accent btn-sm wb-test-all">🧪 让 AI 补测试/验证</button>' : '')
+        + '</div>';
+    }
+
     function renderWorkbenchHtml(ctx) {
       const wb = (ctx && ctx.wb) || {};
       const views = Array.isArray(ctx && ctx.views) ? ctx.views : [];
@@ -919,28 +1003,36 @@ window.__ModuleLoader__.load({
       const view = ctx && ctx.view;
       const focus = String((ctx && ctx.focus) || '');
       const findings = Array.isArray(ctx && ctx.findings) ? ctx.findings : [];
+      const section = (ctx && ctx.section) === 'review' ? 'review' : 'understand';
+      const kind = (ctx && WB_KIND_KEYS.indexOf(ctx.kind) >= 0) ? ctx.kind : 'flow';
+      const kindViews = Array.isArray(ctx && ctx.kindViews) ? ctx.kindViews : [];
+      const kindCounts = (ctx && ctx.kindCounts) || {};
+      const reviewCount = Number(ctx && ctx.reviewCount) || 0;
+      const reviewViews = views.filter((v) => String(v && v.kind != null ? v.kind : '') === 'review');
       const map = {};
       objects.forEach((o) => { map[String(o.id)] = o; });
       const vid = String(view && view.id != null ? view.id : '');
       const question = String(wb.question || '');
       const viewQuestion = String((view && view.question) || '');
+      const countOf = (k) => Number(kindCounts[k]) || 0;
       let html = '<div class="wb-head">'
         + '<div class="wb-head-main">'
         + '<div class="wb-title-row"><span class="wb-brand">🧭 评审工作台</span><h2 data-cl="wb-title" class="wb-title">' + esc(wb.title || '评审工作台') + '</h2></div>'
         + '<p data-cl="wb-question" class="wb-question' + (question ? '' : ' hidden') + '">' + esc(question) + '</p>'
-        + '<div class="wb-meta">' + views.length + ' 个视图 · ' + objects.length + ' 个业务对象 · <span class="wb-meta-focus">当前聚焦：' + esc(focus ? wbObjLabel(map, focus) : '未选择') + '</span></div>'
+        + '<div class="wb-meta">' + objects.length + ' 个业务对象 · 流程 ' + countOf('flow') + ' / 数据 ' + countOf('data') + ' / 依赖 ' + countOf('deps') + ' 个视角 · 验收 ' + reviewCount + ' 个视图 · <span class="wb-meta-focus">当前聚焦：' + esc(focus ? wbObjLabel(map, focus) : '未选择') + '</span></div>'
         + '</div>'
         + '<button type="button" data-cl="wb-refresh" class="btn btn-secondary btn-sm wb-refresh">🔄 让 AI 更新工作台</button>'
         + '</div>';
-      html += '<div data-cl="wb-view-pills" class="wb-view-pills">'
-        + views.map((v) => {
-          const id = String(v.id);
-          return '<button type="button" class="wb-view-pill' + (id === vid ? ' is-active' : '') + '" data-wb-view="' + esc(id) + '" data-wb-kind="' + esc(String(v.kind || '')) + '">' + esc(v.title || wbViewKindTitle(v.kind)) + '</button>';
-        }).join('')
+      // 两个大板块：多角度理解代码 / 验收
+      html += '<div data-cl="wb-sections" class="wb-sections" role="tablist" aria-label="工作台板块">'
+        + '<button type="button" role="tab" aria-selected="' + (section === 'understand' ? 'true' : 'false') + '" data-wb-section="understand" class="wb-section-tab' + (section === 'understand' ? ' is-active' : '') + '">🔎 多角度理解代码</button>'
+        + '<button type="button" role="tab" aria-selected="' + (section === 'review' ? 'true' : 'false') + '" data-wb-section="review" class="wb-section-tab' + (section === 'review' ? ' is-active' : '') + '">✅ 验收'
+        + (findings.length ? '<span class="wb-section-badge" title="' + esc('工作台标出 ' + findings.length + ' 条风险 / 待验证') + '">' + findings.length + '</span>' : '')
+        + '</button>'
         + '</div>';
-      html += '<div data-cl="wb-view-question" class="wb-view-question' + (viewQuestion ? '' : ' hidden') + '">' + esc(viewQuestion) + '</div>';
+      // 共享业务对象条 + 详情：两个板块都看得到
       html += '<div class="wb-objects-block">'
-        + '<div class="wb-block-label">🎯 业务对象 <span class="wb-block-hint">聚焦后跨视图保持一致</span></div>'
+        + '<div class="wb-block-label">🎯 业务对象 <span class="wb-block-hint">聚焦后跨视角保持一致</span></div>'
         + '<div data-cl="wb-objects" class="wb-objects">'
         + (objects.length ? objects.map((o) => {
           const oid = String(o.id);
@@ -952,14 +1044,56 @@ window.__ModuleLoader__.load({
         + '</div>'
         + '</div>';
       html += renderWbObjectDetail(objects, map, focus);
-      html += '<div data-cl="wb-risks" class="wb-risks' + (findings.length ? ' has-risks' : '') + '">'
-        + '<div class="wb-risks-main"><span class="wb-risks-title">' + (findings.length ? '⚠️ 发现 ' + findings.length + ' 条' : '暂未标出风险') + '</span>'
-        + (findings.length ? '<span class="wb-risks-hint">来自流程 risk、数据 risk 与验收非 ok 项</span>' : '<span class="wb-risks-hint">验收为 ok 需结果与过程都有依据</span>') + '</div>'
-        + (findings.length ? '<button type="button" data-cl="wb-test-all" class="btn btn-accent btn-sm wb-test-all">🧪 让 AI 补测试/验证</button>' : '')
-        + '</div>';
-      html += '<div data-cl="wb-view-body" class="wb-view-body wb-kind-' + wbViewKindKey(view && view.kind) + '">'
-        + renderWbViewBody(view, map, focus)
-        + '</div>';
+      if (section === 'understand') {
+        // 理解代码板块：流程 / 数据 / 依赖 三个固定视角
+        html += '<div class="wb-section-body wb-section-understand">';
+        html += '<div data-cl="wb-section-hint" class="wb-section-hint">流程 = 它按什么顺序跑 · 数据 = 读了什么、写了什么 · 依赖 = 改一处会牵连谁</div>';
+        html += '<div data-cl="wb-kinds" class="wb-kinds" role="tablist" aria-label="理解代码的视角">'
+          + WB_KIND_TABS.map((k) => {
+            const n = countOf(k.key);
+            const active = k.key === kind;
+            return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" data-wb-kind="' + k.key + '" class="wb-kind-tab' + (active ? ' is-active' : '') + (n > 0 ? '' : ' is-empty') + '" title="' + esc(k.name + '：' + k.hint) + '">'
+              + '<span class="wb-kind-tab-head"><span class="wb-kind-no">' + k.no + '</span> <span class="wb-kind-name">' + k.name + '</span><span class="wb-kind-count">' + n + '</span></span>'
+              + '<span class="wb-kind-sub">' + k.hint + '</span>'
+              + '</button>';
+          }).join('')
+          + '</div>';
+        if (kindViews.length) {
+          const kindName = wbViewKindTitle(kind);
+          html += '<div data-cl="wb-kind-head" class="wb-kind-head">'
+            + '<span class="wb-kind-badge">' + esc(kindName) + '</span>'
+            + '<h3>' + esc((view && view.title) || kindName) + '</h3>'
+            + '</div>';
+          html += wbSubviewsHtml(kindViews, vid);
+          html += '<div data-cl="wb-view-question" class="wb-view-question' + (viewQuestion ? '' : ' hidden') + '">' + esc(viewQuestion) + '</div>';
+          html += '<div data-cl="wb-view-body" class="wb-view-body wb-kind-' + wbViewKindKey(view && view.kind) + '">'
+            + renderWbViewBody(view, map, focus)
+            + '</div>';
+        } else {
+          html += '<div data-cl="wb-kind-empty" class="wb-kind-empty">还没有「' + esc(wbViewKindTitle(kind)) + '」视角的内容 — 点右上角「让 AI 更新工作台」让它补上。</div>';
+        }
+        html += '</div>';
+      } else {
+        // 验收板块：结果对 ≠ 过程对
+        html += '<div class="wb-section-body wb-section-review">';
+        html += '<div data-cl="wb-review-head" class="wb-review-head">'
+          + '<h3 class="wb-review-title">✅ 验收：结果对 ≠ 过程对</h3>'
+          + '<div class="wb-section-hint wb-review-hint">结果等价看测试/现象，过程等价看实现方式；ok 需要两者都有依据</div>'
+          + '</div>';
+        if (reviewViews.length) {
+          html += wbSubviewsHtml(reviewViews, vid);
+          html += '<div data-cl="wb-view-question" class="wb-view-question' + (viewQuestion ? '' : ' hidden') + '">' + esc(viewQuestion) + '</div>';
+          html += wbReviewSummaryHtml(view);
+          html += wbRisksHtml(findings);
+          html += '<div data-cl="wb-view-body" class="wb-view-body wb-kind-' + wbViewKindKey(view && view.kind) + '">'
+            + renderWbViewBody(view, map, focus)
+            + '</div>';
+        } else {
+          html += '<div data-cl="wb-review-empty" class="wb-kind-empty">还没有「验收」视图 — 点右上角「让 AI 更新工作台」生成。</div>';
+          if (findings.length) html += wbRisksHtml(findings);
+        }
+        html += '</div>';
+      }
       return html;
     }
 
@@ -1392,6 +1526,8 @@ window.__ModuleLoader__.load({
 
       const st = {
         activeTab: 'reader',
+        wbSection: 'understand',
+        wbKind: 'flow',
         wbView: '',
         wbFocus: '',
         currentLesson: null,
@@ -1518,13 +1654,19 @@ window.__ModuleLoader__.load({
         }
       }
 
-      // v1.3 工作台：按 lessonId 记住当前视图与聚焦对象（无效值由 renderWorkbench 回落到默认）。
+      // v1.3.1 工作台：按 lessonId 记住板块 / 视角 / 视图 / 聚焦对象（无效值由 renderWorkbench 回落到默认）。
       function restoreWorkbenchStateFor(lid) {
+        st.wbSection = '';
+        st.wbKind = '';
         st.wbView = '';
         st.wbFocus = '';
         if (!lid) return;
+        const s = lsGet('cl:wbSection:' + lid);
+        const k = lsGet('cl:wbKind:' + lid);
         const v = lsGet('cl:wbView:' + lid);
         const f = lsGet('cl:wbFocus:' + lid);
+        if (s === 'understand' || s === 'review') st.wbSection = s;
+        if (WB_KIND_KEYS.indexOf(k) >= 0) st.wbKind = String(k);
         if (v != null) st.wbView = String(v);
         if (f != null) st.wbFocus = String(f);
       }
@@ -3373,14 +3515,35 @@ window.__ModuleLoader__.load({
           ? wb.objects.filter((o) => o && typeof o === 'object' && o.id != null && String(o.id) !== '')
           : [];
         const objIds = objects.map((o) => String(o.id));
-        let view = views.find((v) => String(v.id) === String(st.wbView || ''));
-        if (!view) {
-          view = views[0];
-          st.wbView = String(view.id);
-          if (lessonId) lsSet('cl:wbView:' + lessonId, st.wbView);
-        } else {
-          st.wbView = String(view.id);
+        // v1.3.1：按 kind 分组——flow/data/deps 归「多角度理解代码」，review 单独一块；组内保持数据原顺序。
+        const kindViews = { flow: [], data: [], deps: [] };
+        const reviewViews = [];
+        views.forEach((v) => {
+          const k = String(v.kind == null ? '' : v.kind);
+          if (Object.prototype.hasOwnProperty.call(kindViews, k)) kindViews[k].push(v);
+          else if (k === 'review') reviewViews.push(v);
+        });
+        const kindCounts = { flow: kindViews.flow.length, data: kindViews.data.length, deps: kindViews.deps.length };
+        const understandCount = kindCounts.flow + kindCounts.data + kindCounts.deps;
+        const reviewCount = reviewViews.length;
+        // 板块：合法的持久值优先（即使该板块暂时没有视图，也保留以显示空提示）；无/无效时按默认规则回落。
+        let section = (st.wbSection === 'understand' || st.wbSection === 'review') ? st.wbSection : '';
+        if (!section) section = understandCount > 0 ? 'understand' : (reviewCount > 0 ? 'review' : 'understand');
+        // 视角：合法的持久值优先（即使该视角暂时 0 个视图，也保留以显示空提示）；无/无效时取第一个有视图的，否则 flow。
+        let kind = WB_KIND_KEYS.indexOf(st.wbKind) >= 0 ? st.wbKind : '';
+        if (!kind) kind = WB_KIND_KEYS.find((k) => kindCounts[k] > 0) || 'flow';
+        st.wbSection = section;
+        st.wbKind = kind;
+        if (lessonId) {
+          lsSet('cl:wbSection:' + lessonId, section);
+          lsSet('cl:wbKind:' + lessonId, kind);
         }
+        // 选视图：understand 在所属 kind 内找；review 在 reviewViews 里找；找不到取该组第一个；没有则 null。
+        const pool = section === 'review' ? reviewViews : (kindViews[kind] || []);
+        let view = pool.find((v) => String(v.id) === String(st.wbView || '')) || pool[0] || null;
+        const nextViewId = view ? String(view.id) : '';
+        st.wbView = nextViewId;
+        if (lessonId) lsSet('cl:wbView:' + lessonId, st.wbView);
         let focus = objIds.indexOf(String(st.wbFocus || '')) >= 0 ? String(st.wbFocus) : '';
         if (!focus) {
           const wbFocus = wb && wb.focus != null ? String(wb.focus) : '';
@@ -3390,7 +3553,11 @@ window.__ModuleLoader__.load({
         } else if (st.wbFocus !== focus) {
           st.wbFocus = focus;
         }
-        root.innerHTML = renderWorkbenchHtml({ lesson, wb, views, objects, view, focus, findings });
+        root.innerHTML = renderWorkbenchHtml({
+          lesson, wb, views, objects, view, focus, findings,
+          section, kind, kindViews: kindViews[kind] || [], reviewViews,
+          understandCount, reviewCount, kindCounts,
+        });
       }
 
       function renderAll() {
@@ -3922,6 +4089,58 @@ window.__ModuleLoader__.load({
           const findings = collectWorkbenchFindings(lesson.workbench);
           if (!findings.length) { toast('暂未标出风险，不用补测试'); return; }
           await sendToChat(buildWorkbenchTestAllMessage(lesson.lessonId, findings), '已发给 AI，正在把发现补成测试/验证… 🧪');
+          return;
+        }
+        // v1.3.1 工作台：板块切换（多角度理解代码 / 验收）与视角切换（流程 / 数据 / 依赖）；wbFocus 不动。
+        const wbSectionBtn = t.closest('[data-wb-section]');
+        if (wbSectionBtn) {
+          const sec = String(wbSectionBtn.getAttribute('data-wb-section') || '');
+          if (sec === 'understand' || sec === 'review') {
+            const lesson = st.currentLesson;
+            const lid = lesson && lesson.lessonId ? String(lesson.lessonId) : '';
+            const wb = lesson && lesson.workbench && typeof lesson.workbench === 'object' && !Array.isArray(lesson.workbench) ? lesson.workbench : null;
+            const views = wb && Array.isArray(wb.views)
+              ? wb.views.filter((v) => v && typeof v === 'object' && v.id != null && String(v.id) !== '')
+              : [];
+            st.wbSection = sec;
+            if (lid) lsSet('cl:wbSection:' + lid, sec);
+            if (sec === 'review') {
+              const first = views.find((v) => String(v.kind || '') === 'review');
+              st.wbView = first ? String(first.id) : '';
+            } else {
+              if (WB_KIND_KEYS.indexOf(st.wbKind) < 0) {
+                st.wbKind = WB_KIND_KEYS.find((k) => views.some((v) => String(v.kind || '') === k)) || 'flow';
+                if (lid) lsSet('cl:wbKind:' + lid, st.wbKind);
+              }
+              const first = views.find((v) => String(v.kind || '') === st.wbKind);
+              st.wbView = first ? String(first.id) : '';
+            }
+            if (lid) lsSet('cl:wbView:' + lid, st.wbView);
+            renderWorkbench();
+          }
+          return;
+        }
+        const wbKindBtn = t.closest('[data-wb-kind]');
+        if (wbKindBtn) {
+          const kind = String(wbKindBtn.getAttribute('data-wb-kind') || '');
+          if (WB_KIND_KEYS.indexOf(kind) >= 0) {
+            const lesson = st.currentLesson;
+            const lid = lesson && lesson.lessonId ? String(lesson.lessonId) : '';
+            const wb = lesson && lesson.workbench && typeof lesson.workbench === 'object' && !Array.isArray(lesson.workbench) ? lesson.workbench : null;
+            const views = wb && Array.isArray(wb.views)
+              ? wb.views.filter((v) => v && typeof v === 'object' && v.id != null && String(v.id) !== '')
+              : [];
+            st.wbKind = kind;
+            st.wbSection = 'understand';
+            const first = views.find((v) => String(v.kind || '') === kind);
+            st.wbView = first ? String(first.id) : '';
+            if (lid) {
+              lsSet('cl:wbKind:' + lid, kind);
+              lsSet('cl:wbSection:' + lid, 'understand');
+              lsSet('cl:wbView:' + lid, st.wbView);
+            }
+            renderWorkbench();
+          }
           return;
         }
         const wbViewBtn = t.closest('[data-wb-view]');

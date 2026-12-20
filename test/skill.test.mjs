@@ -89,8 +89,8 @@ test('SKILL_BODY：画像推断（证据口径、confidence/evidence/basis、只
   );
 });
 
-test('SKILL_BODY：v1.3 增补后仍精炼（≤4000 字）', () => {
-  assert.ok(SKILL_BODY.length <= 4000, `SKILL_BODY ${SKILL_BODY.length} > 4000`);
+test('SKILL_BODY：v1.3.1 工作台写法规则增补后仍精炼（≤4500 字）', () => {
+  assert.ok(SKILL_BODY.length <= 4500, `SKILL_BODY ${SKILL_BODY.length} > 4500`);
   assert.ok(SKILL_BODY.length > 2089, '应包含 v1.2 新增两节');
 });
 
