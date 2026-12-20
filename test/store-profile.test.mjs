@@ -452,6 +452,8 @@ test('maybeAutoCompact: thresholds, 24h gate, settings timestamp and buildState 
   assert.equal(gated.snapshots.length, 1);
 
   // 25h ago -> triggers again: archives B, C, D and keeps E, F
+  // 等一个时间片，避开 Windows 上同尺寸 settings.json 连续改写时 mtime 相同导致的缓存误判
+  await new Promise((r) => setTimeout(r, 40));
   settingsRaw.profileAutoCompactAt = new Date(now - 25 * 3600 * 1000).toISOString();
   await fs.writeFile(store.settingsPath, JSON.stringify(settingsRaw, null, 2), 'utf8');
   const unlocked = await store.buildState();
