@@ -1,0 +1,207 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { apply, buildTools, SKILL_BODY, OK_OUTPUT, name } from '../lib/index.js';
+
+function sectionOf(title) {
+  const marker = `\n## ${title}\n`;
+  const start = SKILL_BODY.indexOf(marker);
+  assert.ok(start >= 0, `SKILL_BODY 缺少章节：## ${title}`);
+  const rest = SKILL_BODY.slice(start + marker.length);
+  const next = rest.indexOf('\n## ');
+  return next === -1 ? rest : rest.slice(0, next);
+}
+
+function assertIncludesAll(text, phrases, label) {
+  for (const phrase of phrases) {
+    assert.ok(text.includes(phrase), `${label} 缺少：${phrase}`);
+  }
+}
+
+test('SKILL_BODY 增补五段（CONTRACT §3.5）', () => {
+  for (const title of ['模块展开', '术语点查', '画像精简', '预算', '画像读取']) {
+    const text = sectionOf(title);
+    assert.ok(text.trim().length > 20, `## ${title} 内容过短`);
+  }
+});
+
+test('SKILL_BODY：模块展开', () => {
+  assertIncludesAll(
+    sectionOf('模块展开'),
+    ['【展开模块】', 'custom_learning_update_section', '80–160 字', 'visualSteps≤4', 'keyPoints≤3', '不要动其它模块', '不要在聊天里复述正文'],
+    '模块展开'
+  );
+});
+
+test('SKILL_BODY：术语点查', () => {
+  assertIncludesAll(
+    sectionOf('术语点查'),
+    ['【术语点查】', '1–3 句', 'custom_learning_explain_terms', 'sectionId/parentId 原样带回', '不重讲课程', '不重读画像', '不生成额外子词', '聊天里不复述答案'],
+    '术语点查'
+  );
+});
+
+test('SKILL_BODY：画像精简', () => {
+  assertIncludesAll(
+    sectionOf('画像精简'),
+    ['【画像精简】', 'topic', 'custom_learning_propose_profile', '合并同类项', '压缩表述', '不删事实', '不改来源', '缺省分类=不动', '不要直接调用 custom_learning_update_profile', '等用户在右侧「知识地图」确认'],
+    '画像精简'
+  );
+});
+
+test('SKILL_BODY：预算（lean/standard/deep 与 content/summary 规则）', () => {
+  assertIncludesAll(
+    sectionOf('预算'),
+    [
+      'budget 默认 standard',
+      'sections≤4', 'storySteps≤2', 'principlesTable/decisions/glossary 必须为空',
+      'sections≤6', 'storySteps≤3', 'principlesTable 与 decisions 不能同时非空', 'glossary≤5',
+      'sections≤10', 'glossary≤10',
+      '默认生成完整 content', '只有用户明确要求', '按需展开/省 token 版', 'id、title、summary', '≤60 字',
+      '分支默认 ≤5 块', '不带 principlesTable/decisions/glossary 三张附加表',
+    ],
+    '预算'
+  );
+});
+
+test('SKILL_BODY：画像读取', () => {
+  assertIncludesAll(
+    sectionOf('画像读取'),
+    ['主课开始时读一次', '分支、术语点查、复述、模块展开都不重复读', 'topic', 'limit', '默认 20', '1–50'],
+    '画像读取'
+  );
+});
+
+test('SKILL_BODY：保留核心铁律（pitch 零术语、80–160、禁复合类比、先审后存等）', () => {
+  assertIncludesAll(
+    SKILL_BODY,
+    [
+      '## 七条核心铁律',
+      '先当客户，再当学生',
+      'pitch（客户推介页）',
+      '零文件名、零术语、零类比',
+      '禁用“内行自嗨式复合类比”',
+      '不超过 15 字',
+      '80–160 字',
+      '逐块精读',
+      'visualSteps（2–5 步）',
+      '【划词秒懂·轻追问】',
+      'custom_learning_quick_note',
+      '【划词开分支·重追问】',
+      'parentLessonId',
+      'branchAnchorQuote',
+      '【费曼复述检验】',
+      'custom_learning_restate',
+      'userModelNodes vs completeModelNodes',
+      '【多途径画像总结】',
+      '画像先审后存',
+      '用户明确确认后才调用 custom_learning_update_profile',
+    ],
+    '核心铁律'
+  );
+  // pitch 与“零术语”在同一句内，避免被压缩成分散约定
+  assert.match(SKILL_BODY, /pitch[^\n]*零术语/);
+});
+
+test('SKILL_BODY：覆盖全部 8 个工具名（新增工具不缺席）', () => {
+  const tools = buildTools({ store: {} });
+  assert.equal(tools.length, 8);
+  for (const tool of tools) {
+    assert.ok(SKILL_BODY.includes(tool.name), `SKILL_BODY 未提到 ${tool.name}`);
+  }
+});
+
+test('工具描述不与 SKILL_BODY 重复：规则集中在 skill，描述只做定位', () => {
+  const tools = buildTools({ store: {} });
+  const render = tools.find((t) => t.name === 'custom_learning_render');
+  assert.match(render.description, /skill/, 'render 描述应把规则指向 skill');
+  for (const tool of tools) {
+    assert.ok(!/80[–~-]160/.test(tool.description), `${tool.name} 描述不应重复 80–160 字规则`);
+    assert.ok(!tool.description.includes('先审后存'), `${tool.name} 描述不应重复先审后存`);
+    assert.ok(!/sections≤|glossary≤|storySteps≤/.test(tool.description), `${tool.name} 描述不应重复预算上限`);
+  }
+  const budgetProp = render.parameters.properties.budget;
+  assert.deepEqual(budgetProp.enum, ['lean', 'standard', 'deep']);
+  assert.equal(budgetProp.description, '内容预算，默认 standard');
+});
+
+test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async () => {
+  const tmpRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-cl-skill-'));
+  try {
+    const captured = { tools: new Map(), skills: [], routes: [], disposers: [] };
+    const ctx = {
+      effect(fn) {
+        const dispose = fn();
+        captured.disposers.push(dispose);
+        return dispose;
+      },
+      tools: {
+        register(def) {
+          captured.tools.set(def.name, def);
+          return () => {};
+        },
+      },
+      skills: {
+        register(def) {
+          captured.skills.push(def);
+          return () => {};
+        },
+      },
+      webServer: {
+        register(opts) {
+          captured.routes.push(opts);
+          return () => {};
+        },
+      },
+      get() {
+        return undefined;
+      },
+    };
+    const root = {
+      inject(_deps, cb) {
+        cb(ctx);
+      },
+      get() {
+        return undefined;
+      },
+    };
+
+    apply(root, {
+      dataDir: path.join(tmpRoot, 'data'),
+      profilePath: path.join(tmpRoot, 'gemini', 'learner-profile.md'),
+      notesDir: path.join(tmpRoot, 'gemini', 'notes'),
+    });
+
+    assert.equal(captured.tools.size, 8);
+    for (const tool of captured.tools.values()) assert.equal(tool.output, OK_OUTPUT);
+    assert.equal(captured.skills.length, 1);
+
+    const skill = captured.skills[0];
+    assert.equal(skill.name, 'custom-learning');
+    assert.equal(skill.content, SKILL_BODY);
+    assert.equal(skill.source, 'runtime');
+    assert.match(skill.description, /定制化教学/);
+    assert.match(skill.whenToUse, /定制化学习/);
+    assert.match(skill.whenToUse, /术语点查/);
+    assert.match(skill.whenToUse, /展开模块/);
+    assert.match(skill.whenToUse, /画像精简/);
+    assert.match(skill.whenToUse, /复述/);
+    assert.equal(captured.routes.length, 1);
+    assert.equal(captured.routes[0].kind, 'prefix');
+    assert.equal(captured.routes[0].path, '/api/custom-learning');
+
+    for (const dispose of captured.disposers.reverse()) {
+      if (typeof dispose === 'function') dispose();
+    }
+  } finally {
+    await fs.rm(tmpRoot, { recursive: true, force: true });
+  }
+});
+
+test('插件名与 skill 描述稳定', () => {
+  assert.equal(name, 'dsh-custom-learning');
+  const skill = buildTools({ store: {} });
+  assert.equal(skill.length, 8);
+});
