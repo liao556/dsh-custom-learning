@@ -15,6 +15,7 @@ const TOOL_NAMES = [
   'custom_learning_propose_profile',
   'custom_learning_request_start',
   'custom_learning_workbench',
+  'custom_learning_framework',
 ];
 
 const PROFILE_CATEGORIES = ['skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history'];
@@ -85,10 +86,10 @@ function profileStore(overrides = {}) {
 // 定义与预算
 // ---------------------------------------------------------------------------
 
-test('注册 10 个工具，全部沿用 OK_OUTPUT', () => {
+test('注册 11 个工具，全部沿用 OK_OUTPUT', () => {
   const { tools } = makeHarness({});
   assert.deepEqual(tools.map((t) => t.name), TOOL_NAMES);
-  assert.equal(tools.length, 10);
+  assert.equal(tools.length, 11);
   for (const tool of tools) {
     assert.equal(tool.output, OK_OUTPUT, `${tool.name} 应沿用 OK_OUTPUT`);
     assert.equal(typeof tool.execute, 'function');
@@ -131,6 +132,10 @@ test('新增工具 description 与契约一致', () => {
     byName.custom_learning_propose_profile.description,
     '生成「知识地图精简草稿」供用户在右侧审核；只写草稿，不改档案。'
   );
+  assert.equal(
+    byName.custom_learning_framework.description,
+    '读取/新建/更新/删除学习框架（教学法模板）；规则见 skill。'
+  );
 });
 
 test('render 参数：budget、sections content 可选 + summary、required 收紧', () => {
@@ -156,7 +161,7 @@ test('render 参数：budget、sections content 可选 + summary、required 收�
   assert.deepEqual(p.properties.principlesTable.items.required, ['principle', 'application']);
   assert.deepEqual(p.properties.decisions.items.required, ['title', 'chosen', 'alternative', 'tradeOff']);
   assert.deepEqual(p.properties.glossary.items.required, ['term', 'intuition', 'whyNeeded', 'whereUsed']);
-  for (const key of ['lessonId', 'parentLessonId', 'branchAnchorQuote', 'branchAnchorSection', 'projectType', 'depth', 'circledPromptSummary']) {
+  for (const key of ['lessonId', 'parentLessonId', 'branchAnchorQuote', 'branchAnchorSection', 'projectType', 'frameworkId', 'depth', 'circledPromptSummary']) {
     assert.ok(p.properties[key], `render 应保留 ${key}`);
   }
 });
@@ -628,6 +633,6 @@ test('update_profile：replace* 与原有字段原样透传，广播并返回路
   assert.deepEqual(h.sessions, ['sess-7']);
 });
 
-test('VERSION 为 1.4.1', () => {
-  assert.equal(VERSION, '1.4.1');
+test('VERSION 为 1.5.0', () => {
+  assert.equal(VERSION, '1.5.0');
 });

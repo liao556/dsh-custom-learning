@@ -20,6 +20,7 @@ const TOOL_NAMES = [
   'custom_learning_propose_profile',
   'custom_learning_request_start',
   'custom_learning_workbench',
+  'custom_learning_framework',
 ];
 
 function makeHarness(store) {
@@ -53,12 +54,12 @@ function assertIncludesAll(text, phrases, label) {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('VERSION 升到 1.4.1，第 10 个工具是 custom_learning_workbench', () => {
-  assert.equal(VERSION, '1.4.1');
-  assert.equal(EXPECTED_TOOLS, 10);
+test('VERSION 升到 1.5.0，第 10 个工具仍是 custom_learning_workbench（共 11 个）', () => {
+  assert.equal(VERSION, '1.5.0');
+  assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
-  assert.equal(tools.length, 10);
+  assert.equal(tools.length, 11);
   assert.deepEqual(tools.map((t) => t.name), TOOL_NAMES);
   const def = tools[9];
   assert.equal(def.name, TOOL);
@@ -72,8 +73,8 @@ test('工具定义字符数在 6200 预算内（name→output 与 register 两�
   const m = measureToolChars(source);
   const alt = measureRegisterToolChars(source);
   t.diagnostic(`name→output: total=${m.total}, register→output: total=${alt.total}, workbench=${m.tools.find((x) => x.name === TOOL)?.chars}`);
-  assert.equal(m.count, 10);
-  assert.equal(alt.count, 10);
+  assert.equal(m.count, 11);
+  assert.equal(alt.count, 11);
   assert.deepEqual(m.tools.map((x) => x.name), TOOL_NAMES);
   assert.ok(m.tools.find((x) => x.name === TOOL)?.chars > 0);
   assert.ok(m.total <= TOTAL_BUDGET, `total ${m.total} > ${TOTAL_BUDGET}`);
@@ -388,7 +389,7 @@ test('apply()：whenToUse 追加工作台关键词，并保留既有触发词', 
       notesDir: path.join(tmpRoot, 'gemini', 'notes'),
     });
 
-    assert.equal(captured.tools.size, 10);
+    assert.equal(captured.tools.size, 11);
     assert.ok(captured.tools.has(TOOL));
     assert.equal(captured.skills.length, 1);
     const skill = captured.skills[0];

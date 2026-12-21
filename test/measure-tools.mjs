@@ -8,8 +8,10 @@ import { fileURLToPath } from 'node:url';
 export const RENDER_BUDGET = 2400;
 // v1.3.0 起新增 custom_learning_workbench（共 10 个工具），总预算由 4700 调到 6200——
 // 实测 name→output 4748，register 口径 4918；仍远低于 v1.0.0 的 5 工具 8238 字。
+// v1.5.0 起新增 custom_learning_framework（共 11 个工具）+ request_start mode/frameworkId + render frameworkId：
+// 实测 name→output 5303，register 口径 5490，仍 ≤ 6200，预算不下调也不上调。
 export const TOTAL_BUDGET = 6200;
-export const EXPECTED_TOOLS = 10;
+export const EXPECTED_TOOLS = 11;
 
 export function measureToolChars(source) {
   const re = /name:\s*'(custom_learning_[a-z_]+)'/g;

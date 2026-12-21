@@ -726,7 +726,7 @@ test('buildState returns the contract shape, profileStats, archiveCounts and cur
   const empty = await store.buildState();
   assert.deepEqual(
     Object.keys(empty).sort(),
-    ['autoCompacted', 'currentLesson', 'lessonsIndex', 'profile', 'profileDraft', 'profilePath', 'profileStats', 'settings', 'snapshots'].sort()
+    ['autoCompacted', 'currentLesson', 'frameworks', 'lessonsIndex', 'profile', 'profileDraft', 'profilePath', 'profileStats', 'settings', 'snapshots'].sort()
   );
   assert.equal(empty.currentLesson, null);
   assert.deepEqual(empty.lessonsIndex, []);

@@ -952,6 +952,7 @@ test('sanitizeImportedLesson: whitelist, caps, truncation, defaults', () => {
     'branchAnchorSection',
     'title',
     'projectType',
+    'frameworkId',
     'depth',
     'circledPromptSummary',
     'pitch',

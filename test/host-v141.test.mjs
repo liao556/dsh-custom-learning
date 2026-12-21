@@ -19,21 +19,23 @@ function makeHarness(store) {
   return { tools, byName: Object.fromEntries(tools.map((t) => [t.name, t])), broadcasts, sessions };
 }
 
-test('v1.4.1：VERSION 为 1.4.1，工具仍 10 个且预算 ≤6200（含 basis schema）', async (t) => {
-  assert.equal(VERSION, '1.4.1');
-  assert.equal(EXPECTED_TOOLS, 10);
+test('v1.4.1：VERSION 升到 1.5.0，工具 11 个且预算 ≤6200（含 basis schema 与 v1.5 framework）', async (t) => {
+  assert.equal(VERSION, '1.5.0');
+  assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
-  assert.equal(tools.length, 10);
+  assert.equal(tools.length, 11);
   assert.equal(tools[9].name, TOOL);
   assert.equal(tools[9].output, OK_OUTPUT);
+  assert.equal(tools[10].name, 'custom_learning_framework');
+  assert.equal(tools[10].output, OK_OUTPUT);
 
   const source = await fs.readFile(new URL('../lib/index.js', import.meta.url), 'utf8');
   const m = measureToolChars(source);
   const alt = measureRegisterToolChars(source);
-  t.diagnostic(`v1.4.1 tools: name→output=${m.total}, register→output=${alt.total}, workbench=${m.tools.find((x) => x.name === TOOL)?.chars}`);
-  assert.equal(m.count, 10);
-  assert.equal(alt.count, 10);
+  t.diagnostic(`v1.5.0 tools: name→output=${m.total}, register→output=${alt.total}, workbench=${m.tools.find((x) => x.name === TOOL)?.chars}`);
+  assert.equal(m.count, 11);
+  assert.equal(alt.count, 11);
   assert.ok(m.total <= TOTAL_BUDGET, `total ${m.total} > ${TOTAL_BUDGET}`);
   assert.ok(alt.total <= TOTAL_BUDGET, `register total ${alt.total} > ${TOTAL_BUDGET}`);
 });

@@ -362,6 +362,53 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .start-skeleton input { accent-color: var(--accent); }
 .cl-dsh-root .start-skeleton-hint { font-size: 11.5px; color: var(--fg-2); line-height: 1.6; margin-top: 4px; }
 
+/* ===== v1.5.0: 开课三模式 / 学习框架 chips / 框架管理模态 ===== */
+.cl-dsh-root .start-mode-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 620px; margin: 0 auto 12px; }
+.cl-dsh-root .start-mode-btn { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-1); font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.45; text-align: left; cursor: pointer; }
+.cl-dsh-root .start-mode-btn:hover { border-color: var(--accent); }
+.cl-dsh-root .start-mode-btn.active { border-color: var(--accent); background: var(--accent-soft); color: #14b8a6; }
+.cl-dsh-root .start-mode-sub { font-size: 10.5px; font-weight: 500; color: var(--fg-3); }
+.cl-dsh-root .start-course-opts { max-width: 440px; margin: 0 auto 14px; }
+.cl-dsh-root .start-course-opts .start-opts { margin-bottom: 0; }
+.cl-dsh-root .start-fw-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.cl-dsh-root .start-fw-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.cl-dsh-root .start-fw-chip { border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-2); font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.5; }
+.cl-dsh-root .start-fw-chip:hover { border-color: var(--accent); }
+.cl-dsh-root .start-fw-chip.active { border-color: var(--accent); background: var(--accent-soft); color: #14b8a6; }
+.cl-dsh-root .start-fw-desc { font-size: 11px; color: var(--fg-3); line-height: 1.6; margin: 0 0 8px; word-break: break-word; }
+.cl-dsh-root .start-fw-manage-row { margin-bottom: 8px; }
+.cl-dsh-root .start-prompt .start-mode-row { justify-content: flex-start; margin: 8px 0 10px; }
+.cl-dsh-root .start-prompt .start-mode-btn { padding: 6px 10px; font-size: 12px; }
+.cl-dsh-root .start-prompt .start-fw-row { margin-top: 8px; }
+.cl-dsh-root .start-prompt .start-fw-desc { margin-top: 4px; }
+.cl-dsh-root .start-prompt .start-opt-row { margin-top: 6px; }
+
+.cl-dsh-root .fw-manager { position: fixed; inset: 0; z-index: 10045; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.55); }
+.cl-dsh-root .fw-panel { width: 100%; max-width: 640px; max-height: 85vh; overflow-y: auto; padding: 16px; border-radius: 14px; background: var(--bg-1); color: var(--fg-1); border: 1px solid var(--bd-1); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45); }
+.cl-dsh-root .fw-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cl-dsh-root .fw-title { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; }
+.cl-dsh-root .fw-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.cl-dsh-root .fw-item { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--bd-2); background: var(--bg-2); }
+.cl-dsh-root .fw-item.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.cl-dsh-root .fw-item-main { min-width: 0; flex: 1 1 210px; }
+.cl-dsh-root .fw-item-title { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 6px; font-size: 13px; font-weight: 700; line-height: 1.45; }
+.cl-dsh-root .fw-item-desc { margin-top: 2px; font-size: 11.5px; line-height: 1.6; color: var(--fg-2); word-break: break-word; }
+.cl-dsh-root .fw-item-meta { margin-top: 3px; font-size: 10.5px; color: var(--fg-3); line-height: 1.5; word-break: break-word; }
+.cl-dsh-root .fw-tag { font-size: 10px; font-weight: 700; line-height: 1.7; padding: 0 6px; border-radius: 999px; background: var(--bg-3); color: var(--fg-3); white-space: nowrap; }
+.cl-dsh-root .fw-tag.is-builtin { background: var(--blue-soft); color: #60a5fa; }
+.cl-dsh-root .fw-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px; flex: 0 0 auto; }
+.cl-dsh-root .fw-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.cl-dsh-root .fw-form { margin-top: 12px; padding: 12px; border-radius: 10px; border: 1px solid var(--bd-1); background: var(--bg-2); display: flex; flex-direction: column; gap: 8px; }
+.cl-dsh-root .fw-form-title { font-size: 13px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.cl-dsh-root .fw-id-line { font-size: 10.5px; font-weight: 500; color: var(--fg-3); word-break: break-all; }
+.cl-dsh-root .fw-form label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--fg-2); line-height: 1.5; }
+.cl-dsh-root .fw-form input, .cl-dsh-root .fw-form select, .cl-dsh-root .fw-form textarea { width: 100%; box-sizing: border-box; background: var(--bg-1); border: 1px solid var(--bd-1); color: var(--fg-1); border-radius: 8px; padding: 6px 8px; font-family: inherit; font-size: 12px; line-height: 1.6; }
+.cl-dsh-root .fw-form textarea { resize: vertical; min-height: 88px; }
+.cl-dsh-root .fw-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cl-dsh-root .fw-form-hint { font-size: 11px; color: var(--fg-3); line-height: 1.6; word-break: break-word; }
+.cl-dsh-root .fw-form-hint.is-error { color: var(--warn-fg); font-weight: 600; }
+.cl-dsh-root .fw-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+
 .cl-dsh-root .side-panel { margin: 8px 14px 0; padding: 10px 12px; border: 1px solid var(--bd-1); border-radius: 12px; background: var(--bg-2); flex-shrink: 0; }
 .cl-dsh-root .panel-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; font-size: 12px; }
 .cl-dsh-root .panel-head-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; }
@@ -1392,7 +1439,17 @@ window.__ModuleLoader__.load({
       try { stats = d.profileStats ? JSON.stringify(d.profileStats) : ''; } catch { stats = ''; }
       try { settings = d.settings ? JSON.stringify(d.settings) : ''; } catch { settings = ''; }
       const pendingStartId = d.pendingStart && d.pendingStart.id ? d.pendingStart.id : '';
-      return [lessonId, lessonUpdated, idx, draft, stats, settings, pendingStartId].join('|');
+      // v1.5.0：框架摘要也进签名，否则新建/改名/删除框架后不刷新开始页 chips 与管理列表。
+      let frameworks = '';
+      try {
+        frameworks = Array.isArray(d.frameworks)
+          ? d.frameworks.map((f) => {
+            if (!f || typeof f !== 'object') return '';
+            return [f.id || '', f.name || '', f.icon || '', f.description || '', f.subjectKind || '', f.defaultDepth || '', f.builtin ? '1' : '0'].join(':');
+          }).filter(Boolean).join(',')
+          : '';
+      } catch { frameworks = ''; }
+      return [lessonId, lessonUpdated, idx, draft, stats, settings, pendingStartId, frameworks].join('|');
     }
     // 查词消息模板：逐字对齐 CONTRACT 4.2（供 skill 识别，不要随意改标点/空格）。
     function buildTermMessage(lessonId, items, opts) {
@@ -1508,7 +1565,16 @@ window.__ModuleLoader__.load({
         '      <div data-cl="reader-empty" class="empty-state">' +
         '        <div class="empty-icon">🗺️</div>' +
         '        <h2>「定制化学习」已就绪</h2>' +
-        '        <p class="empty-desc">点下面的「🚀 开始拆解当前项目」（或在左侧说「用定制化学习拆解当前项目」）。<br>选好深度，课程会在右侧打开：30 秒客户推介页 → 逐块精读 → 轻重划词 → 复述双图对比。</p>' +
+        '        <p class="empty-desc">选一种方式开始：上课 / 只参考画像直接答 / 先整理知识地图。点下面的按钮，或在左侧说你想学什么。<br>选好深度与框架，课程会在右侧打开：30 秒客户推介页 → 逐块精读 → 轻重划词 → 复述双图对比。</p>' +
+        '        <div data-cl="start-modes" class="start-mode-row">' +
+        '          <button type="button" class="start-mode-btn active" data-start-mode="course" aria-pressed="true">🎓 定制化课程<span class="start-mode-sub">系统拆解 · 生成到右侧</span></button>' +
+        '          <button type="button" class="start-mode-btn" data-start-mode="direct" aria-pressed="false">💬 画像直答<span class="start-mode-sub">只参考画像 · 直接对话回答</span></button>' +
+        '          <button type="button" class="start-mode-btn" data-start-mode="profile" aria-pressed="false">🧠 整理知识地图<span class="start-mode-sub">总结成草稿 · 审核后入库</span></button>' +
+        '        </div>' +
+        '        <div data-cl="start-course-opts" class="start-course-opts">' +
+        '          <div class="start-fw-row"><span class="start-opt-label">学习框架</span><div data-cl="start-frameworks" class="start-fw-chips"></div></div>' +
+        '          <div data-cl="start-fw-desc" class="start-fw-desc"></div>' +
+        '          <div class="start-fw-manage-row"><button type="button" data-cl="btn-manage-frameworks" class="btn btn-ghost btn-sm">🧩 管理框架</button></div>' +
         '        <div class="start-opts">' +
         '          <div class="start-opt-row"><span class="start-opt-label">本次讲解深度</span><div data-cl="start-depth" class="start-depth-group">' +
         '            <button type="button" class="start-depth-btn" data-start-depth="L1" title="L1 鸟瞰速通版">L1 鸟瞰</button>' +
@@ -1519,8 +1585,9 @@ window.__ModuleLoader__.load({
         '          <label class="start-skeleton"><input type="checkbox" data-cl="start-skeleton" /> 按需展开版（省 token）</label>' +
         '          <div class="start-skeleton-hint">只先写好开场和主线图解；后面的模块只列标题 + 一句话提纲、不写正文，点「展开这块」再让 AI 补全文。</div>' +
         '        </div>' +
+        '        </div>' +
         '        <div class="empty-actions">' +
-        '          <button data-cl="btn-start" class="btn btn-primary" type="button">🚀 开始拆解当前项目</button>' +
+        '          <button data-cl="btn-start" class="btn btn-primary" type="button">🚀 开始学习</button>' +
         '          <button data-cl="btn-go-profile" class="btn btn-secondary" type="button">先建我的知识地图</button>' +
         '        </div>' +
         '      </div>' +
@@ -1631,6 +1698,7 @@ window.__ModuleLoader__.load({
         '<div data-cl="undo-bar" class="undo-bar hidden"><span data-cl="undo-text" class="undo-text"></span><button type="button" data-cl="undo-btn" class="undo-btn">撤销</button></div>' +
         '<div data-cl="export-bar" class="export-bar hidden"><span data-cl="export-bar-text" class="undo-text"></span><button type="button" data-cl="open-export-folder" class="undo-btn">📂 打开文件夹</button><button type="button" data-cl="export-bar-close" class="export-bar-close" title="关闭" aria-label="关闭">×</button></div>' +
         '<div data-cl="file-viewer" class="file-viewer hidden"><div class="file-viewer-box" role="dialog" aria-modal="true"><div class="file-viewer-head"><div class="file-viewer-titles"><div data-cl="file-viewer-title" class="file-viewer-title"></div><div data-cl="file-viewer-path" class="file-viewer-path"></div></div><div class="file-viewer-actions"><button type="button" data-cl="file-copy-path" class="btn btn-ghost btn-sm">📋 复制路径</button><button type="button" data-cl="file-viewer-close" class="btn btn-ghost btn-sm">关闭</button></div></div><pre data-cl="file-viewer-pre" class="file-viewer-pre"></pre></div></div>' +
+        '<div data-cl="fw-manager" class="fw-manager hidden"></div>' +
         '<div data-cl="toast" class="toast hidden"></div>';
 
       const q = (key) => container.querySelector('[data-cl="' + key + '"]');
@@ -1689,13 +1757,23 @@ window.__ModuleLoader__.load({
         stateSig: '',
         pendingStart: null,
         promptAutoShownId: '',
+        frameworks: [],
+        frameworkFull: {},
+        fwManager: { open: false, editing: null, draft: null, hint: '', busy: false },
         startOpts: (() => {
           try {
             const raw = lsGet('cl:startOpts');
             const o = raw ? JSON.parse(raw) : null;
-            if (o && typeof o === 'object') return { depth: /^L[1-4]$/.test(String(o.depth || '')) ? String(o.depth) : '', skeleton: !!o.skeleton };
+            if (o && typeof o === 'object') {
+              return {
+                depth: /^L[1-4]$/.test(String(o.depth || '')) ? String(o.depth) : '',
+                skeleton: !!o.skeleton,
+                mode: (o.mode === 'course' || o.mode === 'direct' || o.mode === 'profile') ? o.mode : '',
+                frameworkId: typeof o.frameworkId === 'string' ? o.frameworkId.slice(0, 40) : '',
+              };
+            }
           } catch { /* ignore */ }
-          return { depth: '', skeleton: false };
+          return { depth: '', skeleton: false, mode: '', frameworkId: '' };
         })(),
         versions: { lessonId: null, items: [], updatedAt: '', fetched: false, loading: false },
         versionsOpen: false,
@@ -2689,7 +2767,54 @@ window.__ModuleLoader__.load({
       }
 
       // ===================== v1.2 新交互 =====================
-      // ---------- 开课选项（仅本次 depth / 按需展开版） ----------
+      // ---------- 开课选项（v1.5.0：模式 / 框架 / 深度 / 按需展开版） ----------
+      const START_MODE_KEYS = ['course', 'direct', 'profile'];
+      const START_BTN_LABEL = { course: '🚀 开始学习', direct: '💬 直接回答（带画像）', profile: '🧠 整理我的知识地图' };
+      const PROMPT_GO_LABEL = { course: '开始生成', direct: '直接回答', profile: '整理画像' };
+      const FW_KIND_OPTIONS = [
+        ['project', '项目 / 代码'],
+        ['concept', '概念'],
+        ['book', '书 / 章节'],
+        ['classroom', '课堂 / 教材'],
+        ['other', '其他'],
+      ];
+      const FW_DEPTH_OPTIONS = [['L1', 'L1 鸟瞰'], ['L2', 'L2 通俗'], ['L3', 'L3 底层'], ['L4', 'L4 精读']];
+      const FW_STAGES_HINT = '每行一个阶段，格式「名称：目标」，第一冒号分；最多 8 个（例：钩子：用一个反直觉问题抓住注意力）。';
+      const FW_GUIDE_HINT = '写清怎么教：先讲什么、按什么顺序、每步怎么做，300–600 字最佳（≤6000 字）。';
+      function normalizeStartMode(m) {
+        const s = String(m == null ? '' : m);
+        return START_MODE_KEYS.indexOf(s) >= 0 ? s : '';
+      }
+      function currentStartMode() {
+        return normalizeStartMode(st.startOpts && st.startOpts.mode) || 'course';
+      }
+      function frameworkList() {
+        return Array.isArray(st.frameworks) ? st.frameworks.filter((f) => f && typeof f === 'object' && f.id) : [];
+      }
+      function frameworkOf(id) {
+        const key = String(id == null ? '' : id);
+        if (!key) return null;
+        return frameworkList().find((f) => String(f.id) === key) || null;
+      }
+      function defaultFrameworkId() {
+        const list = frameworkList();
+        const saved = String(lsGet('cl:startFramework') || '');
+        if (saved && list.some((f) => String(f.id) === saved)) return saved;
+        if (list.some((f) => String(f.id) === 'project')) return 'project';
+        return list.length ? String(list[0].id) : 'project';
+      }
+      function currentStartFrameworkId() {
+        const want = String((st.startOpts && st.startOpts.frameworkId) || '');
+        if (want && frameworkOf(want)) return want;
+        return defaultFrameworkId();
+      }
+      function currentStartFramework() {
+        const id = currentStartFrameworkId();
+        const hit = frameworkOf(id);
+        if (hit) return hit;
+        // 框架摘要尚未到达时兜底，保证消息里仍带合法 framework=project。
+        return { id: 'project', name: '项目拆解', icon: '🧭', description: '', subjectKind: 'project', defaultDepth: 'L2', builtin: true };
+      }
       function defaultStartDepth() {
         const m = String((st.profile && st.profile.defaultDepth) || '').match(/L[1-4]/);
         return m ? m[0] : 'L2';
@@ -2697,7 +2822,28 @@ window.__ModuleLoader__.load({
       function currentStartDepth() {
         return (st.startOpts && /^L[1-4]$/.test(String(st.startOpts.depth || ''))) ? String(st.startOpts.depth) : defaultStartDepth();
       }
+      function updateStartOpts(patch) {
+        const cur = {
+          depth: currentStartDepth(),
+          skeleton: !!(st.startOpts && st.startOpts.skeleton),
+          mode: currentStartMode(),
+          frameworkId: currentStartFrameworkId(),
+        };
+        st.startOpts = Object.assign(cur, patch || {});
+        persistStartOpts();
+      }
       function syncStartForm() {
+        const mode = currentStartMode();
+        // 三模式按钮 active + 课程选项显隐 + 主按钮文案
+        container.querySelectorAll('[data-start-mode]').forEach((b) => {
+          const on = b.getAttribute('data-start-mode') === mode;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        const courseOpts = q('start-course-opts');
+        if (courseOpts) courseOpts.classList.toggle('hidden', mode !== 'course');
+        const startBtn = q('btn-start');
+        if (startBtn) startBtn.textContent = START_BTN_LABEL[mode] || START_BTN_LABEL.course;
         const box = q('start-depth');
         if (box) {
           const d = currentStartDepth();
@@ -2709,15 +2855,394 @@ window.__ModuleLoader__.load({
         }
         const cb = q('start-skeleton');
         if (cb) cb.checked = !!(st.startOpts && st.startOpts.skeleton);
+        // 框架 chips + 说明（在 sync 里渲染：hydrate 更新 st.frameworks 后自动刷新）
+        const fwBox = q('start-frameworks');
+        if (fwBox) {
+          const cur = currentStartFramework();
+          const curId = cur ? String(cur.id) : '';
+          fwBox.innerHTML = frameworkList().map((f) => {
+            const id = String(f.id || '');
+            const on = id === curId;
+            return '<button type="button" class="start-fw-chip' + (on ? ' active' : '') + '" data-start-framework="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(f.description || f.name || '') + '">' + esc(f.icon || '💡') + ' ' + esc(f.name || id) + '</button>';
+          }).join('');
+          const descEl = q('start-fw-desc');
+          if (descEl) descEl.textContent = cur && cur.description ? String(cur.description) : '';
+        }
       }
       function persistStartOpts() {
-        lsSet('cl:startOpts', JSON.stringify({ depth: currentStartDepth(), skeleton: !!(st.startOpts && st.startOpts.skeleton) }));
+        lsSet('cl:startOpts', JSON.stringify({
+          depth: currentStartDepth(),
+          skeleton: !!(st.startOpts && st.startOpts.skeleton),
+          mode: currentStartMode(),
+          frameworkId: currentStartFrameworkId(),
+        }));
+      }
+      function startSkeletonClause() {
+        const skel = !!(st.startOpts && st.startOpts.skeleton);
+        return skel ? ' 本次用按需展开版：先写好开场和主线图解；后面的 sections 只给 id/title/summary（≤60 字）、不写 content（≤6 块），我点到哪块再展开。' : '';
       }
       function buildStartMessage() {
+        const mode = currentStartMode();
         const depth = currentStartDepth();
-        const skel = !!(st.startOpts && st.startOpts.skeleton);
-        return '用定制化学习拆解当前项目，先用 30 秒客户视角说清能干嘛，再调用 custom_learning_render 逐块推到右侧阅读器；本次 depth=' + depth + '（仅本次）。'
-          + (skel ? ' 本次用按需展开版：先写好开场和主线图解；后面的 sections 只给 id/title/summary（≤60 字）、不写 content（≤6 块），我点到哪块再展开。' : '');
+        if (mode === 'direct') {
+          return '【画像直答】请只参考我的知识地图：先调用 custom_learning_read_profile 读画像（可按话题传 topic/limit），然后直接在对话里回答我 / 讲解当前内容。不要调用 custom_learning_render，不要生成课程、工作台或画像草稿，也不要写入任何插件数据；按画像里的深度、接受习惯和薄弱点来组织回答。如果我没说清想了解什么，先问我一句。';
+        }
+        if (mode === 'profile') {
+          return '【整理知识地图】请先调用 custom_learning_read_profile 看我的现有画像，再根据我刚才说的话/贴的资料做增量：只调用 custom_learning_propose_profile 生成草稿（skills/projects/sources/mastered/weaknesses/habits 有证据才写，标 confidence/evidence/basis），等我在右侧「知识地图」审核；不要生成课程，也不要直接调用 custom_learning_update_profile。';
+        }
+        const fw = currentStartFramework();
+        return '用定制化学习拆解当前内容（项目 / 概念 / 课堂 / 书…都行）：本次按框架「' + fw.name + '」（framework=' + fw.id + '）来讲，开始前先调用 custom_learning_framework get 读它的 guide 与 stages；先用 30 秒客户视角说清能干嘛，再调用 custom_learning_render 逐块推到右侧阅读器；本次 depth=' + depth + '（仅本次）。'
+          + startSkeletonClause();
+      }
+
+      // ---------- v1.5.0：学习框架管理（列表 / 新建 / 复制 / 编辑 / 删除） ----------
+      function fwKindLabel(kind) {
+        const k = String(kind == null ? '' : kind);
+        const hit = FW_KIND_OPTIONS.find((o) => o[0] === k);
+        return hit ? hit[1] : '其他';
+      }
+      function genFrameworkId() {
+        const base = 'fw-' + Date.now().toString(36);
+        let id = base.slice(0, 40);
+        let n = 2;
+        while (frameworkOf(id)) { id = (base + '-' + n).slice(0, 40); n += 1; }
+        return id;
+      }
+      function copyFrameworkId(srcId) {
+        const base = String(srcId || 'fw');
+        const make = (suffix) => base.slice(0, Math.max(1, 40 - suffix.length)) + suffix;
+        let id = make('-copy');
+        let n = 2;
+        while (frameworkOf(id)) { id = make('-copy' + n); n += 1; }
+        return id;
+      }
+      function copyFrameworkName(name) {
+        const base = String(name || '').trim() || '未命名框架';
+        const suffix = '（副本）';
+        return (base.length + suffix.length > 30 ? base.slice(0, 30 - suffix.length) : base) + suffix;
+      }
+      function parseFwStages(text) {
+        const out = [];
+        String(text == null ? '' : text).split(/\r?\n/).forEach((line) => {
+          const raw = line.trim();
+          if (!raw) return;
+          const m = raw.match(/^([^：:]+)[：:](.*)$/);
+          const name = (m ? m[1] : raw).trim();
+          const goal = (m ? m[2] : '').trim();
+          if (!name) return;
+          out.push({ name, goal });
+        });
+        return out;
+      }
+      function fwDraftFromFramework(src) {
+        const s = src && typeof src === 'object' ? src : {};
+        const stages = Array.isArray(s.stages) ? s.stages : [];
+        return {
+          id: String(s.id || ''),
+          name: String(s.name || ''),
+          icon: String(s.icon || '💡'),
+          description: String(s.description || ''),
+          subjectKind: FW_KIND_OPTIONS.some((o) => o[0] === String(s.subjectKind || '')) ? String(s.subjectKind) : 'other',
+          defaultDepth: /^L[1-4]$/.test(String(s.defaultDepth || '')) ? String(s.defaultDepth) : 'L2',
+          guide: String(s.guide || ''),
+          stagesText: stages.map((st) => {
+            const nm = String((st && st.name) || '').trim();
+            const gl = String((st && st.goal) || '').trim();
+            if (!nm) return '';
+            return gl ? nm + '：' + gl : nm;
+          }).filter(Boolean).join('\n'),
+        };
+      }
+      function upsertFrameworkSummary(fw) {
+        if (!fw || !fw.id) return;
+        const summary = {
+          id: String(fw.id),
+          name: String(fw.name || ''),
+          icon: String(fw.icon || '💡'),
+          description: String(fw.description || ''),
+          subjectKind: String(fw.subjectKind || 'other'),
+          defaultDepth: /^L[1-4]$/.test(String(fw.defaultDepth || '')) ? String(fw.defaultDepth) : 'L2',
+          builtin: !!fw.builtin,
+        };
+        const rest = frameworkList().filter((f) => String(f.id) !== summary.id);
+        const builtins = rest.filter((f) => f.builtin);
+        const users = rest.filter((f) => !f.builtin);
+        users.push(summary);
+        users.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+        st.frameworks = builtins.concat(users);
+      }
+      async function ensureFrameworkFull(id) {
+        const key = String(id || '');
+        if (!key) return null;
+        const sum = frameworkOf(key);
+        // 兼容：若 /state 的摘要本身就带 guide，则不必再请求。
+        if (sum && typeof sum.guide === 'string' && sum.guide.trim()) return sum;
+        try {
+          const res = await jget('/frameworks?id=' + encodeURIComponent(key));
+          const fw = res && (res.framework || (res.id ? res : null));
+          if (fw && typeof fw === 'object' && String(fw.id || '') === key) {
+            if (!st.frameworkFull || typeof st.frameworkFull !== 'object') st.frameworkFull = {};
+            st.frameworkFull[key] = fw;
+            return fw;
+          }
+        } catch { /* 旧宿主没有 GET 路由 / 网络失败：退回本会话保存缓存或摘要预填 */ }
+        if (st.frameworkFull && st.frameworkFull[key]) return st.frameworkFull[key];
+        return null;
+      }
+      function collectFwForm() {
+        const mgr = st.fwManager;
+        if (!mgr || !mgr.open || !mgr.editing || !mgr.draft) return;
+        const form = container.querySelector('[data-cl="fw-manager"] .fw-form');
+        if (!form) return;
+        // 只把「当前这份草稿」的表单收回来；切到新建/复制/编辑另一个框架时，旧表单不能污染新草稿。
+        if (form.getAttribute('data-fw-form') !== String(mgr.editing)) return;
+        if (form.getAttribute('data-fw-id') !== String(mgr.draft.id || '')) return;
+        const read = (key) => { const el = q(key); return el ? String(el.value == null ? '' : el.value) : null; };
+        const name = read('fw-name'); if (name != null) mgr.draft.name = name;
+        const icon = read('fw-icon'); if (icon != null) mgr.draft.icon = icon;
+        const desc = read('fw-desc'); if (desc != null) mgr.draft.description = desc;
+        const kind = read('fw-kind'); if (kind != null) mgr.draft.subjectKind = kind;
+        const depth = read('fw-depth'); if (depth != null) mgr.draft.defaultDepth = depth;
+        const guide = read('fw-guide'); if (guide != null) mgr.draft.guide = guide;
+        const stages = read('fw-stages'); if (stages != null) mgr.draft.stagesText = stages;
+      }
+      function openFwManager() {
+        if (!st.fwManager || typeof st.fwManager !== 'object') st.fwManager = { open: false, editing: null, draft: null, hint: '', busy: false };
+        st.fwManager.open = true;
+        st.fwManager.editing = null;
+        st.fwManager.draft = null;
+        st.fwManager.hint = '';
+        st.fwManager.busy = false;
+        renderFwManager();
+      }
+      function closeFwManager() {
+        if (!st.fwManager) return;
+        st.fwManager.open = false;
+        st.fwManager.editing = null;
+        st.fwManager.draft = null;
+        st.fwManager.hint = '';
+        st.fwManager.busy = false;
+        renderFwManager();
+      }
+      function cancelFwEdit() {
+        if (!st.fwManager) return;
+        st.fwManager.editing = null;
+        st.fwManager.draft = null;
+        st.fwManager.hint = '';
+        st.fwManager.busy = false;
+        renderFwManager();
+      }
+      async function openFwForm(kind, srcId) {
+        const mgr = st.fwManager;
+        if (!mgr) return;
+        const k = kind === 'copy' || kind === 'edit' ? kind : 'new';
+        const src = k === 'new' ? null : frameworkOf(srcId);
+        if (k !== 'new' && !src) { toast('这个框架已不在列表里了，请刷新后再试'); return; }
+        if (k === 'edit' && src && src.builtin) { toast('内置框架不可编辑，请复制为新框架'); return; }
+        let draft;
+        if (k === 'new') {
+          draft = { id: genFrameworkId(), name: '', icon: '💡', description: '', subjectKind: 'project', defaultDepth: 'L2', guide: '', stagesText: '' };
+        } else {
+          draft = fwDraftFromFramework(src);
+          draft.id = String(src.id);
+          if (k === 'copy') {
+            draft.id = copyFrameworkId(src.id);
+            draft.name = copyFrameworkName(src.name || '');
+          }
+        }
+        mgr.editing = k;
+        mgr.draft = draft;
+        mgr.hint = '';
+        mgr.busy = false;
+        renderFwManager(); // 先用摘要字段立刻出表单（不等网络）
+        try {
+          const form = container.querySelector('[data-cl="fw-manager"] .fw-form');
+          if (form && typeof form.scrollIntoView === 'function') form.scrollIntoView({ block: 'nearest' });
+        } catch { /* ignore */ }
+        // /state 的框架是摘要（无 guide/stages）；复制 / 编辑再从 GET /frameworks?id= 取完整框架回填。
+        if (src && !(typeof src.guide === 'string' && src.guide.trim())) {
+          const full = await ensureFrameworkFull(src.id);
+          if (disposed || !st.fwManager || !st.fwManager.open || st.fwManager.draft !== draft) return;
+          if (full) {
+            const fullDraft = fwDraftFromFramework(Object.assign({}, src, full));
+            collectFwForm(); // 等待期间用户可能已经输入，先收回 draft，再只补空字段
+            const backfill = (field, domKey, val) => {
+              if (String(draft[field] || '').trim()) return;
+              draft[field] = val;
+              const el = q(domKey);
+              if (el) el.value = val;
+            };
+            backfill('guide', 'fw-guide', fullDraft.guide);
+            backfill('stagesText', 'fw-stages', fullDraft.stagesText);
+            backfill('icon', 'fw-icon', fullDraft.icon);
+            backfill('description', 'fw-desc', fullDraft.description);
+          }
+        }
+      }
+      function renderFwManager() {
+        const host = q('fw-manager');
+        if (!host) return;
+        const mgr = st.fwManager;
+        if (!mgr || !mgr.open) {
+          host.classList.add('hidden');
+          host.innerHTML = '';
+          return;
+        }
+        collectFwForm(); // hydrate 重绘前先收回正在输入的内容，避免冲掉草稿
+        const list = frameworkList();
+        const curId = currentStartFrameworkId();
+        host.classList.remove('hidden');
+        let html = '<div class="fw-panel" role="dialog" aria-modal="true" aria-label="学习框架管理">'
+          + '<div class="fw-head"><div class="fw-title">🧩 学习框架管理</div><button type="button" data-cl="fw-close" class="btn btn-ghost btn-sm">关闭</button></div>'
+          + '<div class="fw-form-hint">「定制化课程」会按选中的框架来教；内置框架只能复制为新框架，自建框架可编辑 / 删除。</div>'
+          + '<div class="fw-list">';
+        if (!list.length) html += '<div class="fw-form-hint">还没有框架：状态加载后内置框架会出现在这里。</div>';
+        list.forEach((f) => {
+          const id = String(f.id || '');
+          const builtin = !!f.builtin;
+          const on = id === curId;
+          html += '<div class="fw-item' + (on ? ' is-selected' : '') + '" data-fw-id="' + esc(id) + '">'
+            + '<div class="fw-item-main">'
+            + '<div class="fw-item-title"><span>' + esc(f.icon || '💡') + '</span><span>' + esc(f.name || id) + '</span>'
+            + (builtin ? '<span class="fw-tag is-builtin">内置</span>' : '<span class="fw-tag">自建</span>')
+            + (on ? '<span class="fw-tag">当前选中</span>' : '')
+            + '</div>'
+            + '<div class="fw-item-desc">' + esc(f.description || '（暂无说明）') + '</div>'
+            + '<div class="fw-item-meta">id: ' + esc(id) + ' · 默认深度 ' + esc(f.defaultDepth || 'L2') + ' · ' + esc(fwKindLabel(f.subjectKind)) + '</div>'
+            + '</div>'
+            + '<div class="fw-actions">'
+            + (builtin
+              ? '<button type="button" class="btn btn-secondary btn-sm" data-cl="fw-copy" data-fw-id="' + esc(id) + '">复制为新框架</button>'
+              : '<button type="button" class="btn btn-secondary btn-sm" data-cl="fw-edit" data-fw-id="' + esc(id) + '">编辑</button>'
+                + '<button type="button" class="btn btn-ghost btn-sm" data-cl="fw-delete" data-fw-id="' + esc(id) + '">删除</button>')
+            + '</div></div>';
+        });
+        html += '</div>';
+        html += '<div class="fw-foot"><button type="button" class="btn btn-primary btn-sm" data-cl="btn-fw-new">＋ 新建框架</button></div>';
+        if (mgr.editing && mgr.draft) {
+          const d = mgr.draft;
+          const editing = mgr.editing;
+          const formTitle = editing === 'new' ? '新建框架' : (editing === 'copy' ? '复制为新框架' : '编辑框架');
+          const kindOpts = FW_KIND_OPTIONS.map((o) => '<option value="' + o[0] + '"' + (d.subjectKind === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('');
+          const depthOpts = FW_DEPTH_OPTIONS.map((o) => '<option value="' + o[0] + '"' + (d.defaultDepth === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('');
+          html += '<div class="fw-form" data-fw-form="' + esc(editing) + '" data-fw-id="' + esc(d.id || '') + '">'
+            + '<div class="fw-form-title">' + esc(formTitle) + ' <span class="fw-id-line">id：<span data-cl="fw-id">' + esc(d.id || '') + '</span></span></div>'
+            + '<div class="fw-form-row">'
+            + '<label>名称<input type="text" data-cl="fw-name" maxlength="30" placeholder="例如：面试八股速通" value="' + esc(d.name || '') + '" /></label>'
+            + '<label>图标（emoji）<input type="text" data-cl="fw-icon" maxlength="8" placeholder="💡" value="' + esc(d.icon || '') + '" /></label>'
+            + '</div>'
+            + '<label>一句话说明<input type="text" data-cl="fw-desc" maxlength="80" placeholder="这个框架适合什么时候用？" value="' + esc(d.description || '') + '" /></label>'
+            + '<div class="fw-form-row">'
+            + '<label>适合的学习对象<select data-cl="fw-kind">' + kindOpts + '</select></label>'
+            + '<label>默认深度<select data-cl="fw-depth">' + depthOpts + '</select></label>'
+            + '</div>'
+            + '<label>教学法指南（guide）<textarea data-cl="fw-guide" rows="6" maxlength="6000" placeholder="' + esc(FW_GUIDE_HINT) + '">' + esc(d.guide || '') + '</textarea></label>'
+            + '<label>阶段（stages）<textarea data-cl="fw-stages" rows="5" placeholder="每行一个：名称：目标（例：钩子：用一个反直觉问题抓住注意力）">' + esc(d.stagesText || '') + '</textarea></label>'
+            + '<div data-cl="fw-form-hint" class="fw-form-hint' + (mgr.hint ? ' is-error' : '') + '">' + esc(mgr.hint || (FW_GUIDE_HINT + ' ' + FW_STAGES_HINT)) + '</div>'
+            + '<div class="fw-form-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="btn-fw-save">保存框架</button><button type="button" class="btn btn-ghost btn-sm" data-cl="btn-fw-cancel">取消</button></div>'
+            + '</div>';
+        }
+        html += '</div>';
+        host.innerHTML = html;
+      }
+      async function saveFwForm() {
+        const mgr = st.fwManager;
+        if (!mgr || !mgr.editing || !mgr.draft || mgr.busy) return;
+        collectFwForm();
+        const d = mgr.draft;
+        const payload = {
+          id: String(d.id || '').trim(),
+          name: String(d.name || '').trim(),
+          icon: String(d.icon || '').trim() || '💡',
+          description: String(d.description || '').trim(),
+          subjectKind: FW_KIND_OPTIONS.some((o) => o[0] === String(d.subjectKind || '')) ? String(d.subjectKind) : 'other',
+          defaultDepth: /^L[1-4]$/.test(String(d.defaultDepth || '')) ? String(d.defaultDepth) : 'L2',
+          guide: String(d.guide || '').trim(),
+          stages: parseFwStages(d.stagesText),
+        };
+        mgr.busy = true;
+        mgr.hint = '';
+        try {
+          const res = await jpost('/frameworks', { framework: payload });
+          if (!res || res.ok === false) {
+            const msg = (res && res.error) || '保存失败（未知错误）';
+            mgr.busy = false;
+            mgr.hint = msg;
+            toast('保存框架失败：' + msg);
+            renderFwManager();
+            return;
+          }
+          const fw = res.framework && typeof res.framework === 'object' ? res.framework : null;
+          const savedId = String((fw && fw.id) || payload.id);
+          if (fw) {
+            if (!st.frameworkFull || typeof st.frameworkFull !== 'object') st.frameworkFull = {};
+            st.frameworkFull[savedId] = fw;
+            upsertFrameworkSummary(fw);
+          }
+          mgr.busy = false;
+          mgr.editing = null;
+          mgr.draft = null;
+          mgr.hint = '';
+          // 保存后选中新框架（开始页 chips / 本次开课选项一起跟上），并保留管理器打开。
+          st.startOpts = Object.assign({}, st.startOpts, { frameworkId: savedId });
+          lsSet('cl:startFramework', savedId);
+          persistStartOpts();
+          toast('框架已保存');
+          await loadState(undefined, { force: true });
+          // loadState 失败时也用本地 upsert + sync 兜底。
+          syncStartForm();
+          renderFwManager();
+        } catch (err) {
+          const msg = (err && err.message) || String(err) || '保存失败（网络错误）';
+          mgr.busy = false;
+          mgr.hint = msg;
+          toast('保存框架失败：' + msg);
+          renderFwManager();
+        }
+      }
+      async function deleteFwFramework(id) {
+        const key = String(id || '');
+        const fw = frameworkOf(key);
+        if (!fw) { toast('这个框架已不在列表里了，请刷新后再试'); return; }
+        if (fw.builtin) { toast('内置框架不可删除'); return; }
+        const ok = await showConfirm({
+          title: '删除框架？',
+          message: '将删除框架「' + (fw.name || key) + '」。删除后不可恢复，已生成的课程不受影响。',
+          confirmLabel: '删除',
+          danger: true,
+        });
+        if (!ok) return;
+        try {
+          const res = await jpost('/frameworks/delete', { id: key });
+          if (!res || res.ok === false) {
+            toast('删除失败：' + ((res && res.error) || '未知错误'));
+            return;
+          }
+          // 先从本地列表移除，保证即使 /state 刷新失败也能立即更新 UI。
+          st.frameworks = frameworkList().filter((f) => String(f.id) !== key);
+          if (st.frameworkFull) { try { delete st.frameworkFull[key]; } catch { /* ignore */ } }
+          if (st.fwManager && st.fwManager.editing && st.fwManager.draft && String(st.fwManager.draft.id) === key) {
+            st.fwManager.editing = null;
+            st.fwManager.draft = null;
+            st.fwManager.hint = '';
+          }
+          // 删的是当前选中 / 最近默认 → 回退默认 project。
+          const fallback = frameworkList().some((f) => String(f.id) === 'project') ? 'project' : defaultFrameworkId();
+          if (String((st.startOpts && st.startOpts.frameworkId) || '') === key) st.startOpts = Object.assign({}, st.startOpts, { frameworkId: fallback });
+          if (String(lsGet('cl:startFramework') || '') === key) lsSet('cl:startFramework', fallback);
+          if (!frameworkOf(st.startOpts && st.startOpts.frameworkId)) st.startOpts = Object.assign({}, st.startOpts, { frameworkId: fallback });
+          persistStartOpts();
+          await loadState(undefined, { force: true });
+          if (!frameworkOf(st.startOpts && st.startOpts.frameworkId)) {
+            st.startOpts = Object.assign({}, st.startOpts, { frameworkId: defaultFrameworkId() });
+            persistStartOpts();
+          }
+          syncStartForm();
+          renderFwManager();
+          toast(res.deleted === false ? '框架已不存在，列表已刷新' : '已删除框架');
+        } catch (err) {
+          toast('删除失败：' + ((err && err.message) || err || '未知错误'));
+        }
       }
 
       // ---------- 版本历史 / 深度切换 ----------
@@ -3761,15 +4286,26 @@ window.__ModuleLoader__.load({
           renderTray();
           renderTermLayer();
           renderStartPrompt();
+          renderFwManager(); // v1.5.0：管理器打开时随状态刷新（保存 / 删除后列表同步）
         });
       }
 
-      // v1.2.1：聊天发起新主课时，AI 先调用 custom_learning_request_start，把深度选择推到阅读器
+      // v1.2.1：聊天发起新主课时，AI 先调用 custom_learning_request_start，把模式 / 深度 / 框架选择推到阅读器
       function buildPromptStartMessage(ps) {
+        const p = ps || {};
+        const mode = currentStartMode();
+        const title = p.title || '';
+        const ptype = p.projectType || '学习内容';
+        if (mode === 'direct') {
+          return '【画像直答】请就《' + title + '》（' + ptype + '）只参考我的知识地图，直接在对话里讲解/回答：先调用 custom_learning_read_profile 读画像（可按该主题传 topic），然后直接回答；不要调用 custom_learning_render，不要生成课程、工作台或画像草稿，也不要写入任何插件数据；按画像的深度、接受习惯与薄弱点来讲。信息不够就先问我一句。';
+        }
+        if (mode === 'profile') {
+          return '【整理知识地图】请先调用 custom_learning_read_profile 看我的画像，再根据我们刚才的对话（《' + title + '》）与我的资料做增量：只调用 custom_learning_propose_profile 生成草稿（skills/projects/sources/mastered/weaknesses/habits 有证据才写），等我在右侧「知识地图」审核；不要生成课程，也不要直接调用 custom_learning_update_profile。';
+        }
         const depth = currentStartDepth();
-        const skel = !!(st.startOpts && st.startOpts.skeleton);
-        return '【开始课程】请讲解《' + ps.title + '》这个项目（' + (ps.projectType || '新项目') + '）。本次 depth=' + depth + '（仅本次）。'
-          + (skel ? '本次用按需展开版：先写好开场和主线图解；后面的 sections 只给 id/title/summary（≤60 字）、不写 content（≤6 块），我点到哪块再展开。' : '')
+        const fw = currentStartFramework();
+        return '【开始课程】请讲解《' + title + '》（' + ptype + '）。本次用框架「' + fw.name + '」（framework=' + fw.id + '）；开始前先调用 custom_learning_framework get 读它的 guide 与 stages，按它安排 sections 与教法。本次 depth=' + depth + '（仅本次）。'
+          + startSkeletonClause()
           + '请按定制化学习流程：先 30 秒客户视角，再调用 custom_learning_render 推到右侧阅读器。';
       }
       function renderStartPrompt() {
@@ -3777,20 +4313,38 @@ window.__ModuleLoader__.load({
         if (!box) return;
         const ps = st.pendingStart;
         if (!ps || !ps.title) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+        const mode = currentStartMode();
         const depth = currentStartDepth();
         const skel = !!(st.startOpts && st.startOpts.skeleton);
         const labels = { L1: 'L1 鸟瞰', L2: 'L2 通俗', L3: 'L3 底层', L4: 'L4 精读' };
+        const fw = currentStartFramework();
+        const fwId = fw ? String(fw.id) : '';
+        const promptModes = [
+          ['course', '🎓 定制化课程', '系统拆解 · 生成到右侧'],
+          ['direct', '💬 画像直答', '只参考画像 · 直接对话回答'],
+          ['profile', '🧠 整理知识地图', '总结成草稿 · 审核后入库'],
+        ].map((m) => '<button type="button" class="start-mode-btn' + (m[0] === mode ? ' active' : '') + '" data-prompt-mode="' + m[0] + '" aria-pressed="' + (m[0] === mode ? 'true' : 'false') + '">' + m[1] + '<span class="start-mode-sub">' + m[2] + '</span></button>').join('');
+        const fwChips = frameworkList().map((f) => {
+          const id = String(f.id || '');
+          const on = id === fwId;
+          return '<button type="button" class="start-fw-chip' + (on ? ' active' : '') + '" data-prompt-framework="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(f.description || f.name || '') + '">' + esc(f.icon || '💡') + ' ' + esc(f.name || id) + '</button>';
+        }).join('');
         box.classList.remove('hidden');
-        box.innerHTML = '<div class="start-prompt-head">🚀 准备开始新课程 · 请选择讲解深度</div>'
+        box.innerHTML = '<div class="start-prompt-head">🚀 准备开始 · 请选择模式</div>'
           + '<div class="start-prompt-title">' + esc(ps.title) + '</div>'
           + (ps.projectType ? '<div class="start-prompt-sub">' + esc(ps.projectType) + '</div>' : '')
           + (ps.hint ? '<div class="start-prompt-hint">' + esc(ps.hint) + '</div>' : '')
+          + '<div data-cl="prompt-modes" class="start-mode-row">' + promptModes + '</div>'
+          + '<div data-cl="prompt-course-opts"' + (mode === 'course' ? '' : ' class="hidden"') + '>'
           + '<div class="start-opt-row"><span class="start-opt-label">本次讲解深度</span><div class="start-depth-group">'
           + ['L1', 'L2', 'L3', 'L4'].map((d) => '<button type="button" class="start-depth-btn' + (d === depth ? ' active' : '') + '" data-prompt-depth="' + d + '">' + labels[d] + '</button>').join('')
           + '</div></div>'
+          + '<div class="start-fw-row"><span class="start-opt-label">学习框架</span><div data-cl="prompt-frameworks" class="start-fw-chips">' + fwChips + '</div></div>'
+          + '<div data-cl="prompt-fw-desc" class="start-fw-desc">' + esc(fw && fw.description ? String(fw.description) : '') + '</div>'
           + '<label class="start-skeleton"><input type="checkbox" data-cl="start-prompt-skeleton"' + (skel ? ' checked' : '') + ' /> 按需展开版（省 token）</label>'
           + '<div class="start-skeleton-hint" data-cl="start-prompt-hint">只先写好开场和主线图解；后面的模块只列标题 + 一句话提纲、不写正文，点「展开这块」再让 AI 补全文。</div>'
-          + '<div class="start-prompt-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="start-prompt-go">开始生成</button><button type="button" class="btn btn-ghost btn-sm" data-cl="start-prompt-cancel">取消</button></div>';
+          + '</div>'
+          + '<div class="start-prompt-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="start-prompt-go">' + (PROMPT_GO_LABEL[mode] || PROMPT_GO_LABEL.course) + '</button><button type="button" class="btn btn-ghost btn-sm" data-cl="start-prompt-cancel">取消</button></div>';
       }
 
       // v1.4：同步 UI 状态给结果通知（shell.overlay）判断「用户是否已在对应页面」。
@@ -4145,6 +4699,8 @@ window.__ModuleLoader__.load({
           }
         }
         if (Array.isArray(data.lessonsIndex)) st.lessonsIndex = data.lessonsIndex;
+        // v1.5.0：学习框架摘要随 /state 下发。旧宿主或局部 hydrate（画像/版本/导入响应不带该字段）时保留已有列表，避免 chips 被清空。
+        if ('frameworks' in data) st.frameworks = Array.isArray(data.frameworks) ? data.frameworks : [];
         if (data.profile) st.profile = data.profile;
         if (data.profilePath) st.profilePath = data.profilePath;
         if ('settings' in data) st.profileMeta.settings = data.settings || null;
@@ -4228,9 +4784,25 @@ window.__ModuleLoader__.load({
         renderAll();
         if (st.pendingStart && st.pendingStart.id && st.pendingStart.id !== st.promptAutoShownId) {
           st.promptAutoShownId = st.pendingStart.id;
+          // v1.5.0：新 pendingStart 到达 → 用它带的模式 / 框架初始化本次开课选项（合法值，否则 course / default）。
+          const psMode = normalizeStartMode(st.pendingStart.mode) || 'course';
+          const psFwId = String(st.pendingStart.frameworkId || '');
+          const psFwResolved = (psFwId && frameworkOf(psFwId)) ? psFwId : defaultFrameworkId();
+          st.startOpts = Object.assign({}, st.startOpts, {
+            mode: psMode,
+            frameworkId: psFwResolved,
+          });
+          persistStartOpts();
+          syncStartForm();
+          renderStartPrompt();
           switchTab('reader');
           try { scrollEl.scrollTop = 0; } catch { /* ignore */ }
-          toast('请在右侧选择讲解深度后点「开始生成」🚀', 3600);
+          const psToasts = {
+            course: '请在右侧选择讲解深度后点「开始生成」🚀',
+            direct: '请在右侧确认「画像直答」后点「直接回答」🚀',
+            profile: '请在右侧确认「整理知识地图」后点「整理画像」🚀',
+          };
+          toast(psToasts[currentStartMode()] || psToasts.course, 3600);
         }
         if (nextLesson && versionsStale) {
           st.versions.updatedAt = String(nextLesson.updatedAt || '');
@@ -4305,6 +4877,22 @@ window.__ModuleLoader__.load({
           if (t.closest('[data-cl="file-viewer-close"]')) { closeFileViewer(); return; }
           if (t.closest('[data-cl="file-copy-path"]')) { await copyViewerPath(); return; }
           if (!t.closest('.file-viewer-box')) closeFileViewer();
+          return;
+        }
+        // v1.5：学习框架管理模态打开时，优先处理模态内操作；点遮罩关闭。
+        const fwLayer = q('fw-manager');
+        if (fwLayer && !fwLayer.classList.contains('hidden')) {
+          if (t.closest('[data-cl="fw-close"]')) { closeFwManager(); return; }
+          if (t.closest('[data-cl="btn-fw-new"]')) { await openFwForm('new'); return; }
+          const fwCopyBtn = t.closest('[data-cl="fw-copy"]');
+          if (fwCopyBtn) { await openFwForm('copy', fwCopyBtn.getAttribute('data-fw-id') || ''); return; }
+          const fwEditBtn = t.closest('[data-cl="fw-edit"]');
+          if (fwEditBtn) { await openFwForm('edit', fwEditBtn.getAttribute('data-fw-id') || ''); return; }
+          const fwDelBtn = t.closest('[data-cl="fw-delete"]');
+          if (fwDelBtn) { await deleteFwFramework(fwDelBtn.getAttribute('data-fw-id') || ''); return; }
+          if (t.closest('[data-cl="btn-fw-save"]')) { await saveFwForm(); return; }
+          if (t.closest('[data-cl="btn-fw-cancel"]')) { cancelFwEdit(); return; }
+          if (!t.closest('.fw-panel')) { closeFwManager(); return; }
           return;
         }
         // v1.2：导出操作条
@@ -4411,25 +4999,66 @@ window.__ModuleLoader__.load({
           await sendToChat(buildAcceptPrompt(lesson), '已发给 AI，正在生成/更新项目验收… ✅');
           return;
         }
+        // v1.5.0：开始页三模式 / 学习框架 chips
+        const smBtn = t.closest('[data-start-mode]');
+        if (smBtn) {
+          const m = normalizeStartMode(smBtn.getAttribute('data-start-mode') || '');
+          if (m) {
+            updateStartOpts({ mode: m });
+            syncStartForm();
+          }
+          return;
+        }
+        const sfBtn = t.closest('[data-start-framework]');
+        if (sfBtn) {
+          const id = String(sfBtn.getAttribute('data-start-framework') || '');
+          if (id && frameworkOf(id)) {
+            updateStartOpts({ frameworkId: id });
+            lsSet('cl:startFramework', id);
+            syncStartForm();
+          }
+          return;
+        }
+        if (t.closest('[data-cl="btn-manage-frameworks"]')) { openFwManager(); return; }
         // v1.2：开课表单（深度 / 按需展开版）
         const sdBtn = t.closest('[data-start-depth]');
         if (sdBtn) {
           const d = String(sdBtn.getAttribute('data-start-depth') || '');
           if (/^L[1-4]$/.test(d)) {
-            st.startOpts = { depth: d, skeleton: !!(st.startOpts && st.startOpts.skeleton) };
-            persistStartOpts();
+            updateStartOpts({ depth: d });
             syncStartForm();
           }
           return;
         }
         if (t.closest('[data-cl="btn-start"]')) return sendToChat(buildStartMessage());
-        // v1.2.1：聊天发起开课时的深度选择面板
+        // v1.5.0：开课弹层的模式 / 框架 chips（选择后重渲染弹层）
+        const pmBtn = t.closest('[data-prompt-mode]');
+        if (pmBtn) {
+          const m = normalizeStartMode(pmBtn.getAttribute('data-prompt-mode') || '');
+          if (m) {
+            updateStartOpts({ mode: m });
+            syncStartForm();
+            renderStartPrompt();
+          }
+          return;
+        }
+        const pfBtn = t.closest('[data-prompt-framework]');
+        if (pfBtn) {
+          const id = String(pfBtn.getAttribute('data-prompt-framework') || '');
+          if (id && frameworkOf(id)) {
+            updateStartOpts({ frameworkId: id });
+            lsSet('cl:startFramework', id);
+            syncStartForm();
+            renderStartPrompt();
+          }
+          return;
+        }
+        // v1.2.1：聊天发起开课时的深度 / 框架选择面板
         const pdBtn = t.closest('[data-prompt-depth]');
         if (pdBtn) {
           const d = String(pdBtn.getAttribute('data-prompt-depth') || '');
           if (/^L[1-4]$/.test(d)) {
-            st.startOpts = { depth: d, skeleton: !!(st.startOpts && st.startOpts.skeleton) };
-            persistStartOpts();
+            updateStartOpts({ depth: d });
             syncStartForm();
             renderStartPrompt();
           }
@@ -4438,11 +5067,13 @@ window.__ModuleLoader__.load({
         if (t.closest('[data-cl="start-prompt-go"]')) {
           const ps = st.pendingStart;
           if (!ps || !ps.title) return;
+          const mode = currentStartMode();
           const msg = buildPromptStartMessage(ps);
           try { await jpost('/start-dismiss', { id: ps.id }); } catch { /* 忽略：render 成功也会清 */ }
           st.pendingStart = null;
           renderStartPrompt();
-          await sendToChat(msg, '已把深度选择发给 AI，正在生成课程…');
+          const goOk = mode === 'direct' ? '已发给 AI，正在直接回答…' : (mode === 'profile' ? '已发给 AI，正在整理知识地图…' : '已把深度选择发给 AI，正在生成课程…');
+          await sendToChat(msg, goOk);
           return;
         }
         if (t.closest('[data-cl="start-prompt-cancel"]')) {
@@ -4979,14 +5610,12 @@ window.__ModuleLoader__.load({
         const t = e.target;
         if (!t || !t.matches) return;
         if (t.matches('[data-cl="start-skeleton"]')) {
-          st.startOpts = { depth: currentStartDepth(), skeleton: !!t.checked };
-          persistStartOpts();
+          updateStartOpts({ skeleton: !!t.checked });
           syncStartForm();
           return;
         }
         if (t.matches('[data-cl="start-prompt-skeleton"]')) {
-          st.startOpts = { depth: currentStartDepth(), skeleton: !!t.checked };
-          persistStartOpts();
+          updateStartOpts({ skeleton: !!t.checked });
           syncStartForm();
           renderStartPrompt();
           return;
@@ -5040,10 +5669,11 @@ window.__ModuleLoader__.load({
         const inConfirm = !!t.closest('[data-cl="lookup-confirm"]');
         const inModal = !!t.closest('[data-cl="modal-layer"]');
         const inUndo = !!t.closest('[data-cl="undo-bar"]');
-        if (termLayerEl && !termLayerEl.classList.contains('hidden') && !inLayer && !inPop && !inConfirm && !inModal && !inUndo) {
+        const inFw = !!t.closest('[data-cl="fw-manager"]');
+        if (termLayerEl && !termLayerEl.classList.contains('hidden') && !inLayer && !inPop && !inConfirm && !inModal && !inUndo && !inFw) {
           if (!t.closest('.term-mark, .glossary-mark, [data-open-term]')) closeTermAll();
         }
-        if (lookupConfirmEl && !lookupConfirmEl.classList.contains('hidden') && !inConfirm && !inPop && !inLayer && !inModal) {
+        if (lookupConfirmEl && !lookupConfirmEl.classList.contains('hidden') && !inConfirm && !inPop && !inLayer && !inModal && !inFw) {
           hideLookupConfirm();
           st.pendingSel = null;
         }
@@ -5058,6 +5688,7 @@ window.__ModuleLoader__.load({
       const onDocKeyDown = (e) => {
         if (!e || (e.key !== 'Escape' && e.key !== 'Esc')) return;
         if (modalState) { e.preventDefault(); finishModal(false); return; }
+        if (st.fwManager && st.fwManager.open) { e.preventDefault(); closeFwManager(); return; }
         const fvNow = q('file-viewer');
         if (fvNow && !fvNow.classList.contains('hidden')) { e.preventDefault(); closeFileViewer(); return; }
         if (termLayerEl && !termLayerEl.classList.contains('hidden')) { e.preventDefault(); popTerm(); return; }

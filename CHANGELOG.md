@@ -1,5 +1,16 @@
 # 变更记录
 
+## v1.5.0（2026-12-21）
+
+Step A of《一些最终想法》：开始多模式、学习对象泛化、可再开发的学习框架。
+
+- **三模式**：`reader-empty` 与开课弹层（`renderStartPrompt`）都有 `[data-start-mode]` / `[data-prompt-mode]`：🎓 定制化课程（默认，显示深度/按需展开/框架）、💬 画像直答（隐藏课程选项；发 `【画像直答】…`，AI 只调 `custom_learning_read_profile` 后直接在对话里回答，不 render、不生成课程/工作台/草稿、不写插件数据）、🧠 整理知识地图（发 `【整理知识地图】…`，只读画像 + `propose_profile` 草稿等审核，不开课）。开始按钮文案随模式变（「🚀 开始学习」/「💬 直接回答（带画像）」/「🧠 整理我的知识地图」）。
+- **学习对象泛化**：开始页/消息/skill 不再假设只有“项目”（“拆解当前内容（项目 / 概念 / 课堂 / 书…都行）”）；skill 新增 `## 学习对象`（概念/书/课堂/项目各自主线建议）；`projectType` 充当类型（如「书籍 · 《…》」）。
+- **学习框架**：新 `lib/frameworks.js`（4 个内置：project 🧭 项目拆解、concept 💡 概念速学、book 📖 书/章节精读、classroom 🏫 课堂/教材伴学；`normalizeFramework`/`summarizeFramework`/`slugFrameworkId`）；store 加 `listFrameworks/getFramework/saveFramework/deleteFramework`（用户框架存 `<dataDir>/frameworks/<id>.json`，内置不可覆盖，坏文件跳过），`buildState` 返回 `frameworks` 摘要；`lesson.frameworkId` 保存/摘要/签名/课程包；新路由 `POST /frameworks`、`POST /frameworks/delete`、`GET /frameworks?id=`（完整框架，编辑/复制用）；新工具 `custom_learning_framework`（list/get/create/update/delete）——共 11 个工具、5303 字符（register 5490；预算 6200，render 891）；`request_start` 加 `mode`/`frameworkId` → pendingStart；`render` 加 `frameworkId`；SKILL 新增 `## 开课模式`、`## 学习框架`（收到 `framework=<id>` 先 `custom_learning_framework get` 再按 guide/stages 写；用户可让 AI 建/改框架）。
+- 客户端：开始界面框架 chips `[data-start-framework]` + 说明 + 「🧩 管理框架」；开课弹层框架 chips `[data-prompt-framework]`；框架管理遮罩 `[data-cl="fw-manager"]`（列表/新建/复制内置/编辑/删除/校验错误提示），删除走现有确认模态；保存后选中并刷新 `st.frameworks`（`computeStateSig` 纳入 frameworks）。
+- 文档：`docs/FRAMEWORKS.md`（框架 JSON 字段、内置清单、三种新建方式、示例、限制）。回退：tag `v1.4.1` / `releases/v1.4.1/` / `versions/plugin-1.4.1`。
+- 测试：单测 **254/254**（215 + 39：frameworks 19、host-v150 等）；v17 冒烟 **283/283**（真实 host+store+Edge harness）；兼容 32/32 ×2；同窗口 A/B 性能 PASS（buildState 0.380→0.437ms within-noise；state +1050B）；工具定义预算 PASS（11 个 / 5303）。
+
 ## v1.4.1（2026-12-21）
 
 按用户测试反馈（DOC：7 条）修复：

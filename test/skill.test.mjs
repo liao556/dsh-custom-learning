@@ -91,9 +91,10 @@ test('SKILL_BODY：画像推断（证据口径、confidence/evidence/basis、只
 
 // v1.4：工作台拆成「代码辅助理解 / 项目验收」两模块，SKILL_BODY 增补了三条新消息 token 与旧 token 兼容说明；
 // v1.4.1：新增按需展开说明、短标题、开发者窗口与机制参考（无源码）规则，实测 5410 字；
-// 字数上限由 5000 调到 5600（工具定义预算 6200 不变，SKILL_BODY 不计入工具预算）。
-test('SKILL_BODY：v1.4 模块拆分 + v1.4.1 规则增补后仍精炼（≤5600 字）', () => {
-  assert.ok(SKILL_BODY.length <= 5600, `SKILL_BODY ${SKILL_BODY.length} > 5600`);
+// v1.5.0：新增「开课模式」「学习对象」「学习框架」三节并更新「开课深度」/whenToUse，实测 7148 字；
+// 字数上限由 5600 调到 7600（工具定义预算 6200 不变，SKILL_BODY 不计入工具预算）。
+test('SKILL_BODY：v1.4 模块拆分 + v1.4.1 规则增补 + v1.5 三新节后仍精炼（≤7600 字）', () => {
+  assert.ok(SKILL_BODY.length <= 7600, `SKILL_BODY ${SKILL_BODY.length} > 7600`);
   assert.ok(SKILL_BODY.length > 2089, '应包含 v1.2 新增两节');
 });
 
@@ -252,9 +253,102 @@ test('SKILL_BODY：v1.4.1 无源码走「机制参考」（basis=reference），
   assertIncludesAll(sectionOf('工作台'), ['有可读源码时', "basis='code'", '（默认）'], '有源码默认 code');
 });
 
-test('SKILL_BODY：覆盖全部 10 个工具名（新增工具不缺席）', () => {
+test('SKILL_BODY：新增开课模式（画像直答 / 整理知识地图 / 明确要求直接答时不 request_start）', () => {
+  const section = sectionOf('开课模式');
+  assertIncludesAll(
+    section,
+    [
+      '【画像直答】',
+      'custom_learning_read_profile',
+      'topic/limit',
+      '直接在对话里回答/讲解',
+      'habits、defaultDepth、defaultStepMode 与薄弱点',
+      '**禁止**调用 custom_learning_render / custom_learning_workbench / custom_learning_propose_profile / custom_learning_update_profile / quick_note',
+      '不要生成课程、工作台或画像草稿',
+      '不要让用户去右侧看',
+      '要的话我可以把它做成课程/项目验收',
+      '信息不足先问一句',
+      '【整理知识地图】',
+      '只调用 custom_learning_propose_profile 出草稿',
+      '有证据才写',
+      '标 confidence/evidence/basis',
+      '停下等用户在右侧「知识地图」审核',
+      '不要 render、不要 update_profile、不要开课',
+      '只参考画像/直接回答/别用插件/别做成课程',
+      '不调用 custom_learning_request_start',
+      '直接 read_profile 后按画像直答回答',
+    ],
+    '开课模式'
+  );
+});
+
+test('SKILL_BODY：学习对象泛化（项目/概念/课堂/书/论文/技能，按主线组织、projectType 写法）', () => {
+  const section = sectionOf('学习对象');
+  assertIncludesAll(
+    section,
+    [
+      '不再假设只有“项目”',
+      '项目/代码、概念、课堂/教材、书/章节、论文、技能',
+      '先判断学习对象类型',
+      '概念：钩子 → 一句话直觉 → 为什么需要 → 核心机制/类比 → 例子与反例 → 常见误区 → 自测',
+      '书：全书/本章地图 → 章节主线 → 核心论点与证据 → 关键概念 → 行动/延伸',
+      '课堂：大纲定位 → 逐节要点 → 例题/易错 → 复习自测',
+      '项目：现状/方案/注意点',
+      '以前槽点 → 它能帮你干什么 → 3 个直观好处',
+      '少用“项目”，称“内容/主题”',
+      '概念 · XXX',
+      '书籍 · 《XXX》',
+      '课堂 · XXX',
+    ],
+    '学习对象'
+  );
+});
+
+test('SKILL_BODY：学习框架（framework= 先 get guide/stages；建/改用框架工具；内置只复制不覆盖）', () => {
+  const section = sectionOf('学习框架');
+  assertIncludesAll(
+    section,
+    [
+      'framework=<id>',
+      '先调用 `custom_learning_framework`（action=get, id）',
+      'guide 与 stages',
+      '按 guide 的教法、stages 的主题顺序安排 sections',
+      'defaultDepth 作为未指定深度时的默认',
+      'pitch/overview 结构仍按 custom_learning_render 的要求',
+      '没有 framework → 按默认 project 规则',
+      '帮我建/改一个…框架/模板/教学法',
+      'custom_learning_framework` create/update',
+      'id 用英文小写',
+      'name/icon/description/guide/stages 写全',
+      'guide 具体可执行 300–600 字',
+      'stages ≤8 个 `名称：目标` 行',
+      '可在开始界面选',
+      '**不要立刻开课**',
+      '用新 id 复制一份再改（内置不能覆盖）',
+      '删除只删用户框架',
+    ],
+    '学习框架'
+  );
+});
+
+test('SKILL_BODY：开课深度 v1.5（request_start 带 mode=course 与 frameworkId 按对象猜，画像直答/整理知识地图不走）', () => {
+  const section = sectionOf('开课深度');
+  assertIncludesAll(
+    section,
+    [
+      "mode='course'",
+      'frameworkId 按学习对象猜',
+      '书→book、概念→concept、课堂→classroom、项目/代码→project',
+      '拿不准 project',
+      '画像直答/整理知识地图不调用 request_start',
+    ],
+    '开课深度 v1.5'
+  );
+});
+
+test('SKILL_BODY：覆盖全部 11 个工具名（新增工具不缺席）', () => {
   const tools = buildTools({ store: {} });
-  assert.equal(tools.length, 10);
+  assert.equal(tools.length, 11);
   for (const tool of tools) {
     assert.ok(SKILL_BODY.includes(tool.name), `SKILL_BODY 未提到 ${tool.name}`);
   }
@@ -321,7 +415,7 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
       notesDir: path.join(tmpRoot, 'gemini', 'notes'),
     });
 
-    assert.equal(captured.tools.size, 10);
+    assert.equal(captured.tools.size, 11);
     for (const tool of captured.tools.values()) assert.equal(tool.output, OK_OUTPUT);
     assert.equal(captured.skills.length, 1);
 
@@ -341,6 +435,11 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
     assert.match(skill.whenToUse, /评审视角/);
     assert.match(skill.whenToUse, /实现对不对/);
     assert.match(skill.whenToUse, /结果对过程对不对/);
+    assert.match(skill.whenToUse, /画像直答/);
+    assert.match(skill.whenToUse, /整理知识地图/);
+    assert.match(skill.whenToUse, /学习框架/);
+    assert.match(skill.whenToUse, /框架/);
+    assert.match(skill.whenToUse, /概念\/书\/课堂/);
     assert.equal(captured.routes.length, 1);
     assert.equal(captured.routes[0].kind, 'prefix');
     assert.equal(captured.routes[0].path, '/api/custom-learning');
@@ -356,5 +455,5 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
 test('插件名与 skill 描述稳定', () => {
   assert.equal(name, 'dsh-custom-learning');
   const skill = buildTools({ store: {} });
-  assert.equal(skill.length, 10);
+  assert.equal(skill.length, 11);
 });
