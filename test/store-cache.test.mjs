@@ -21,7 +21,7 @@ test('buildState picks up external edits to profile, settings, draft, archive an
   assert.equal(state.settings.compactThresholds.skills, 30);
   assert.equal(state.profileDraft, null);
   assert.deepEqual(state.snapshots, []);
-  assert.deepEqual(state.profileStats.archiveCounts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0 });
+  assert.deepEqual(state.profileStats.archiveCounts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0, habits: 0 });
   assert.deepEqual(state.profile.skills.map((s) => s.domain), ['A']);
   await assert.rejects(() => fs.access(store.settingsPath));
   await assert.rejects(() => fs.access(store.draftPath));

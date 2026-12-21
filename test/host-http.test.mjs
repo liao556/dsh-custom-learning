@@ -402,7 +402,7 @@ test('GET /diagnostics：返回插件/版本/revision/会话/路径/SSE 数', as
   assert.deepEqual(res.json(), {
     ok: true,
     plugin: 'dsh-custom-learning',
-    version: '1.5.0',
+    version: '1.5.1',
     revision: 1,
     lastSessionId: 'sess-last',
     profilePath: 'C:/tmp/cl-test/learner-profile.md',

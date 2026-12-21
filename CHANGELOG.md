@@ -1,5 +1,18 @@
 # 变更记录
 
+## v1.5.1（2026-12-21）
+
+Step B of《一些最终想法》：接受习惯（从对话里学）+ 使用信号自动统计 + 审核后生效的自迭代闭环。
+
+- **画像新分类 `habits`**（接受习惯）：`PROFILE_CATEGORIES`/`DRAFT_CATEGORIES` 末尾加入；`DEFAULT_THRESHOLDS.habits = 15`；`emptyProfile().habits=[]`；markdown 新增 `## 接受习惯（AI 从对话里学到的）` 段（空时有占位，parse 跳过）；`cleanEntryList` 字符串分支（trim、≤40 字、去重、最多 20）；`CATEGORY_MERGE.habits`；导入导出/画像包/阈值/归档走既有分类机制；`updateProfile` 增 `addHabit`/`removeHabit`。
+- **草稿写入**：`custom_learning_propose_profile` schema 加 `habits: arr(str)`；客户端 `DRAFT_CATS` 加 habits → 草稿预览显示「接受习惯 当前 N → 草稿 M」；`applyProfileDraft` 写回；`custom_learning_update_profile` schema 加 `addHabit`/`removeHabit`。
+- **使用信号自动统计（零 token）**：store `computeUsageStats()` 从 `lessonsIndex` 摘要聚合 `{lessons, depths:{L1..L4}, branches, restates, quickNotes, termNotes, highlights, workbenches}`（不读正文）；`buildState().usageStats`；`custom_learning_read_profile` 返回 JSON 带 `usageStats` 与 `habits`。
+- **客户端**：知识地图「🧭 接受习惯」卡片（`habit-list` 标签可 × 删除（走现有确认）；`new-habit` + `btn-add-habit` 添加；`btn-infer-habits`「🧭 让 AI 总结我的接受习惯」→ 发 `【画像推断】请先读我的画像与最近学习信号，重点回顾我们最近的对话，总结我的接受习惯…`）；`[data-cl="usage-stats"]`「📈 学习信号（自动统计）：共 N 课 · 深度 L1×a… · 分支 · 复述 · 圈注 · 划词 · 工作台」；`profileStatsText` 与阈值（8 项，含 接受习惯 15）更新。
+- **SKILL**：新增接受习惯规则（`read_profile` 返回的 habits 用于调整讲解/分支/复述反馈/画像直答；与 defaultDepth/defaultStepMode 或当次要求冲突时以当次要求为准；usageStats 只参考）；画像推断/画像精简写明 habits 草稿口径（≤40 字、可执行、有证据、不确定不写、审核后生效）；`whenToUse` 加 接受习惯。
+- 工具仍 11 个：5399 字符（register 5586；预算 6200）；SKILL 7618 字（上限 8000）。
+- 测试：单测 **278/278**（+24：store-v151 9、host-v151 14、skill +1）；v18 冒烟 **313/313**（真实 host+store+Edge harness + 原 v17 全部回归）；兼容 32/32 ×2；同窗口性能 A/B within-noise（buildState 0.422→0.449ms；state +198B）。
+- 回退：tag `v1.5.0` / `releases/v1.5.0/` / `versions/plugin-1.5.0`。旧版（≤v1.5.0）不认识 `habits`，其画像重写可能丢掉该分类——回退前备份 profile。
+
 ## v1.5.0（2026-12-21）
 
 Step A of《一些最终想法》：开始多模式、学习对象泛化、可再开发的学习框架。

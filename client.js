@@ -329,6 +329,9 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .pf-th-field .input { width: 100%; padding: 4px 8px; font-size: 12px; }
 .cl-dsh-root .pf-th-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .cl-dsh-root .pf-th-hint { font-size: 10.5px; color: var(--fg-3); line-height: 1.6; margin-top: 6px; word-break: break-word; }
+.cl-dsh-root .usage-stats { margin-bottom: 8px; padding: 6px 9px; border-radius: 8px; background: var(--bg-2); border: 1px dashed var(--bd-2); font-size: 11px; line-height: 1.65; color: var(--fg-2); user-select: text; }
+.cl-dsh-root .pf-habit-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cl-dsh-root .pf-habit-hint { margin: 6px 0 0; font-size: 10.5px; color: var(--fg-3); line-height: 1.6; }
 .cl-dsh-root .pf-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
 .cl-dsh-root .preview-box { margin-top: 10px; padding: 10px 11px; border-radius: 10px; background: var(--bg-1); border: 1px solid var(--bd-1); }
 .cl-dsh-root .preview-title { margin-bottom: 6px; font-size: 12.5px; font-weight: 700; }
@@ -1449,7 +1452,10 @@ window.__ModuleLoader__.load({
           }).filter(Boolean).join(',')
           : '';
       } catch { frameworks = ''; }
-      return [lessonId, lessonUpdated, idx, draft, stats, settings, pendingStartId, frameworks].join('|');
+      // v1.5.1：学习信号（usageStats）进签名，统计变化后知识地图行也会重绘。
+      let usage = '';
+      try { usage = d.usageStats && typeof d.usageStats === 'object' ? JSON.stringify(d.usageStats) : ''; } catch { usage = ''; }
+      return [lessonId, lessonUpdated, idx, draft, stats, settings, pendingStartId, frameworks, usage].join('|');
     }
     // 查词消息模板：逐字对齐 CONTRACT 4.2（供 skill 识别，不要随意改标点/空格）。
     function buildTermMessage(lessonId, items, opts) {
@@ -1473,13 +1479,14 @@ window.__ModuleLoader__.load({
     const AI_COMPACT_MESSAGE = '【画像精简】请读取当前知识地图，把重复/冗余的条目合并、压缩表述（不得删事实、不得改来源），再调用 custom_learning_propose_profile 生成草稿；不要直接修改档案，等我在右侧「知识地图」确认。';
     const INFER_PROFILE_MESSAGE = '【画像推断】只把我本人在对话里发出的内容当作能力证据：我粘贴/转发的文档、代码、课件、别人的话，以及你的回答、工具结果都不算。推断技能/已掌握/待补/项目；每条给 confidence(low/medium/high)、evidence（我的原话 ≤60 字）、basis(self/pasted/ai)。只调用 custom_learning_propose_profile 生成草稿，不要调用 update_profile，等我在右侧「知识地图」确认。';
     // v1.4.1：知识地图整理触发阈值（与 store lib/profile.js DEFAULT_THRESHOLDS 保持一致）。
-    const DEFAULT_THRESHOLDS = { skills: 30, projects: 30, sources: 40, mastered: 60, weaknesses: 20, history: 50, profileBytes: 8000 };
+    const DEFAULT_THRESHOLDS = { skills: 30, projects: 30, sources: 40, mastered: 60, weaknesses: 20, habits: 15, history: 50, profileBytes: 8000 };
     const PF_THRESHOLD_FIELDS = [
       { key: 'skills', label: '技能' },
       { key: 'projects', label: '项目' },
       { key: 'sources', label: '资料' },
       { key: 'mastered', label: '已掌握' },
       { key: 'weaknesses', label: '薄弱点' },
+      { key: 'habits', label: '接受习惯' },
       { key: 'history', label: '历史' },
       { key: 'profileBytes', label: '画像上限（字节）' },
     ];
@@ -1514,6 +1521,12 @@ window.__ModuleLoader__.load({
         current: (p) => (Array.isArray(p.weaknesses) ? p.weaknesses : []),
         norm: (x) => normalizeTerm(typeof x === 'string' ? x : (x && (x.text || x.weakness || x.label)) || ''),
         labelOf: (x) => (typeof x === 'string' ? x : String((x && (x.text || x.weakness || x.label)) || '')),
+      },
+      {
+        key: 'habits', label: '接受习惯',
+        current: (p) => (Array.isArray(p.habits) ? p.habits : []),
+        norm: (x) => String(x || '').trim(),
+        labelOf: (x) => String(x || ''),
       },
     ];
 
@@ -1615,6 +1628,7 @@ window.__ModuleLoader__.load({
         '      <div class="card card-profile-meta">' +
         '        <div class="card-header"><h3>🧠 知识地图整理</h3><span class="section-badge">先预览 · 再应用</span></div>' +
         '        <div data-cl="profile-stats" class="profile-stats"></div>' +
+        '        <div data-cl="usage-stats" class="usage-stats"></div>' +
         '        <label class="pf-toggle"><input type="checkbox" data-cl="pf-auto-compact" /> 超过阈值自动整理（每 24 小时最多自动一次）</label>' +
         '        <div data-cl="pf-thresholds" class="pf-thresholds"></div>' +
         '        <details data-cl="pf-thresholds-editor" class="pf-thresholds-editor"><summary>调整阈值</summary>' +
@@ -1624,11 +1638,12 @@ window.__ModuleLoader__.load({
         '            <label class="pf-th-field"><span>资料</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-sources" value="40" /></label>' +
         '            <label class="pf-th-field"><span>已掌握</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-mastered" value="60" /></label>' +
         '            <label class="pf-th-field"><span>薄弱点</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-weaknesses" value="20" /></label>' +
+        '            <label class="pf-th-field"><span>接受习惯</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-habits" value="15" /></label>' +
         '            <label class="pf-th-field"><span>历史</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-history" value="50" /></label>' +
         '            <label class="pf-th-field"><span>画像上限（字节）</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-profileBytes" value="8000" /></label>' +
         '          </div>' +
         '          <div class="pf-th-actions"><button data-cl="btn-save-thresholds" class="btn btn-primary btn-sm" type="button">保存阈值</button><button data-cl="btn-reset-thresholds" class="btn btn-ghost btn-sm" type="button">恢复默认</button></div>' +
-        '          <div class="pf-th-hint">任一计数超过对应值、或画像字节数超过画像上限时触发；至少为 1 的整数；默认 30/30/40/60/20/50/8000。</div>' +
+        '          <div class="pf-th-hint">任一计数超过对应值、或画像字节数超过画像上限时触发；至少为 1 的整数；默认 30/30/40/60/20/15/50/8000。</div>' +
         '        </details>' +
         '        <div class="pf-toolbar">' +
         '          <button data-cl="btn-compact" class="btn btn-secondary btn-sm" type="button">🧹 整理画像预览</button>' +
@@ -1664,6 +1679,11 @@ window.__ModuleLoader__.load({
         '      <div class="card"><div class="card-header"><h3>我学过的资料来源</h3><span data-cl="sources-count" class="pill-subtle">0</span></div><div data-cl="sources-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-src-type" data-draft-key="pf:new-src-type" class="input" placeholder="类型（如：B站视频）"/><input data-cl="new-src-title" data-draft-key="pf:new-src-title" class="input" placeholder="标题或链接"/><input data-cl="new-src-takeaways" data-draft-key="pf:new-src-takeaways" class="input span-2" placeholder="提炼知识点（可选）"/><button data-cl="btn-add-source" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加资料</button></div></div>' +
         '      <div class="card"><div class="card-header"><h3>已掌握概念库</h3><span data-cl="mastered-count" class="pill-subtle">0</span></div><div data-cl="mastered-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-m-domain" data-draft-key="pf:new-m-domain" class="input" placeholder="领域"/><input data-cl="new-m-concept" data-draft-key="pf:new-m-concept" class="input" placeholder="概念名"/><input data-cl="new-m-intuition" data-draft-key="pf:new-m-intuition" class="input span-2" placeholder="一句话直觉"/><button data-cl="btn-add-mastered" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加已掌握</button></div></div>' +
         '      <div class="card"><div class="card-header"><h3>待补课 / 薄弱点</h3></div><div data-cl="weakness-list" class="tag-list"></div><div class="inline-add-row"><input data-cl="new-weakness" data-draft-key="pf:new-weakness" class="input" placeholder="输入觉得抽象的概念…"/><button data-cl="btn-add-weakness" class="btn btn-secondary btn-sm" type="button">添加</button></div></div>' +
+        '      <div class="card"><div class="card-header"><h3>🧭 接受习惯</h3><span class="pill-subtle">AI 从对话里学到的偏好</span></div>' +
+        '        <div data-cl="habit-list" class="tag-list"></div>' +
+        '        <div class="inline-add-row"><input data-cl="new-habit" data-draft-key="pf:new-habit" class="input" placeholder="如：先讲例子再看原理 / 一次别超过 5 条…"/><button data-cl="btn-add-habit" class="btn btn-secondary btn-sm" type="button">添加</button></div>' +
+        '        <div class="pf-habit-actions"><button data-cl="btn-infer-habits" class="btn btn-accent btn-sm" type="button">🧭 让 AI 总结我的接受习惯</button></div>' +
+        '        <p class="muted-text pf-habit-hint">讲解和「画像直答」会按这些习惯调整；AI 只能出草稿，你审核后才写入。</p></div>' +
         '    </section>' +
         '    <section data-cl="tab-code" class="hidden">' +
         '      <div data-cl="wb-code-root"></div>' +
@@ -1758,6 +1778,7 @@ window.__ModuleLoader__.load({
         pendingStart: null,
         promptAutoShownId: '',
         frameworks: [],
+        usageStats: null,
         frameworkFull: {},
         fwManager: { open: false, editing: null, draft: null, hint: '', busy: false },
         startOpts: (() => {
@@ -3676,7 +3697,7 @@ window.__ModuleLoader__.load({
         const imp = st.profileImport;
         if (!imp) { box.classList.add('hidden'); box.innerHTML = ''; return; }
         const s = imp.summary || {};
-        const labels = [['skills', '技能'], ['projects', '项目'], ['sources', '资料来源'], ['mastered', '已掌握'], ['weaknesses', '薄弱点'], ['history', '历史']];
+        const labels = [['skills', '技能'], ['projects', '项目'], ['sources', '资料来源'], ['mastered', '已掌握'], ['weaknesses', '薄弱点'], ['habits', '接受习惯'], ['history', '历史']];
         const rows = labels.map((pair) => {
           const k = pair[0];
           const label = pair[1];
@@ -3969,6 +3990,7 @@ window.__ModuleLoader__.load({
           sources: Array.isArray(x.sources) ? x.sources.length : 0,
           mastered: Array.isArray(x.mastered) ? x.mastered.length : 0,
           weaknesses: Array.isArray(x.weaknesses) ? x.weaknesses.length : 0,
+          habits: Array.isArray(x.habits) ? x.habits.length : 0,
           history: Array.isArray(x.history) ? x.history.length : 0,
         };
       }
@@ -3980,7 +4002,20 @@ window.__ModuleLoader__.load({
         const archived = sumCounts(ac);
         const kb = ps && typeof ps.bytes === 'number' ? fmtBytes(ps.bytes) : '—';
         const last = ps && ps.lastCompactAt ? fmtTime(ps.lastCompactAt) : '—';
-        return cnt('skills') + ' 类技能 · ' + cnt('projects') + ' 项目 · ' + cnt('sources') + ' 资料 · ' + cnt('mastered') + ' 已掌握 · ' + kb + ' · 归档 ' + archived + ' 条 · 上次整理：' + last;
+        return cnt('skills') + ' 类技能 · ' + cnt('projects') + ' 项目 · ' + cnt('sources') + ' 资料 · ' + cnt('mastered') + ' 已掌握 · 接受习惯 ' + cnt('habits') + ' · ' + kb + ' · 归档 ' + archived + ' 条 · 上次整理：' + last;
+      }
+      // v1.5.1：学习信号自动统计（只读展示；数据来自 /state.usageStats，不写回）。
+      function usageStatsText() {
+        const u = st.usageStats && typeof st.usageStats === 'object' ? st.usageStats : null;
+        if (!u) return '📈 学习信号（自动统计）：还没有学习记录';
+        const num = (k) => Number(u[k]) || 0;
+        const dp = u.depths && typeof u.depths === 'object' ? u.depths : {};
+        const dep = (k) => Number(dp[k]) || 0;
+        const notes = num('quickNotes') + num('highlights');
+        const active = num('lessons') + num('branches') + num('restates') + notes + num('termNotes') + num('workbenches');
+        if (!active) return '📈 学习信号（自动统计）：还没有学习记录';
+        return '📈 学习信号（自动统计）：共 ' + num('lessons') + ' 课 · 深度 L1×' + dep('L1') + ' / L2×' + dep('L2') + ' / L3×' + dep('L3') + ' / L4×' + dep('L4')
+          + ' · 分支 ' + num('branches') + ' · 复述 ' + num('restates') + ' · 圈注 ' + notes + ' · 划词 ' + num('termNotes') + ' · 工作台 ' + num('workbenches');
       }
       function renderCompactPreview() {
         const box = q('compact-preview');
@@ -3994,7 +4029,7 @@ window.__ModuleLoader__.load({
         const s = pv.stats || {};
         const bc = s.beforeCounts && typeof s.beforeCounts === 'object' ? s.beforeCounts : {};
         const ac = s.afterCounts && typeof s.afterCounts === 'object' ? s.afterCounts : {};
-        const labels = { skills: '技能', projects: '项目', sources: '资料', mastered: '已掌握', weaknesses: '薄弱点', history: '历史' };
+        const labels = { skills: '技能', projects: '项目', sources: '资料', mastered: '已掌握', weaknesses: '薄弱点', habits: '接受习惯', history: '历史' };
         const statBits = [];
         Object.keys(labels).forEach((k) => {
           if (bc[k] == null && ac[k] == null) return;
@@ -4109,7 +4144,7 @@ window.__ModuleLoader__.load({
       }
       function pfThresholdsText(t) {
         const th = t || pfEffectiveThresholds();
-        return '触发阈值（任一项超过即整理）：技能 ' + th.skills + ' · 项目 ' + th.projects + ' · 资料 ' + th.sources + ' · 已掌握 ' + th.mastered + ' · 薄弱点 ' + th.weaknesses + ' · 历史 ' + th.history + ' · 画像 ' + pfThresholdsBytesText(th.profileBytes) + '；每 24 小时最多自动整理一次';
+        return '触发阈值（任一项超过即整理）：技能 ' + th.skills + ' · 项目 ' + th.projects + ' · 资料 ' + th.sources + ' · 已掌握 ' + th.mastered + ' · 薄弱点 ' + th.weaknesses + ' · 接受习惯 ' + th.habits + ' · 历史 ' + th.history + ' · 画像 ' + pfThresholdsBytesText(th.profileBytes) + '；每 24 小时最多自动整理一次';
       }
       function pfReadThresholdInputs() {
         const vals = {};
@@ -4132,6 +4167,8 @@ window.__ModuleLoader__.load({
       function renderProfileMeta() {
         const ps = q('profile-stats');
         if (ps) ps.textContent = profileStatsText();
+        const us = q('usage-stats');
+        if (us) us.textContent = usageStatsText();
         const eff = pfEffectiveThresholds();
         const thText = q('pf-thresholds');
         if (thText) thText.textContent = pfThresholdsText(eff);
@@ -4183,6 +4220,10 @@ window.__ModuleLoader__.load({
 
         const wks = p.weaknesses || [];
         q('weakness-list').innerHTML = wks.length ? wks.map((w) => '<span class="weak-tag">' + esc(w) + '<button type="button" data-rm-weak="' + esc(w) + '">×</button></span>').join('') : '<span class="muted-text">暂无薄弱标签</span>';
+
+        // v1.5.1：接受习惯（AI 从对话里学到的偏好；与薄弱点一样用标签样式，确认后才移除）。
+        const habits = Array.isArray(p.habits) ? p.habits : [];
+        q('habit-list').innerHTML = habits.length ? habits.map((h) => '<span class="weak-tag">' + esc(h) + '<button type="button" data-rm-habit="' + esc(h) + '">×</button></span>').join('') : '<span class="muted-text">还没有总结过；在对话里说说你的偏好，或点下面让 AI 总结</span>';
       }
 
       function renderTray() {
@@ -4701,6 +4742,8 @@ window.__ModuleLoader__.load({
         if (Array.isArray(data.lessonsIndex)) st.lessonsIndex = data.lessonsIndex;
         // v1.5.0：学习框架摘要随 /state 下发。旧宿主或局部 hydrate（画像/版本/导入响应不带该字段）时保留已有列表，避免 chips 被清空。
         if ('frameworks' in data) st.frameworks = Array.isArray(data.frameworks) ? data.frameworks : [];
+        // v1.5.1：学习信号（自动统计）；局部 hydrate 不带该字段时保留旧值。
+        if (data && data.usageStats && typeof data.usageStats === 'object') st.usageStats = data.usageStats;
         if (data.profile) st.profile = data.profile;
         if (data.profilePath) st.profilePath = data.profilePath;
         if ('settings' in data) st.profileMeta.settings = data.settings || null;
@@ -5406,6 +5449,10 @@ window.__ModuleLoader__.load({
           return;
         }
         if (t.closest('[data-cl="btn-infer-profile"]')) return sendToChat(INFER_PROFILE_MESSAGE, '已发给 AI，正在从对话推断你的画像… 🧠');
+        // v1.5.1：让 AI 结合画像 + 最近学习信号总结「接受习惯」（只出草稿，审核后才写入）。
+        if (t.closest('[data-cl="btn-infer-habits"]')) {
+          return sendToChat('【画像推断】请先读我的画像与最近学习信号，重点回顾我们最近的对话，总结我的接受习惯（habits，每条 ≤40 字、写可执行偏好，如“先给例子再讲原理”“一次别超过 5 条要点”）；连同其它有证据的增量，只调用 custom_learning_propose_profile 出草稿，等我在右侧审核；不要直接调用 custom_learning_update_profile。', '已发给 AI，正在总结你的接受习惯… 🧭');
+        }
         if (t.closest('[data-cl="import-cancel"]')) { st.profileImport = null; renderProfileImportPreview(); return; }
         if (t.closest('[data-cl="import-apply"]')) {
           const imp = st.profileImport;
@@ -5553,6 +5600,13 @@ window.__ModuleLoader__.load({
           if (ok) clearDraftInputs(['pf:new-weakness']);
           return;
         }
+        if (t.closest('[data-cl="btn-add-habit"]')) {
+          const h = q('new-habit').value.trim();
+          if (!h) return;
+          const ok = await updateProfileRemote({ addHabit: h }, '已添加接受习惯');
+          if (ok) clearDraftInputs(['pf:new-habit']);
+          return;
+        }
 
         // 画像条目移除（统一确认）
         const rmS = t.closest('[data-rm-skill]');
@@ -5589,6 +5643,13 @@ window.__ModuleLoader__.load({
           const ok = await showConfirm({ title: '移除薄弱点？', message: '将移除薄弱点「' + w + '」。', confirmLabel: '移除', danger: true });
           if (!ok) return;
           return updateProfileRemote({ removeWeakness: w }, '已移除');
+        }
+        const rmH = t.closest('[data-rm-habit]');
+        if (rmH) {
+          const h = rmH.dataset.rmHabit;
+          const ok = await showConfirm({ title: '移除接受习惯？', message: '将从知识地图移除接受习惯「' + h + '」。', confirmLabel: '移除', danger: true });
+          if (!ok) return;
+          return updateProfileRemote({ removeHabit: h }, '已移除接受习惯');
         }
 
         // 原生高亮点击（保持 v1 行为）

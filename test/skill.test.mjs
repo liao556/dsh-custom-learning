@@ -46,7 +46,7 @@ test('SKILL_BODY：术语点查', () => {
 test('SKILL_BODY：画像精简', () => {
   assertIncludesAll(
     sectionOf('画像精简'),
-    ['【画像精简】', 'topic', 'custom_learning_propose_profile', '合并同类项', '压缩表述', '不删事实', '不改来源', '缺省分类=不动', '不要直接调用 custom_learning_update_profile', '等用户在右侧「知识地图」确认'],
+    ['【画像精简】', 'topic', 'custom_learning_propose_profile', '合并同类项', '压缩表述', '不删事实', '不改来源', '缺省分类=不动', '不要直接调用 custom_learning_update_profile', '等用户在右侧「知识地图」确认', '有证据的 habits 增量可写入草稿', '每条 ≤40 字', '具体可执行的偏好', '不确定不写'],
     '画像精简'
   );
 });
@@ -81,6 +81,14 @@ test('SKILL_BODY：画像推断（证据口径、confidence/evidence/basis、只
       'self/pasted/ai',
       '自述标待确认',
       '只做增量',
+      '可在草稿里带 `habits`',
+      'string[]',
+      '每条 ≤40 字',
+      '具体可执行的偏好',
+      '用户明确说过或对话中反复出现的行为偏好',
+      '给 evidence 更好',
+      '不确定不写',
+      '只出草稿、审核后才生效',
       'custom_learning_propose_profile',
       '不要调用 `custom_learning_update_profile`',
       '右侧「知识地图」审核',
@@ -92,9 +100,10 @@ test('SKILL_BODY：画像推断（证据口径、confidence/evidence/basis、只
 // v1.4：工作台拆成「代码辅助理解 / 项目验收」两模块，SKILL_BODY 增补了三条新消息 token 与旧 token 兼容说明；
 // v1.4.1：新增按需展开说明、短标题、开发者窗口与机制参考（无源码）规则，实测 5410 字；
 // v1.5.0：新增「开课模式」「学习对象」「学习框架」三节并更新「开课深度」/whenToUse，实测 7148 字；
-// 字数上限由 5600 调到 7600（工具定义预算 6200 不变，SKILL_BODY 不计入工具预算）。
-test('SKILL_BODY：v1.4 模块拆分 + v1.4.1 规则增补 + v1.5 三新节后仍精炼（≤7600 字）', () => {
-  assert.ok(SKILL_BODY.length <= 7600, `SKILL_BODY ${SKILL_BODY.length} > 7600`);
+// v1.5.1：新增「接受习惯」一节，并在画像读取/整理知识地图/画像推断/画像精简/画像直答/开课模式里补 habits 与 usageStats 规则，实测 7618 字；
+// 字数上限由 7600 调到 8000（工具定义预算 6200 不变，SKILL_BODY 不计入工具预算）。
+test('SKILL_BODY：v1.4 模块拆分 + v1.4.1 规则增补 + v1.5 三新节 + v1.5.1 接受习惯后仍精炼（≤8000 字）', () => {
+  assert.ok(SKILL_BODY.length <= 8000, `SKILL_BODY ${SKILL_BODY.length} > 8000`);
   assert.ok(SKILL_BODY.length > 2089, '应包含 v1.2 新增两节');
 });
 
@@ -159,8 +168,26 @@ test('SKILL_BODY：预算（lean/standard/deep 与 content/summary 规则）', (
 test('SKILL_BODY：画像读取', () => {
   assertIncludesAll(
     sectionOf('画像读取'),
-    ['主课开始时读一次', '分支、术语点查、复述、模块展开都不重复读', 'topic', 'limit', '默认 20', '1–50'],
+    ['主课开始时读一次', '分支、术语点查、复述、模块展开都不重复读', 'topic', 'limit', '默认 20', '1–50', 'habits', '接受习惯', 'usageStats', '见「接受习惯」'],
     '画像读取'
+  );
+});
+
+test('SKILL_BODY：v1.5.1 接受习惯（read_profile 返回 habits 与 usageStats；讲解/分支/复述反馈/画像直答照它调整；冲突以当次要求为准）', () => {
+  const section = sectionOf('接受习惯');
+  assertIncludesAll(
+    section,
+    [
+      '`custom_learning_read_profile` 返回里的 `habits` 是用户认可的接受习惯',
+      '讲解、分支、复述反馈、画像直答都要照它调整表达',
+      '「先给例子再讲原理」',
+      '「一次别超过 5 条要点」',
+      '与 defaultDepth/defaultStepMode 或用户当次明确要求冲突时以当次要求为准',
+      '`usageStats` 是自动统计（选过的深度、分支、复述、圈注等）',
+      '只作参考',
+      '绝大多数时候选 L2 就别默认给 L4',
+    ],
+    '接受习惯'
   );
 });
 
@@ -263,6 +290,8 @@ test('SKILL_BODY：新增开课模式（画像直答 / 整理知识地图 / 明�
       'topic/limit',
       '直接在对话里回答/讲解',
       'habits、defaultDepth、defaultStepMode 与薄弱点',
+      'habits 即接受习惯',
+      '冲突以当次要求为准',
       '**禁止**调用 custom_learning_render / custom_learning_workbench / custom_learning_propose_profile / custom_learning_update_profile / quick_note',
       '不要生成课程、工作台或画像草稿',
       '不要让用户去右侧看',
@@ -272,6 +301,7 @@ test('SKILL_BODY：新增开课模式（画像直答 / 整理知识地图 / 明�
       '只调用 custom_learning_propose_profile 出草稿',
       '有证据才写',
       '标 confidence/evidence/basis',
+      'habits 即接受习惯',
       '停下等用户在右侧「知识地图」审核',
       '不要 render、不要 update_profile、不要开课',
       '只参考画像/直接回答/别用插件/别做成课程',
@@ -437,6 +467,7 @@ test('apply() 注册内置 custom-learning skill，内容即 SKILL_BODY', async 
     assert.match(skill.whenToUse, /结果对过程对不对/);
     assert.match(skill.whenToUse, /画像直答/);
     assert.match(skill.whenToUse, /整理知识地图/);
+    assert.match(skill.whenToUse, /接受习惯/);
     assert.match(skill.whenToUse, /学习框架/);
     assert.match(skill.whenToUse, /框架/);
     assert.match(skill.whenToUse, /概念\/书\/课堂/);

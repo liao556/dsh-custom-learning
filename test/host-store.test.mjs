@@ -460,8 +460,8 @@ test('真实 store：update_profile 的 replace* 先存快照；read_profile 精
     assert.equal(read1.projects[0].name, 'Demo');
     assert.deepEqual(read1.weaknesses, ['量化']);
     assert.equal(read1.archiveFile, f.store.archivePath);
-    assert.deepEqual(read1.archiveCounts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0 });
-    assert.deepEqual(read1.truncated, { skills: false, projects: false, sources: false, mastered: false, weaknesses: false, history: false });
+    assert.deepEqual(read1.archiveCounts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, habits: 0, history: 0 });
+    assert.deepEqual(read1.truncated, { skills: false, projects: false, sources: false, mastered: false, weaknesses: false, habits: false, history: false });
 
     // replace*：整类替换并先存快照
     const manySkills = Array.from({ length: 25 }, (_, i) => ({
@@ -507,7 +507,7 @@ test('真实 store：update_profile 的 replace* 先存快照；read_profile 精
     assert.equal(read3.truncated.skills, false);
 
     const read4 = JSON.parse((await f.byName.custom_learning_read_profile.execute({ topic: '不存在的关键词xyz' }, {})).text);
-    for (const cat of ['skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history']) {
+    for (const cat of ['skills', 'projects', 'sources', 'mastered', 'weaknesses', 'habits', 'history']) {
       assert.equal(read4[cat].length, 0, `${cat} 应被 topic 过滤为空`);
     }
     assert.equal(read4.counts.skills, 25);

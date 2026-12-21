@@ -54,6 +54,7 @@ test('keeps v1 exports and adds the v1.1 store paths', async (t) => {
     'readProfile',
     'readProfileRaw',
     'buildState',
+    'computeUsageStats',
     'saveLesson',
     'addQuickNote',
     'recordRestateFeedback',

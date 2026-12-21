@@ -18,7 +18,7 @@ const TOOL_NAMES = [
   'custom_learning_framework',
 ];
 
-const PROFILE_CATEGORIES = ['skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history'];
+const PROFILE_CATEGORIES = ['skills', 'projects', 'sources', 'mastered', 'weaknesses', 'habits', 'history'];
 
 function makeHarness(store) {
   const broadcasts = [];
@@ -50,17 +50,30 @@ function buildProfile() {
     sources: [{ date: '2026-01-01', type: '视频', title: 'B站：上下文窗口科普', takeaways: '窗口有限' }],
     mastered: [{ date: '2026-01-02', domain: 'AI', concept: 'Token', intuition: '模型读的字块' }],
     weaknesses: ['注意力机制', '量化'],
+    habits: ['先给例子再讲原理', '一次别超过 5 条要点'],
     history: ['2026-01-01｜《课程》｜lesson-1'],
   };
 }
 
+const USAGE_SAMPLE = {
+  lessons: 2,
+  depths: { L1: 0, L2: 1, L3: 1, L4: 0 },
+  branches: 1,
+  restates: 2,
+  quickNotes: 1,
+  termNotes: 3,
+  highlights: 1,
+  workbenches: 1,
+};
+
 function profileStore(overrides = {}) {
   const profile = buildProfile();
-  const archiveCounts = { skills: 2, projects: 0, sources: 1, mastered: 0, weaknesses: 0, history: 3 };
+  const archiveCounts = { skills: 2, projects: 0, sources: 1, mastered: 0, weaknesses: 0, habits: 1, history: 3 };
   return {
     profilePath: 'C:/tmp/cl-test/learner-profile.md',
     archivePath: 'C:/tmp/cl-test/data/profile/archive.md',
     readProfile: async () => profile,
+    computeUsageStats: async () => USAGE_SAMPLE,
     buildState: async () => ({
       profile,
       profileStats: {
@@ -70,6 +83,7 @@ function profileStore(overrides = {}) {
           sources: profile.sources.length,
           mastered: profile.mastered.length,
           weaknesses: profile.weaknesses.length,
+          habits: profile.habits.length,
           history: profile.history.length,
         },
         bytes: 2048,
@@ -130,7 +144,11 @@ test('新增工具 description 与契约一致', () => {
   );
   assert.equal(
     byName.custom_learning_propose_profile.description,
-    '生成「知识地图精简草稿」供用户在右侧审核；只写草稿，不改档案。'
+    '生成「知识地图精简草稿」供用户在右侧审核（可含接受习惯 habits）；只写草稿，不改档案。'
+  );
+  assert.equal(
+    byName.custom_learning_read_profile.description,
+    '读取真实知识地图，返回精简 JSON（含接受习惯 habits 与自动统计 usageStats；topic 过滤、limit 截断，默认 20，1–50）。'
   );
   assert.equal(
     byName.custom_learning_framework.description,
@@ -173,9 +191,11 @@ test('read_profile / update_profile 参数扩展', () => {
   assert.equal(read.properties.limit.type, 'number');
 
   const up = byName.custom_learning_update_profile.parameters.properties;
-  for (const key of ['addSkill', 'removeSkillDomain', 'addProject', 'removeProjectName', 'addSource', 'removeSourceTitle', 'addMastered', 'removeMasteredConcept', 'addWeakness', 'removeWeakness']) {
+  for (const key of ['addSkill', 'removeSkillDomain', 'addProject', 'removeProjectName', 'addSource', 'removeSourceTitle', 'addMastered', 'removeMasteredConcept', 'addWeakness', 'removeWeakness', 'addHabit', 'removeHabit']) {
     assert.ok(up[key], `update_profile 应保留 ${key}`);
   }
+  assert.equal(up.addHabit.type, 'string');
+  assert.equal(up.removeHabit.type, 'string');
   const expected = {
     replaceSkills: ['domain', 'level'],
     replaceProjects: ['name'],
@@ -213,13 +233,16 @@ test('explain_terms / update_section / propose_profile 参数形状', () => {
 
   const propose = byName.custom_learning_propose_profile.parameters;
   assert.equal(propose.required, undefined);
-  assert.deepEqual(Object.keys(propose.properties), ['summary', 'skills', 'projects', 'sources', 'mastered', 'weaknesses']);
+  assert.deepEqual(Object.keys(propose.properties), ['summary', 'skills', 'projects', 'sources', 'mastered', 'weaknesses', 'habits']);
   assert.equal(propose.properties.summary.type, 'string');
   assert.equal(propose.properties.skills.items.properties.domain.type, 'string');
   assert.equal(propose.properties.projects.items.properties.name.type, 'string');
   assert.equal(propose.properties.sources.items.properties.title.type, 'string');
   assert.equal(propose.properties.mastered.items.properties.concept.type, 'string');
   assert.equal(propose.properties.weaknesses.items.type, 'string');
+  assert.equal(propose.properties.habits.type, 'array');
+  assert.equal(propose.properties.habits.items.type, 'string');
+  assert.ok(!(propose.required || []).includes('habits'), 'habits 应为可选字段');
 });
 
 test('propose_profile 草稿条目带 confidence/evidence/basis（仅草稿；update_profile 不共享）', () => {
@@ -501,8 +524,8 @@ test('read_profile：默认 limit=20、结构固定、counts 不受过滤影响'
 
   assert.deepEqual(Object.keys(payload), [
     'defaultDepth', 'defaultStepMode', 'counts', 'archiveCounts',
-    'skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history',
-    'truncated', 'archiveFile',
+    'skills', 'projects', 'sources', 'mastered', 'weaknesses', 'habits', 'history',
+    'truncated', 'usageStats', 'archiveFile',
   ]);
   assert.equal(payload.defaultDepth, 'L2 原理通俗版');
   assert.equal(payload.defaultStepMode, 'step');
@@ -511,6 +534,7 @@ test('read_profile：默认 limit=20、结构固定、counts 不受过滤影响'
   assert.equal(payload.counts.sources, 1);
   assert.equal(payload.counts.mastered, 1);
   assert.equal(payload.counts.weaknesses, 2);
+  assert.equal(payload.counts.habits, 2);
   assert.equal(payload.counts.history, 1);
   assert.equal(payload.skills.length, 20);
   assert.equal(payload.skills[0].domain, 'AI 基础');
@@ -518,11 +542,13 @@ test('read_profile：默认 limit=20、结构固定、counts 不受过滤影响'
   assert.equal(payload.sources.length, 1);
   assert.equal(payload.mastered.length, 1);
   assert.deepEqual(payload.weaknesses, ['注意力机制', '量化']);
+  assert.deepEqual(payload.habits, ['先给例子再讲原理', '一次别超过 5 条要点']);
   assert.deepEqual(payload.history, ['2026-01-01｜《课程》｜lesson-1']);
   assert.deepEqual(payload.truncated, {
-    skills: true, projects: false, sources: false, mastered: false, weaknesses: false, history: false,
+    skills: true, projects: false, sources: false, mastered: false, weaknesses: false, habits: false, history: false,
   });
-  assert.deepEqual(payload.archiveCounts, { skills: 2, projects: 0, sources: 1, mastered: 0, weaknesses: 0, history: 3 });
+  assert.deepEqual(payload.archiveCounts, { skills: 2, projects: 0, sources: 1, mastered: 0, weaknesses: 0, habits: 1, history: 3 });
+  assert.deepEqual(payload.usageStats, USAGE_SAMPLE);
   assert.equal(payload.archiveFile, 'C:/tmp/cl-test/data/profile/archive.md');
   assert.deepEqual(h.sessions, ['sess-6']);
 });
@@ -538,9 +564,10 @@ test('read_profile：topic 过滤所有分类（含大小写/全角归一）后�
   assert.equal(ctx.projects.length, 0);
   assert.equal(ctx.mastered.length, 0);
   assert.equal(ctx.weaknesses.length, 0);
+  assert.equal(ctx.habits.length, 0);
   assert.equal(ctx.history.length, 0);
   assert.deepEqual(ctx.truncated, {
-    skills: false, projects: false, sources: false, mastered: false, weaknesses: false, history: false,
+    skills: false, projects: false, sources: false, mastered: false, weaknesses: false, habits: false, history: false,
   });
   for (const cat of PROFILE_CATEGORIES) {
     for (const item of ctx[cat]) assert.ok(JSON.stringify(item).includes('上下文'));
@@ -598,7 +625,11 @@ test('read_profile：store 未提供 buildState 时回退 readProfile，archiveC
   const payload = JSON.parse((await h.byName.custom_learning_read_profile.execute({}, {})).text);
   assert.equal(payload.counts.skills, 60);
   assert.equal(payload.skills.length, 20);
-  assert.deepEqual(payload.archiveCounts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0 });
+  assert.deepEqual(payload.habits, ['先给例子再讲原理', '一次别超过 5 条要点']);
+  assert.deepEqual(payload.archiveCounts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, habits: 0, history: 0 });
+  assert.deepEqual(payload.usageStats, {
+    lessons: 0, depths: { L1: 0, L2: 0, L3: 0, L4: 0 }, branches: 0, restates: 0, quickNotes: 0, termNotes: 0, highlights: 0, workbenches: 0,
+  }, 'store 未提供 computeUsageStats 时应给全 0 兜底');
   assert.equal(payload.archiveFile, 'C:/tmp/cl-test/data/profile/archive.md');
 });
 
@@ -623,6 +654,8 @@ test('update_profile：replace* 与原有字段原样透传，广播并返回路
     replaceSources: [{ date: '2026-01-01', type: '视频', title: '科普', takeaways: '窗口有限' }],
     replaceMastered: [{ date: '2026-01-02', domain: 'AI', concept: 'Token', intuition: '字块' }],
     addWeakness: '量化',
+    addHabit: '先给例子再讲原理',
+    removeHabit: '一次别超过 5 条要点',
   };
   const res = await h.byName.custom_learning_update_profile.execute(args, { agent: { id: 'sess-7' } });
   assert.equal(res.ok, true);
@@ -633,6 +666,6 @@ test('update_profile：replace* 与原有字段原样透传，广播并返回路
   assert.deepEqual(h.sessions, ['sess-7']);
 });
 
-test('VERSION 为 1.5.0', () => {
-  assert.equal(VERSION, '1.5.0');
+test('VERSION 为 1.5.1', () => {
+  assert.equal(VERSION, '1.5.1');
 });

@@ -40,6 +40,7 @@ export function emptyProfileFixture(overrides = {}) {
     mastered: [],
     weaknesses: [],
     history: [],
+    habits: [],
     ...overrides,
   };
 }

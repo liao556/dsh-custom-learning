@@ -30,6 +30,7 @@ test('settings: defaults, whitelist/validation on update, persistence and corrup
       mastered: 60,
       weaknesses: 20,
       history: 50,
+      habits: 15,
       profileBytes: 8000,
     },
     profileAutoCompactAt: null,
@@ -59,6 +60,7 @@ test('settings: defaults, whitelist/validation on update, persistence and corrup
   assert.equal(updated.compactThresholds.sources, 40);
   assert.equal(updated.compactThresholds.mastered, 60);
   assert.equal(updated.compactThresholds.weaknesses, 20);
+  assert.equal(updated.compactThresholds.habits, 15);
   assert.equal('bogus' in updated.compactThresholds, false);
   assert.equal('ignoredKey' in updated, false);
   assert.equal(updated.profileAutoCompactAt, null);
@@ -138,10 +140,10 @@ test('compactProfile preview/apply: merge rules, stats shape, CONFLICT and snaps
   assert.equal(preview.mode, 'preview');
   assert.equal(preview.hash, sha256(raw));
   const st = preview.stats;
-  assert.deepEqual(st.beforeCounts, { skills: 3, projects: 3, sources: 2, mastered: 2, weaknesses: 3, history: 3 });
-  assert.deepEqual(st.afterCounts, { skills: 2, projects: 2, sources: 1, mastered: 1, weaknesses: 2, history: 2 });
-  assert.deepEqual(st.merged, { skills: 1, projects: 1, sources: 1, mastered: 1, weaknesses: 1, history: 1 });
-  assert.deepEqual(st.archived, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0 });
+  assert.deepEqual(st.beforeCounts, { skills: 3, projects: 3, sources: 2, mastered: 2, weaknesses: 3, history: 3, habits: 0 });
+  assert.deepEqual(st.afterCounts, { skills: 2, projects: 2, sources: 1, mastered: 1, weaknesses: 2, history: 2, habits: 0 });
+  assert.deepEqual(st.merged, { skills: 1, projects: 1, sources: 1, mastered: 1, weaknesses: 1, history: 1, habits: 0 });
+  assert.deepEqual(st.archived, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0, habits: 0 });
   assert.equal(st.beforeBytes, Buffer.byteLength(raw, 'utf8'));
   assert.ok(st.afterBytes > 0 && st.afterBytes < st.beforeBytes);
   assert.deepEqual(st.sample.merged, ['AI 插件', '小雅助手', '猫 Meme 教程', '绿幕', '异步编程']);
@@ -296,10 +298,10 @@ test('compactProfile archives the oldest entries per category, keeps the newest,
   await writeProfileFile(store, serializeProfileMarkdown(profile));
 
   const preview = await store.compactProfile({ mode: 'preview' });
-  assert.deepEqual(preview.stats.beforeCounts, { skills: 4, projects: 2, sources: 2, mastered: 2, weaknesses: 2, history: 3 });
-  assert.deepEqual(preview.stats.afterCounts, { skills: 2, projects: 1, sources: 1, mastered: 1, weaknesses: 1, history: 2 });
-  assert.deepEqual(preview.stats.archived, { skills: 2, projects: 1, sources: 1, mastered: 1, weaknesses: 1, history: 1 });
-  assert.deepEqual(preview.stats.merged, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0 });
+  assert.deepEqual(preview.stats.beforeCounts, { skills: 4, projects: 2, sources: 2, mastered: 2, weaknesses: 2, history: 3, habits: 0 });
+  assert.deepEqual(preview.stats.afterCounts, { skills: 2, projects: 1, sources: 1, mastered: 1, weaknesses: 1, history: 2, habits: 0 });
+  assert.deepEqual(preview.stats.archived, { skills: 2, projects: 1, sources: 1, mastered: 1, weaknesses: 1, history: 1, habits: 0 });
+  assert.deepEqual(preview.stats.merged, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0, habits: 0 });
   assert.deepEqual(preview.stats.sample.archived, ['技能1', '技能2', '项目1', '资料1', '概念1']);
 
   const applied = await store.compactProfile({ mode: 'apply', hash: preview.hash });
@@ -331,7 +333,7 @@ test('compactProfile archives the oldest entries per category, keeps the newest,
   });
   await store.updateProfile({ addWeakness: '薄弱3' });
   const preview2 = await store.compactProfile({ mode: 'preview' });
-  assert.deepEqual(preview2.stats.archived, { skills: 1, projects: 0, sources: 0, mastered: 0, weaknesses: 2, history: 0 });
+  assert.deepEqual(preview2.stats.archived, { skills: 1, projects: 0, sources: 0, mastered: 0, weaknesses: 2, history: 0, habits: 0 });
   assert.equal(preview2.stats.merged.weaknesses, 0);
   await store.compactProfile({ mode: 'apply', hash: preview2.hash });
 
@@ -726,7 +728,7 @@ test('buildState returns the contract shape, profileStats, archiveCounts and cur
   const empty = await store.buildState();
   assert.deepEqual(
     Object.keys(empty).sort(),
-    ['autoCompacted', 'currentLesson', 'frameworks', 'lessonsIndex', 'profile', 'profileDraft', 'profilePath', 'profileStats', 'settings', 'snapshots'].sort()
+    ['autoCompacted', 'currentLesson', 'frameworks', 'lessonsIndex', 'profile', 'profileDraft', 'profilePath', 'profileStats', 'settings', 'snapshots', 'usageStats'].sort()
   );
   assert.equal(empty.currentLesson, null);
   assert.deepEqual(empty.lessonsIndex, []);
@@ -735,9 +737,9 @@ test('buildState returns the contract shape, profileStats, archiveCounts and cur
   assert.equal(empty.profileDraft, null);
   assert.deepEqual(empty.snapshots, []);
   assert.equal(empty.settings.autoCompact, true);
-  assert.deepEqual(empty.profileStats.counts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0 });
+  assert.deepEqual(empty.profileStats.counts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0, habits: 0 });
   assert.equal(empty.profileStats.bytes, 0);
-  assert.deepEqual(empty.profileStats.archiveCounts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0 });
+  assert.deepEqual(empty.profileStats.archiveCounts, { skills: 0, projects: 0, sources: 0, mastered: 0, weaknesses: 0, history: 0, habits: 0 });
   assert.equal(empty.profileStats.lastCompactAt, null);
   assert.equal(empty.profileStats.overThreshold, false);
   assert.equal(empty.profile.weaknesses.length, 0);

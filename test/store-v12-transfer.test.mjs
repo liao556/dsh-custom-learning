@@ -251,10 +251,10 @@ test('profile bundle: export shape, preview summary, merge only fills gaps with 
   assert.ok(!Number.isNaN(Date.parse(bundle.exportedAt)));
   assert.deepEqual(
     Object.keys(bundle.profile).sort(),
-    ['defaultDepth', 'defaultStepMode', 'history', 'mastered', 'projects', 'skills', 'sources', 'weaknesses'].sort()
+    ['defaultDepth', 'defaultStepMode', 'habits', 'history', 'mastered', 'projects', 'skills', 'sources', 'weaknesses'].sort()
   );
   const cur = await store.readProfile();
-  for (const key of ['defaultDepth', 'defaultStepMode', 'skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history']) {
+  for (const key of ['defaultDepth', 'defaultStepMode', 'skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history', 'habits']) {
     assert.deepEqual(bundle.profile[key], cur[key], `bundle.profile.${key}`);
   }
   const settingsBefore = await store.readSettings();
@@ -287,6 +287,7 @@ test('profile bundle: export shape, preview summary, merge only fills gaps with 
     mastered: { add: 0, skip: 1 },
     weaknesses: { add: 0, skip: 1 },
     history: { add: 0, skip: 1 },
+    habits: { add: 0, skip: 0 },
     totalAdd: 0,
     totalSkip: 6,
   });
@@ -545,7 +546,7 @@ test('profile import validation: bad envelopes, 2000-per-category cap, invalid m
   assert.equal(pv.ok, true);
   assert.equal(pv.summary.totalAdd, 0);
   assert.equal(pv.summary.totalSkip, 0);
-  for (const cat of ['skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history']) {
+  for (const cat of ['skills', 'projects', 'sources', 'mastered', 'weaknesses', 'history', 'habits']) {
     assert.deepEqual(pv.summary[cat], { add: 0, skip: 0 });
   }
   // hash of the (missing) profile is the sha256 of the serialized empty profile

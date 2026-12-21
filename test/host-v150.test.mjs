@@ -96,8 +96,8 @@ function makeFrameworkStore() {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('v1.5.0：VERSION 为 1.5.0，共 11 个工具，第 11 个是 custom_learning_framework，预算仍 ≤6200', async (t) => {
-  assert.equal(VERSION, '1.5.0');
+test('v1.5.0 行为不回归：VERSION 升到 1.5.1，共 11 个工具，第 11 个是 custom_learning_framework，预算仍 ≤6200', async (t) => {
+  assert.equal(VERSION, '1.5.1');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   assert.equal(RENDER_BUDGET, 2400);
@@ -112,7 +112,7 @@ test('v1.5.0：VERSION 为 1.5.0，共 11 个工具，第 11 个是 custom_learn
   const source = await fs.readFile(new URL('../lib/index.js', import.meta.url), 'utf8');
   const m = measureToolChars(source);
   const alt = measureRegisterToolChars(source);
-  t.diagnostic(`v1.5.0 tools: name→output=${m.total}, register→output=${alt.total}, framework=${m.tools.find((x) => x.name === FRAMEWORK_TOOL)?.chars}`);
+  t.diagnostic(`v1.5.1 tools: name→output=${m.total}, register→output=${alt.total}, framework=${m.tools.find((x) => x.name === FRAMEWORK_TOOL)?.chars}`);
   assert.equal(m.count, 11);
   assert.equal(alt.count, 11);
   assert.ok(m.render <= RENDER_BUDGET, `render ${m.render} > ${RENDER_BUDGET}`);
