@@ -628,6 +628,6 @@ test('update_profile：replace* 与原有字段原样透传，广播并返回路
   assert.deepEqual(h.sessions, ['sess-7']);
 });
 
-test('VERSION 为 1.4.0', () => {
-  assert.equal(VERSION, '1.4.0');
+test('VERSION 为 1.4.1', () => {
+  assert.equal(VERSION, '1.4.1');
 });

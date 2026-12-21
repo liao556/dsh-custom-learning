@@ -89,10 +89,11 @@ test('SKILL_BODY：画像推断（证据口径、confidence/evidence/basis、只
   );
 });
 
-// v1.4：工作台拆成「代码辅助理解 / 项目验收」两模块，SKILL_BODY 增补了三条新消息 token 与旧 token 兼容说明，
-// 实测约 4859 字；字数上限由 4500 调到 5000（工具定义预算 6200 不变，SKILL_BODY 不计入工具预算）。
-test('SKILL_BODY：v1.4 模块拆分与消息 token 增补后仍精炼（≤5000 字）', () => {
-  assert.ok(SKILL_BODY.length <= 5000, `SKILL_BODY ${SKILL_BODY.length} > 5000`);
+// v1.4：工作台拆成「代码辅助理解 / 项目验收」两模块，SKILL_BODY 增补了三条新消息 token 与旧 token 兼容说明；
+// v1.4.1：新增按需展开说明、短标题、开发者窗口与机制参考（无源码）规则，实测 5410 字；
+// 字数上限由 5000 调到 5600（工具定义预算 6200 不变，SKILL_BODY 不计入工具预算）。
+test('SKILL_BODY：v1.4 模块拆分 + v1.4.1 规则增补后仍精炼（≤5600 字）', () => {
+  assert.ok(SKILL_BODY.length <= 5600, `SKILL_BODY ${SKILL_BODY.length} > 5600`);
   assert.ok(SKILL_BODY.length > 2089, '应包含 v1.2 新增两节');
 });
 
@@ -146,6 +147,8 @@ test('SKILL_BODY：预算（lean/standard/deep 与 content/summary 规则）', (
       'sections≤6', 'storySteps≤3', 'principlesTable 与 decisions 不能同时非空', 'glossary≤5',
       'sections≤10', 'glossary≤10',
       '默认生成完整 content', '只有用户明确要求', '按需展开/省 token 版', 'id、title、summary', '≤60 字',
+      '不写 content', '开场与主线图解照常写', '展开这块', 'custom_learning_update_section 补正文',
+      'sections 的 title 用 ≤14 字短句', '过长会在章节条上很挤',
       '分支默认 ≤5 块', '不带 principlesTable/decisions/glossary 三张附加表',
     ],
     '预算'
@@ -167,6 +170,7 @@ test('SKILL_BODY：保留核心铁律（pitch 零术语、80–160、禁复合�
       '## 七条核心铁律',
       '先当客户，再当学生',
       'pitch（客户推介页）',
+      '以前槽点 → 它能帮你干什么 → 3 个直观好处',
       '零文件名、零术语、零类比',
       '禁用“内行自嗨式复合类比”',
       '不超过 15 字',
@@ -189,6 +193,63 @@ test('SKILL_BODY：保留核心铁律（pitch 零术语、80–160、禁复合�
   );
   // pitch 与“零术语”在同一句内，避免被压缩成分散约定
   assert.match(SKILL_BODY, /pitch[^\n]*零术语/);
+  // v1.4.1：推介页前缀由「以前有多烦」改为「以前槽点」，旧词不再出现
+  assert.ok(!SKILL_BODY.includes('以前有多烦'), 'SKILL_BODY 不应再出现「以前有多烦」');
+});
+
+test('SKILL_BODY：v1.4.1 按需展开只给 id/title/summary、不写 content，点「展开这块」后再补正文', () => {
+  assertIncludesAll(
+    sectionOf('预算'),
+    [
+      '只给 sections 的 id、title、summary（≤60 字、不写 content',
+      '开场与主线图解照常写',
+      '用户点「展开这块」后再用 custom_learning_update_section 补正文',
+      'sections 的 title 用 ≤14 字短句',
+    ],
+    '按需展开'
+  );
+  assertIncludesAll(
+    sectionOf('开课深度'),
+    ['【开始课程】', '按需展开就只给 sections 的 id/title/summary', '≤6 块、不写 content'],
+    '开课深度·按需展开'
+  );
+});
+
+test('SKILL_BODY：v1.4.1 工作台开发者窗口判断（上下文优先，记不清/近期改动才定点核对）', () => {
+  assertIncludesAll(
+    sectionOf('工作台'),
+    [
+      '生成前先确认真实代码是否可读（开发者窗口判断）',
+      '若当前对话就是写/改这份代码的窗口、实现细节还在上下文里',
+      '直接用上下文写工作台，不必重新通读',
+      '只对记不清或近期改动的点做定点核对',
+      '不是本窗口写的或上下文已压缩/过时，才读关键文件/接口/测试',
+      '不编造数据量（不知道写「待确认」）',
+    ],
+    '开发者窗口'
+  );
+});
+
+test('SKILL_BODY：v1.4.1 无源码走「机制参考」（basis=reference），不编造、不谎称跑过测试', () => {
+  assertIncludesAll(
+    sectionOf('工作台'),
+    [
+      '没有真实源码/接口/测试时仍可做「机制参考（非源码还原）」',
+      "workbench.basis='reference'",
+      '并在 title 或 question 明示「机制参考（非源码还原）」',
+      'objects 不填 files、不编造文件路径/接口/调用',
+      '量级/参数未知写「待确认」',
+      '只引用真实来源（视频/文档/用户描述）',
+      "basis='code'",
+      '无源码时项目验收只按资料能证明的给 verdict（证据不足 unverified）',
+      'testIdea 写人工验证/确认方法，不谎称跑过测试',
+      '完全没有材料 → 先不生成，回来向用户要资料',
+      '没有源码/测试环境时说明无法运行，只给人工验证步骤',
+    ],
+    '机制参考'
+  );
+  // 有源码时的默认 code 路径仍然保留（不能只剩 reference）
+  assertIncludesAll(sectionOf('工作台'), ['有可读源码时', "basis='code'", '（默认）'], '有源码默认 code');
 });
 
 test('SKILL_BODY：覆盖全部 10 个工具名（新增工具不缺席）', () => {

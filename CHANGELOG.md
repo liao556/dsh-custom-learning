@@ -1,5 +1,21 @@
 # 变更记录
 
+## v1.4.1（2026-12-21）
+
+按用户测试反馈（DOC：7 条）修复：
+
+1. 推介页前缀「以前有多烦：」→「以前槽点：」（client 渲染器 + skill 铁律第 2 条）。
+2. 「按需展开版（省 token）」在开课空态表单和开课深度弹层都加了说明 hint：只先写好开场和主线图解；后面的模块只列标题 + 一句话提纲、不写正文，点「展开这块」再让 AI 补全文；`buildStartMessage`/`buildPromptStartMessage` 的指令与 skill `## 预算` 同步说清（不写 content）。
+3. **测试按钮只留在项目验收**：`renderWbFlow` / `renderWbData` 的「🧪 补测试」去掉（risk 红条保留）；项目验收的 `wb-risks` 增加发现列表 `[data-cl="wb-findings-list"]`（每条 finding：tag + title + desc + `[data-wb-test="<finding.key>"]` 补测试按钮）+ 保留「全部补测试」；验收行按钮保留；代码辅助理解 root 内没有任何 `data-wb-test`。
+4. 知识地图整理：新增 `data-cl="pf-thresholds"` 阈值说明（默认 技能 30 / 项目 30 / 资料 40 / 已掌握 60 / 薄弱点 20 / 历史 50 / 画像 8000 字节=8KB；任一超过即触发；每 24 小时最多自动整理一次）；新增原生 `<details data-cl="pf-thresholds-editor">`（默认收起）的「调整阈值」：7 个数字输入 + `btn-save-thresholds` 保存 + `btn-reset-thresholds` 恢复默认，走 `POST /settings {compactThresholds}`，非法（<1/非整数）toast 拒绝；生效值与 `DEFAULT_THRESHOLDS` 合并显示。**不做**“AI 每次帮你筛需要的画像”——画像 ≤8KB 且主课只读一次，省得少、丢上下文更亏。
+5. skill 开发者窗口规则：本窗口刚写/改的代码且上下文有细节 → 直接写工作台、不重新通读，只对记不清/改动点定点核对；否则才读关键文件/接口/测试（代码辅助理解、项目验收同理）。
+6. 无代码项目：新增可选字段 `workbench.basis`（`code` 默认 / `reference`）；store `normalizeWorkbench` 归一化、缺失时按 title/question 含「机制参考」「非源码」推断、`saveWorkbench` 合并时显式覆盖/保留旧值/再推断、markdown 加「机制参考（非源码还原）」；host `WORKBENCH` schema 加 basis（enum）；skill 规则：reference 时不挂 files、不编造路径/接口/调用、未知量写「待确认」、只引用真实来源、验收只按资料能证明的判定、完全没材料先不生成；客户端 `wbBasisOf()` + 两模块顶部 `[data-cl="wb-basis-badge"]` 徽标 + 空态文案。
+7. `.stage-pill` 去掉 `max-width:150px / ellipsis / nowrap`，完整显示、过长换行、加 `title`；skill 建议 sections.title ≤14 字短句。
+
+- VERSION 1.4.0 → 1.4.1；工具仍 10 个、4748 字符（预算 6200）。
+- 测试：单测 **215/215**（+14：store-v141 6、host-v141 5、其它）；v16 冒烟 **216/216**（真实 host+store+Edge harness，含阈值保存/恢复默认、basis 徽标、补测试位置、pill 不截断、原 v15 全部回归）；兼容 32/32 ×2；同窗口性能 A/B PASS（buildState −0.4%，7 项 within-noise）。
+- 回退：tag `v1.4.0` / `releases/v1.4.0/` / `versions/plugin-1.4.0`（仅新增可选 basis 字段，v1.4.0 可直接读）。
+
 ## v1.4.0（2026-12-21）
 
 按用户反馈：项目验收从工作台里独立出来、可选测试；加启动按钮；新对话回到起始页；AI 完成后明显提示。

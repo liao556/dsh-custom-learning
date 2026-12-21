@@ -53,8 +53,8 @@ function assertIncludesAll(text, phrases, label) {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('VERSION 升到 1.4.0，第 10 个工具是 custom_learning_workbench', () => {
-  assert.equal(VERSION, '1.4.0');
+test('VERSION 升到 1.4.1，第 10 个工具是 custom_learning_workbench', () => {
+  assert.equal(VERSION, '1.4.1');
   assert.equal(EXPECTED_TOOLS, 10);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
@@ -95,8 +95,11 @@ test('custom_learning_workbench 参数：lessonId + workbench（必填）', () =
   const wb = p.properties.workbench;
   assert.equal(wb.type, 'object');
   assert.deepEqual(wb.required, ['title', 'views']);
-  assert.deepEqual(Object.keys(wb.properties), ['title', 'question', 'focus', 'objects', 'views']);
+  assert.deepEqual(Object.keys(wb.properties), ['title', 'question', 'focus', 'basis', 'objects', 'views']);
   for (const key of ['title', 'question', 'focus']) assert.equal(wb.properties[key].type, 'string');
+  assert.equal(wb.properties.basis.type, 'string');
+  assert.deepEqual(wb.properties.basis.enum, ['code', 'reference']);
+  assert.ok(!wb.required.includes('basis'), 'basis 应为可选字段（默认 code）');
   assert.equal(wb.properties.objects.type, 'array');
   assert.equal(wb.properties.views.type, 'array');
 });
@@ -262,7 +265,8 @@ test('SKILL_BODY：工作台触发、生成规则与上限', () => {
     sectionOf('工作台'),
     [
       '用工作台', '评审视角', '看实现有没有问题', '实现对不对', '结果对过程对不对',
-      '先读真实代码', '不编造数据量', '待确认',
+      '生成前先确认真实代码是否可读', '开发者窗口', '直接用上下文写工作台', '不必重新通读', '定点核对',
+      '才读关键文件/接口/测试', '不编造数据量', '待确认',
       'objects', 'ui/api/service/function/file/table/store/external', '真实路径',
       '每个 view 只回答一个 review 问题',
       'reads/writes/risk', 'scope/scale',

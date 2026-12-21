@@ -100,7 +100,7 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .circled-banner { padding: 9px 12px; margin-bottom: 12px; border-radius: 10px; background: var(--blue-soft); border-left: 3px solid var(--blue); font-size: 12px; }
 
 .cl-dsh-root .stage-strip { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
-.cl-dsh-root .stage-pill { border: 1px solid var(--bd-2); background: var(--bg-2); color: var(--fg-3); font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-dsh-root .stage-pill { border: 1px solid var(--bd-2); background: var(--bg-2); color: var(--fg-3); font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; white-space: normal; max-width: 100%; overflow-wrap: anywhere; line-height: 1.4; text-align: left; }
 .cl-dsh-root .stage-pill.done { background: var(--ok-bg); border-color: rgba(34, 197, 94, 0.35); color: var(--ok-fg); }
 .cl-dsh-root .stage-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .cl-dsh-root .stage-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 2px 2px; }
@@ -320,6 +320,15 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .profile-stats { margin-bottom: 8px; padding: 7px 9px; border-radius: 8px; background: var(--bg-1); border: 1px solid var(--bd-2); font-size: 11.5px; line-height: 1.6; color: var(--fg-2); user-select: text; }
 .cl-dsh-root .pf-toggle { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12px; color: var(--fg-2); cursor: pointer; user-select: none; }
 .cl-dsh-root .pf-toggle input { accent-color: var(--accent); }
+.cl-dsh-root .pf-thresholds { font-size: 11.5px; color: var(--fg-2); line-height: 1.7; margin: 0 0 8px; user-select: text; }
+.cl-dsh-root .pf-thresholds-editor { margin: 0 0 8px; border: 1px solid var(--bd-2); border-radius: 9px; background: var(--bg-1); padding: 6px 9px; }
+.cl-dsh-root .pf-thresholds-editor > summary { cursor: pointer; font-size: 11.5px; font-weight: 600; color: var(--fg-2); line-height: 1.6; user-select: none; }
+.cl-dsh-root .pf-thresholds-editor[open] > summary { margin-bottom: 7px; }
+.cl-dsh-root .pf-th-editor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+.cl-dsh-root .pf-th-field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--fg-2); }
+.cl-dsh-root .pf-th-field .input { width: 100%; padding: 4px 8px; font-size: 12px; }
+.cl-dsh-root .pf-th-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cl-dsh-root .pf-th-hint { font-size: 10.5px; color: var(--fg-3); line-height: 1.6; margin-top: 6px; word-break: break-word; }
 .cl-dsh-root .pf-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
 .cl-dsh-root .preview-box { margin-top: 10px; padding: 10px 11px; border-radius: 10px; background: var(--bg-1); border: 1px solid var(--bd-1); }
 .cl-dsh-root .preview-title { margin-bottom: 6px; font-size: 12.5px; font-weight: 700; }
@@ -351,6 +360,7 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .start-depth-btn.active { border-color: var(--accent); background: var(--accent-soft); color: #14b8a6; }
 .cl-dsh-root .start-skeleton { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-2); cursor: pointer; user-select: none; }
 .cl-dsh-root .start-skeleton input { accent-color: var(--accent); }
+.cl-dsh-root .start-skeleton-hint { font-size: 11.5px; color: var(--fg-2); line-height: 1.6; margin-top: 4px; }
 
 .cl-dsh-root .side-panel { margin: 8px 14px 0; padding: 10px 12px; border: 1px solid var(--bd-1); border-radius: 12px; background: var(--bg-2); flex-shrink: 0; }
 .cl-dsh-root .panel-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; font-size: 12px; }
@@ -449,6 +459,7 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .wb-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 3px; }
 .cl-dsh-root .wb-brand { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--bg-1); color: #14b8a6; white-space: nowrap; }
 .cl-dsh-root .wb-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; word-break: break-word; }
+.cl-dsh-root .wb-basis-badge { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--blue-soft); color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.42); line-height: 1.65; white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
 .cl-dsh-root .wb-question { margin: 4px 0 0; font-size: 12.5px; color: var(--fg-2); line-height: 1.65; word-break: break-word; user-select: text; }
 .cl-dsh-root .wb-meta { margin-top: 6px; font-size: 11px; color: var(--fg-3); line-height: 1.6; }
 .cl-dsh-root .wb-meta-focus { color: var(--fg-2); font-weight: 600; }
@@ -483,6 +494,14 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .wb-risks.has-risks .wb-risks-title { color: var(--warn-fg); }
 .cl-dsh-root .wb-risks-hint { font-size: 10.5px; color: var(--fg-3); }
 .cl-dsh-root .wb-test-all { flex-shrink: 0; }
+.cl-dsh-root .wb-findings-list { display: flex; flex-direction: column; gap: 6px; margin: -2px 0 10px; }
+.cl-dsh-root .wb-finding-item { display: flex; align-items: flex-start; gap: 7px; padding: 7px 9px; border: 1px solid var(--bd-2); border-radius: 9px; background: var(--bg-2); }
+.cl-dsh-root .wb-finding-tag { flex-shrink: 0; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--bg-3); color: var(--fg-2); line-height: 1.7; white-space: nowrap; }
+.cl-dsh-root .wb-finding-body { min-width: 0; flex: 1; }
+.cl-dsh-root .wb-finding-head { display: flex; flex-wrap: wrap; gap: 4px; }
+.cl-dsh-root .wb-finding-title { font-size: 12px; font-weight: 700; line-height: 1.5; word-break: break-word; }
+.cl-dsh-root .wb-finding-desc { font-size: 11.5px; color: var(--fg-2); line-height: 1.6; margin-top: 2px; word-break: break-word; user-select: text; }
+.cl-dsh-root .wb-empty + .wb-findings-list { margin-top: 10px; }
 
 .cl-dsh-root .wb-view-body { min-width: 0; }
 .cl-dsh-root .wb-empty-view { padding: 18px 10px; text-align: center; border: 1px dashed var(--bd-1); border-radius: 10px; }
@@ -695,6 +714,20 @@ window.__ModuleLoader__.load({
       return '<button type="button" class="wb-mini-chip" data-wb-object="' + esc(oid) + '" title="' + esc('聚焦对象：' + wbObjLabel(map, oid)) + '">' + esc(wbObjLabel(map, oid)) + '</button>';
     }
 
+    // v1.4.1：无代码项目的「机制参考」判定（老数据没有 basis 时按 title/question 推断）。
+    function wbBasisOf(wb) {
+      const w = wb && typeof wb === 'object' && !Array.isArray(wb) ? wb : {};
+      if (w.basis === 'reference') return 'reference';
+      const text = String(w.title || '') + '\n' + String(w.question || '');
+      if (text.indexOf('机制参考') >= 0 || text.indexOf('非源码') >= 0) return 'reference';
+      return 'code';
+    }
+    const WB_BASIS_BADGE_TITLE = '没有真实源码：按视频/文档做的机制参考，不编造代码路径与量级';
+    function wbBasisBadgeHtml(wb) {
+      if (wbBasisOf(wb) !== 'reference') return '';
+      return '<span data-cl="wb-basis-badge" class="wb-basis-badge" title="' + esc(WB_BASIS_BADGE_TITLE) + '">机制参考 · 非源码还原</span>';
+    }
+
     // 汇总全部视图里的发现：flow.steps[].risk、data.entities[].ops[].risk、review.rows[verdict !== 'ok']。
     function collectWorkbenchFindings(wb) {
       const out = [];
@@ -780,8 +813,9 @@ window.__ModuleLoader__.load({
       const hasLesson = !!(lesson && lesson.lessonId);
       return '<div class="wb-empty">'
         + '<div class="wb-empty-icon">🧭</div>'
+        + wbBasisBadgeHtml(lesson && lesson.workbench)
         + '<h2>代码辅助理解</h2>'
-        + '<p class="wb-empty-desc">把同一份代码从流程 / 数据 / 依赖三个视角摊开；和「项目验收」是两个独立模块，不看验收也能用。</p>'
+        + '<p class="wb-empty-desc">把同一份代码从流程 / 数据 / 依赖三个视角摊开；和「项目验收」是两个独立模块，不看验收也能用。没有源码也可以：会按视频/资料做「机制参考」，不编造代码路径和量级。</p>'
         + (hasLesson
           ? '<div class="wb-empty-lesson">当前课程：' + esc(lesson.title || lesson.lessonId || '未命名课程') + '</div>'
           : '<div class="wb-empty-lesson">还没有打开课程 — 先在左侧让 AI 用「定制化学习」拆解一个项目。</div>')
@@ -791,15 +825,19 @@ window.__ModuleLoader__.load({
 
     function renderWbAcceptEmptyState(lesson) {
       const hasLesson = !!(lesson && lesson.lessonId);
+      const findings = collectWorkbenchFindings(lesson && lesson.workbench);
       return '<div class="wb-empty">'
         + '<div class="wb-empty-icon">✅</div>'
+        + wbBasisBadgeHtml(lesson && lesson.workbench)
         + '<h2>项目验收</h2>'
-        + '<p class="wb-empty-desc">独立模块，按需使用：结果等价看测试/现象，过程等价看实现方式。不点「补测试」就不会动项目测试。</p>'
+        + '<p class="wb-empty-desc">独立模块，按需使用：结果等价看测试/现象，过程等价看实现方式。不点「补测试」就不会动项目测试。没有源码时只按已有资料给判断。</p>'
         + (hasLesson
           ? '<div class="wb-empty-lesson">当前课程：' + esc(lesson.title || lesson.lessonId || '未命名课程') + '</div>'
           : '<div class="wb-empty-lesson">还没有打开课程 — 先在左侧让 AI 用「定制化学习」拆解一个项目。</div>')
         + '<div class="wb-empty-actions"><button data-cl="wb-generate-accept" class="btn btn-primary" type="button">✅ 让 AI 生成项目验收</button></div>'
-        + '</div>';
+        + '</div>'
+        // v1.4.1：没有 review 视图时，流程/数据 risk 仍要在项目验收里能逐条/全部补测试。
+        + (findings.length ? wbRisksHtml(findings) : '');
     }
 
     function renderWbObjectDetail(objects, map, focus) {
@@ -865,7 +903,7 @@ window.__ModuleLoader__.load({
               + '</div>'
             : '')
           + (risk
-            ? '<div class="wb-risk-line"><span class="wb-risk-text">⚠️ ' + esc(risk) + '</span><button type="button" class="wb-test-btn" data-wb-test="' + esc('flow|' + vid + '|' + sid) + '" title="让 AI 把这条风险补成自动化测试/验证">🧪 补测试</button></div>'
+            ? '<div class="wb-risk-line"><span class="wb-risk-text">⚠️ ' + esc(risk) + '</span></div>'
             : '')
           + '</div>';
       }).join('') + '</div>';
@@ -901,7 +939,6 @@ window.__ModuleLoader__.load({
               + '<span class="wb-op-where">' + esc(op.where || '（未写 where）') + '</span>'
               + (op.scope ? '<span class="wb-kv"><em>scope</em>' + esc(op.scope) + '</span>' : '')
               + (op.scale ? '<span class="wb-kv"><em>scale</em>' + esc(op.scale) + '</span>' : '')
-              + (risk ? '<button type="button" class="wb-test-btn wb-test-btn-right" data-wb-test="' + esc('data|' + vid + '|' + eid + '|' + oi) + '" title="让 AI 把这条风险补成自动化测试/验证">🧪 补测试</button>' : '')
               + '</div>'
               + (risk ? '<div class="wb-risk-line"><span class="wb-risk-text">⚠️ ' + esc(risk) + '</span></div>' : '')
               + '</div>';
@@ -1036,13 +1073,33 @@ window.__ModuleLoader__.load({
     }
 
     // 发现汇总：只在项目验收模块渲染（代码辅助理解不放 wb-risks）；findings 仍是 collectWorkbenchFindings(wb) 全量。
+    // v1.4.1：每条发现带自己的「🧪 补测试」（data-wb-test="<finding.key>"），代码辅助理解里不再出现测试按钮。
     function wbRisksHtml(findings) {
       const list = Array.isArray(findings) ? findings : [];
-      return '<div data-cl="wb-risks" class="wb-risks' + (list.length ? ' has-risks' : '') + '">'
+      let html = '<div data-cl="wb-risks" class="wb-risks' + (list.length ? ' has-risks' : '') + '">'
         + '<div class="wb-risks-main"><span class="wb-risks-title">' + (list.length ? '⚠️ 发现 ' + list.length + ' 条' : '暂未标出风险') + '</span>'
         + (list.length ? '<span class="wb-risks-hint">来自流程 risk、数据 risk 与验收非 ok 项</span>' : '<span class="wb-risks-hint">验收为 ok 需结果与过程都有依据</span>') + '</div>'
         + (list.length ? '<button type="button" data-cl="wb-test-all" class="btn btn-accent btn-sm wb-test-all">🧪 让 AI 补测试/验证</button>' : '')
         + '</div>';
+      if (list.length) {
+        html += '<div data-cl="wb-findings-list" class="wb-findings-list">'
+          + list.map((f) => {
+            const item = f && typeof f === 'object' ? f : {};
+            const key = String(item.key == null ? '' : item.key);
+            const title = String(item.title || '未命名发现');
+            const desc = String(item.desc || '');
+            return '<div class="wb-finding-item" data-finding-key="' + esc(key) + '">'
+              + '<span class="wb-finding-tag">' + esc(item.tag || '发现') + '</span>'
+              + '<div class="wb-finding-body">'
+              + '<div class="wb-finding-head"><strong class="wb-finding-title">' + esc(title) + '</strong></div>'
+              + (desc ? '<div class="wb-finding-desc">' + esc(desc) + '</div>' : '')
+              + '</div>'
+              + '<button type="button" class="wb-test-btn" data-wb-test="' + esc(key) + '" title="' + esc('让 AI 把「' + title + '」这条发现补成自动化测试/验证') + '">🧪 补测试</button>'
+              + '</div>';
+          }).join('')
+          + '</div>';
+      }
+      return html;
     }
 
     // v1.4：代码辅助理解（flow / data / deps 三视角 + 共享业务对象；不渲染验收汇总与补测试总按钮）。
@@ -1062,7 +1119,7 @@ window.__ModuleLoader__.load({
       const countOf = (k) => Number(kindCounts[k]) || 0;
       let html = '<div class="wb-head">'
         + '<div class="wb-head-main">'
-        + '<div class="wb-title-row"><span class="wb-brand">🧭 代码辅助理解</span><h2 data-cl="wb-title" class="wb-title">' + esc(wb.title || '代码辅助理解') + '</h2></div>'
+        + '<div class="wb-title-row"><span class="wb-brand">🧭 代码辅助理解</span><h2 data-cl="wb-title" class="wb-title">' + esc(wb.title || '代码辅助理解') + '</h2>' + wbBasisBadgeHtml(wb) + '</div>'
         + '<p data-cl="wb-question" class="wb-question' + (question ? '' : ' hidden') + '">' + esc(question) + '</p>'
         + '<div class="wb-meta">流程 ' + countOf('flow') + ' / 数据 ' + countOf('data') + ' / 依赖 ' + countOf('deps') + ' · ' + objects.length + ' 个业务对象 · <span class="wb-meta-focus">当前聚焦：' + esc(focus ? wbObjLabel(map, focus) : '未选择') + '</span></div>'
         + '</div>'
@@ -1125,7 +1182,7 @@ window.__ModuleLoader__.load({
       const acceptQuestion = viewQuestion || question;
       let html = '<div class="wb-head wb-accept-head">'
         + '<div class="wb-head-main">'
-        + '<div class="wb-title-row"><span class="wb-brand">✅ 项目验收</span><h2 data-cl="wb-accept-title" class="wb-title">项目验收</h2></div>'
+        + '<div class="wb-title-row"><span class="wb-brand">✅ 项目验收</span><h2 data-cl="wb-accept-title" class="wb-title">项目验收</h2>' + wbBasisBadgeHtml(wb) + '</div>'
         + '</div>'
         + '<button type="button" data-cl="wb-refresh-accept" class="btn btn-secondary btn-sm wb-refresh">🔄 让 AI 更新项目验收</button>'
         + '</div>';
@@ -1358,6 +1415,17 @@ window.__ModuleLoader__.load({
     }
     const AI_COMPACT_MESSAGE = '【画像精简】请读取当前知识地图，把重复/冗余的条目合并、压缩表述（不得删事实、不得改来源），再调用 custom_learning_propose_profile 生成草稿；不要直接修改档案，等我在右侧「知识地图」确认。';
     const INFER_PROFILE_MESSAGE = '【画像推断】只把我本人在对话里发出的内容当作能力证据：我粘贴/转发的文档、代码、课件、别人的话，以及你的回答、工具结果都不算。推断技能/已掌握/待补/项目；每条给 confidence(low/medium/high)、evidence（我的原话 ≤60 字）、basis(self/pasted/ai)。只调用 custom_learning_propose_profile 生成草稿，不要调用 update_profile，等我在右侧「知识地图」确认。';
+    // v1.4.1：知识地图整理触发阈值（与 store lib/profile.js DEFAULT_THRESHOLDS 保持一致）。
+    const DEFAULT_THRESHOLDS = { skills: 30, projects: 30, sources: 40, mastered: 60, weaknesses: 20, history: 50, profileBytes: 8000 };
+    const PF_THRESHOLD_FIELDS = [
+      { key: 'skills', label: '技能' },
+      { key: 'projects', label: '项目' },
+      { key: 'sources', label: '资料' },
+      { key: 'mastered', label: '已掌握' },
+      { key: 'weaknesses', label: '薄弱点' },
+      { key: 'history', label: '历史' },
+      { key: 'profileBytes', label: '画像上限（字节）' },
+    ];
     // 画像草稿分类：norm 与 store 的合并键保持同一套 normalize 规则。
     const DRAFT_CATS = [
       {
@@ -1449,6 +1517,7 @@ window.__ModuleLoader__.load({
         '            <button type="button" class="start-depth-btn" data-start-depth="L4" title="L4 源码/细节精读版">L4 精读</button>' +
         '          </div></div>' +
         '          <label class="start-skeleton"><input type="checkbox" data-cl="start-skeleton" /> 按需展开版（省 token）</label>' +
+        '          <div class="start-skeleton-hint">只先写好开场和主线图解；后面的模块只列标题 + 一句话提纲、不写正文，点「展开这块」再让 AI 补全文。</div>' +
         '        </div>' +
         '        <div class="empty-actions">' +
         '          <button data-cl="btn-start" class="btn btn-primary" type="button">🚀 开始拆解当前项目</button>' +
@@ -1480,6 +1549,20 @@ window.__ModuleLoader__.load({
         '        <div class="card-header"><h3>🧠 知识地图整理</h3><span class="section-badge">先预览 · 再应用</span></div>' +
         '        <div data-cl="profile-stats" class="profile-stats"></div>' +
         '        <label class="pf-toggle"><input type="checkbox" data-cl="pf-auto-compact" /> 超过阈值自动整理（每 24 小时最多自动一次）</label>' +
+        '        <div data-cl="pf-thresholds" class="pf-thresholds"></div>' +
+        '        <details data-cl="pf-thresholds-editor" class="pf-thresholds-editor"><summary>调整阈值</summary>' +
+        '          <div class="pf-th-editor-grid">' +
+        '            <label class="pf-th-field"><span>技能</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-skills" value="30" /></label>' +
+        '            <label class="pf-th-field"><span>项目</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-projects" value="30" /></label>' +
+        '            <label class="pf-th-field"><span>资料</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-sources" value="40" /></label>' +
+        '            <label class="pf-th-field"><span>已掌握</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-mastered" value="60" /></label>' +
+        '            <label class="pf-th-field"><span>薄弱点</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-weaknesses" value="20" /></label>' +
+        '            <label class="pf-th-field"><span>历史</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-history" value="50" /></label>' +
+        '            <label class="pf-th-field"><span>画像上限（字节）</span><input class="input" type="number" min="1" step="1" data-cl="pf-th-profileBytes" value="8000" /></label>' +
+        '          </div>' +
+        '          <div class="pf-th-actions"><button data-cl="btn-save-thresholds" class="btn btn-primary btn-sm" type="button">保存阈值</button><button data-cl="btn-reset-thresholds" class="btn btn-ghost btn-sm" type="button">恢复默认</button></div>' +
+        '          <div class="pf-th-hint">任一计数超过对应值、或画像字节数超过画像上限时触发；至少为 1 的整数；默认 30/30/40/60/20/50/8000。</div>' +
+        '        </details>' +
         '        <div class="pf-toolbar">' +
         '          <button data-cl="btn-compact" class="btn btn-secondary btn-sm" type="button">🧹 整理画像预览</button>' +
         '          <button data-cl="btn-ai-compact" class="btn btn-accent btn-sm" type="button">🤖 让 AI 精简草稿</button>' +
@@ -2521,7 +2604,7 @@ window.__ModuleLoader__.load({
             build: () => {
               const tiles = (pt.highlights || []).map((x) => '<div class="pitch-tile"><span class="pitch-tile-icon">' + esc(x.icon || '✨') + '</span><div><div class="pitch-tile-title">' + esc(x.title) + '</div><div class="pitch-tile-desc">' + esc(x.desc) + '</div></div></div>').join('');
               return '<article class="card card-pitch" data-section-id="pitch" data-section-title="先看能干嘛"><span class="pitch-badge">先当 30 秒客户 · 零术语看懂</span>'
-                + (pt.painPoint ? '<p class="pitch-pain"><strong>以前有多烦：</strong>' + esc(pt.painPoint) + '</p>' : '')
+                + (pt.painPoint ? '<p class="pitch-pain"><strong>以前槽点：</strong>' + esc(pt.painPoint) + '</p>' : '')
                 + (pt.whatItDoes ? '<p class="pitch-main">' + esc(pt.whatItDoes) + '</p>' : '')
                 + (tiles ? '<div class="pitch-grid">' + tiles + '</div>' : '')
                 + renderTermChips('pitch')
@@ -2555,7 +2638,7 @@ window.__ModuleLoader__.load({
           const stitle = (sec && sec.title) || '模块 ' + (idx + 1);
           defs.push({
             id: sid,
-            label: stitle.slice(0, 7),
+            label: stitle,
             build: () => buildSectionCard(lesson, sec || {}, sid, stitle),
           });
         });
@@ -2634,7 +2717,7 @@ window.__ModuleLoader__.load({
         const depth = currentStartDepth();
         const skel = !!(st.startOpts && st.startOpts.skeleton);
         return '用定制化学习拆解当前项目，先用 30 秒客户视角说清能干嘛，再调用 custom_learning_render 逐块推到右侧阅读器；本次 depth=' + depth + '（仅本次）。'
-          + (skel ? ' 本次用按需展开版：sections 只给 id/title/summary（≤6 块），我点到哪块再展开。' : '');
+          + (skel ? ' 本次用按需展开版：先写好开场和主线图解；后面的 sections 只给 id/title/summary（≤60 字）、不写 content（≤6 块），我点到哪块再展开。' : '');
       }
 
       // ---------- 版本历史 / 深度切换 ----------
@@ -3244,7 +3327,7 @@ window.__ModuleLoader__.load({
           if (idx < 0) idx = 0;
           if (idx >= total) idx = total - 1;
           st.activeStage[lesson.lessonId] = idx;
-          const strip = '<div class="stage-strip">' + defs.map((c, i) => '<button type="button" class="stage-pill ' + (i === idx ? 'active' : i < idx ? 'done' : '') + '" data-stage-jump="' + i + '">' + (i < idx ? '✓ ' : (i + 1) + '. ') + esc(c.label) + '</button>').join('') + '</div>';
+          const strip = '<div class="stage-strip">' + defs.map((c, i) => '<button type="button" class="stage-pill ' + (i === idx ? 'active' : i < idx ? 'done' : '') + '" data-stage-jump="' + i + '" title="' + esc(c.label) + '" aria-label="' + esc(c.label) + '">' + (i < idx ? '✓ ' : (i + 1) + '. ') + esc(c.label) + '</button>').join('') + '</div>';
           const footer = defs[idx].id === 'pitch'
             ? '<div class="stage-footer"><span class="stage-indicator">第 1 / ' + total + ' 块 · 客户视角</span><button type="button" class="btn btn-ghost btn-sm" data-stage-act="expand-all">全部展开浏览</button></div>'
             : '<div class="stage-footer"><button type="button" class="btn btn-secondary btn-sm" data-stage-act="prev"' + (idx <= 0 ? ' disabled' : '') + '>◀ 上一块</button><span class="stage-indicator">第 ' + (idx + 1) + ' / ' + total + ' 块</span>' + (idx < total - 1 ? '<button type="button" class="btn btn-primary btn-sm" data-stage-act="next">看懂了，下一块 ▶</button>' : '<button type="button" class="btn btn-accent btn-sm" data-stage-act="export-finish">🎉 看完了 · 导出笔记</button>') + '</div>';
@@ -3478,9 +3561,58 @@ window.__ModuleLoader__.load({
           + '<div class="preview-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="draft-apply">应用草稿</button><button type="button" class="btn btn-ghost btn-sm" data-cl="draft-discard">放弃</button></div>';
         box.classList.remove('hidden');
       }
+      // v1.4.1：知识地图整理触发阈值显示 / 编辑（与 store /settings 的 compactThresholds 同构）。
+      function pfEffectiveThresholds() {
+        const out = Object.assign({}, DEFAULT_THRESHOLDS);
+        const s = st.profileMeta && st.profileMeta.settings;
+        const ct = s && s.compactThresholds;
+        if (ct && typeof ct === 'object' && !Array.isArray(ct)) {
+          PF_THRESHOLD_FIELDS.forEach((f) => {
+            const v = ct[f.key];
+            if (typeof v === 'number' && isFinite(v) && v >= 1 && Math.floor(v) === v) out[f.key] = v;
+          });
+        }
+        return out;
+      }
+      function pfThresholdsBytesText(bytes) {
+        const b = Number(bytes);
+        if (!isFinite(b) || b <= 0) return '8 KB';
+        if (b === DEFAULT_THRESHOLDS.profileBytes) return '8 KB';
+        const kb = Math.round((b / 1024) * 10) / 10;
+        if (Math.abs(kb - Math.round(kb)) < 0.05) return String(Math.round(kb)) + ' KB';
+        return '约 ' + kb.toFixed(1) + ' KB';
+      }
+      function pfThresholdsText(t) {
+        const th = t || pfEffectiveThresholds();
+        return '触发阈值（任一项超过即整理）：技能 ' + th.skills + ' · 项目 ' + th.projects + ' · 资料 ' + th.sources + ' · 已掌握 ' + th.mastered + ' · 薄弱点 ' + th.weaknesses + ' · 历史 ' + th.history + ' · 画像 ' + pfThresholdsBytesText(th.profileBytes) + '；每 24 小时最多自动整理一次';
+      }
+      function pfReadThresholdInputs() {
+        const vals = {};
+        let ok = true;
+        PF_THRESHOLD_FIELDS.forEach((f) => {
+          const inp = q('pf-th-' + f.key);
+          const raw = inp ? String(inp.value == null ? '' : inp.value).trim() : '';
+          const n = raw === '' ? NaN : Number(raw);
+          if (!isFinite(n) || Math.floor(n) !== n || n < 1) ok = false;
+          else vals[f.key] = n;
+        });
+        return ok ? vals : null;
+      }
+      function pfSyncThresholdInputs(t) {
+        PF_THRESHOLD_FIELDS.forEach((f) => {
+          const inp = q('pf-th-' + f.key);
+          if (inp) inp.value = String(t[f.key]);
+        });
+      }
       function renderProfileMeta() {
         const ps = q('profile-stats');
         if (ps) ps.textContent = profileStatsText();
+        const eff = pfEffectiveThresholds();
+        const thText = q('pf-thresholds');
+        if (thText) thText.textContent = pfThresholdsText(eff);
+        const thEditor = q('pf-thresholds-editor');
+        const thEditing = !!(thEditor && thEditor.open && typeof document !== 'undefined' && document.activeElement && thEditor.contains(document.activeElement));
+        if (!thEditing) pfSyncThresholdInputs(eff);
         const cb = q('pf-auto-compact');
         if (cb) {
           const s = st.profileMeta.settings;
@@ -3637,7 +3769,7 @@ window.__ModuleLoader__.load({
         const depth = currentStartDepth();
         const skel = !!(st.startOpts && st.startOpts.skeleton);
         return '【开始课程】请讲解《' + ps.title + '》这个项目（' + (ps.projectType || '新项目') + '）。本次 depth=' + depth + '（仅本次）。'
-          + (skel ? '本次用按需展开版：sections 只给 id/title/summary（≤6 块），我点到哪块再展开。' : '')
+          + (skel ? '本次用按需展开版：先写好开场和主线图解；后面的 sections 只给 id/title/summary（≤60 字）、不写 content（≤6 块），我点到哪块再展开。' : '')
           + '请按定制化学习流程：先 30 秒客户视角，再调用 custom_learning_render 推到右侧阅读器。';
       }
       function renderStartPrompt() {
@@ -3657,6 +3789,7 @@ window.__ModuleLoader__.load({
           + ['L1', 'L2', 'L3', 'L4'].map((d) => '<button type="button" class="start-depth-btn' + (d === depth ? ' active' : '') + '" data-prompt-depth="' + d + '">' + labels[d] + '</button>').join('')
           + '</div></div>'
           + '<label class="start-skeleton"><input type="checkbox" data-cl="start-prompt-skeleton"' + (skel ? ' checked' : '') + ' /> 按需展开版（省 token）</label>'
+          + '<div class="start-skeleton-hint" data-cl="start-prompt-hint">只先写好开场和主线图解；后面的模块只列标题 + 一句话提纲、不写正文，点「展开这块」再让 AI 补全文。</div>'
           + '<div class="start-prompt-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="start-prompt-go">开始生成</button><button type="button" class="btn btn-ghost btn-sm" data-cl="start-prompt-cancel">取消</button></div>';
       }
 
@@ -4705,6 +4838,36 @@ window.__ModuleLoader__.load({
             switchTab('reader');
             toast('已导入课程包');
           } catch (err) { toast('导入课程包失败：' + err.message); }
+          return;
+        }
+
+        // v1.4.1：知识地图整理触发阈值（保存 / 恢复默认）→ POST /settings {compactThresholds}
+        if (t.closest('[data-cl="btn-save-thresholds"]')) {
+          const vals = pfReadThresholdInputs();
+          if (!vals) { toast('阈值必须是 ≥1 的整数'); return; }
+          try {
+            const res = await jpost('/settings', { compactThresholds: vals });
+            const returned = res && res.settings && typeof res.settings === 'object' ? res.settings : null;
+            st.profileMeta.settings = Object.assign({}, st.profileMeta.settings || {}, returned || {}, { compactThresholds: Object.assign({}, vals, returned && returned.compactThresholds) });
+            toast('阈值已保存');
+            renderProfileMeta();
+            await loadState(st.currentLesson ? st.currentLesson.lessonId : undefined, { force: true });
+          } catch (err) { toast('保存阈值失败：' + ((err && err.message) || err)); }
+          return;
+        }
+        if (t.closest('[data-cl="btn-reset-thresholds"]')) {
+          const defaults = Object.assign({}, DEFAULT_THRESHOLDS);
+          try {
+            const res = await jpost('/settings', { compactThresholds: defaults });
+            const returned = res && res.settings && typeof res.settings === 'object' ? res.settings : null;
+            const next = Object.assign({}, defaults, returned && returned.compactThresholds);
+            st.profileMeta.settings = Object.assign({}, st.profileMeta.settings || {}, returned || {}, { compactThresholds: next });
+            toast('已恢复默认阈值');
+            renderProfileMeta();
+            // 焦点在 details 内时 renderProfileMeta 不覆盖输入框，恢复默认主动把输入同步回默认值。
+            pfSyncThresholdInputs(next);
+            await loadState(st.currentLesson ? st.currentLesson.lessonId : undefined, { force: true });
+          } catch (err) { toast('恢复默认阈值失败：' + ((err && err.message) || err)); }
           return;
         }
 
