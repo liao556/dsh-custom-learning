@@ -42,15 +42,22 @@ async function createRealFixture() {
   const store = createStore({ dataDir, profilePath, notesDir });
 
   const broadcasts = [];
-  const pendingStartRef = { current: null };
+  const pendingStarts = new Map();
   const broadcastUpdate = (...args) => { broadcasts.push(args); };
-  const tools = buildTools({ store, broadcastUpdate, pendingStartRef });
+  const tools = buildTools({ store, broadcastUpdate, pendingStarts });
   const byName = Object.fromEntries(tools.map((t) => [t.name, t]));
 
   const handler = createHttpHandler({
     store,
     broadcastUpdate,
-    getPendingStart: () => pendingStartRef.current,
+    getPendingStart: (sid) => {
+      if (sid) return pendingStarts.get(sid) || null;
+      let latest = null;
+      for (const value of pendingStarts.values()) {
+        if (!latest || Date.parse(value.createdAt) > Date.parse(latest.createdAt)) latest = value;
+      }
+      return latest;
+    },
     getRevision: () => broadcasts.length,
   });
 
@@ -66,7 +73,7 @@ async function createRealFixture() {
   }
 
   return {
-    tmpRoot, dataDir, store, byName, handler, http, broadcasts, pendingStartRef,
+    tmpRoot, dataDir, store, byName, handler, http, broadcasts, pendingStarts,
     cleanup: () => fs.rm(tmpRoot, { recursive: true, force: true }),
   };
 }
@@ -313,9 +320,10 @@ test('真实 store：request_start mode/frameworkId → pendingStart；render fr
       { agent: { id: 'sess-v150' } }
     );
     assert.equal(r.ok, true);
-    assert.equal(f.pendingStartRef.current.mode, 'direct');
-    assert.equal(f.pendingStartRef.current.frameworkId, 'concept');
-    assert.equal(f.pendingStartRef.current.sessionId, 'sess-v150');
+    const pending = f.pendingStarts.get('sess-v150');
+    assert.equal(pending.mode, 'direct');
+    assert.equal(pending.frameworkId, 'concept');
+    assert.equal(pending.sessionId, 'sess-v150');
 
     // /state 会话作用域带出 pendingStart 的 mode/frameworkId。
     const scoped = await f.http({ route: '/state?sessionId=sess-v150' });
@@ -340,7 +348,7 @@ test('真实 store：request_start mode/frameworkId → pendingStart；render fr
       { agent: { id: 'sess-v150' } }
     );
     assert.equal(rendered.ok, true);
-    assert.equal(f.pendingStartRef.current, null, '主课 render 成功后清 pendingStart');
+    assert.equal(f.pendingStarts.size, 0, '主课 render 成功后只清本会话的 pendingStart');
 
     const lessonFile = JSON.parse(await fs.readFile(path.join(f.dataDir, 'lessons', 'lesson-concept.json'), 'utf8'));
     assert.equal(lessonFile.frameworkId, 'concept');

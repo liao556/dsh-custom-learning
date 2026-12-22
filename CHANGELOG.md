@@ -1,5 +1,39 @@
 # 变更记录
 
+## v1.5.2（2026-12-23）
+
+按 Gemini 对干净 clone 的审查报告修复（安全 / 竞态 / 实测 bug / 新客户体验 / 窄栏）。回退：tag v1.5.1 / releases/v1.5.1 / versions/plugin-1.5.1（数据模型未变，旧版能读；只多一个 session-links.json）。
+
+### 安全 / 健壮性（P0）
+- **/file/read 只读白名单**：只能查看已保存课程 `sections[].fileLinks[].uri` 或 `workbench.objects[].files[].uri` 里登记过的文件（store 新 `listFileLinkUris()`，带 index+lesson 文件 mtime/size 缓存）；解析后用 `fs.realpath` 比较真实路径（防 symlink 逃逸）；另加敏感路径黑名单（`.ssh`/`.gnupg`/`.aws`/`.kube`/`.azure`、路径含 `.dsh`、`.env*`、`id_rsa*`/`id_ed25519*`、`*.pem`/`*.key`/`*.p12`/`*.pfx`、`cordis.patch.yml`、名称含 secret/credential/apikey/api_key/password），命中即 `FILE_NOT_ALLOWED`——即使登记过也拒。
+- **readBody 流式上限 3 MB**：累计字节超限立即拒绝（`PAYLOAD_TOO_LARGE`），handler 返回 413 JSON（4 MB/8 MB 实测稳定 413；destroy 延后 150ms 让响应先回）。
+- **pendingStarts 按 session 隔离**：全局单槽 `pendingStartRef` 换成 `Map(sessionId || __default__)`（10 分钟 TTL）；`request_start` 写本会话、`/state` 读本会话、`render` 主课只清本会话、`/start-dismiss` 按 id 删全表；不再出现 A/B 对话互相抹掉开课弹窗。
+- `sessionLessons` 轻持久化：`<dataDir>/session-links.json`（重启 DSH 后旧对话仍能恢复对应课程；坏文件忽略；多实例同 dataDir 后写覆盖先写——已知限制）。
+
+### 功能 bug（P0）
+- **只写「项目验收」的通知跳错页**：`custom_learning_workbench` 的 notify 加 `targetTab`（按本次输入 views：有 flow/data/deps → `code`，只有 review → `accept`，否则 `code`）；客户端 `mapNotifyTab(kind, notify)` 优先 targetTab，workbench 文案按 target（`《…》的项目验收已更新` / `《…》的代码辅助理解已更新`），`isOnCorrespondingPage` 对 `accept` 要求当前在 accept 标签（在 code 时 review-only 更新会弹）；「查看 →」直达验收。
+- NoticeOverlay：首次未展开（`sidebarRight.mounted` 还没值）不再静默吞通知（只在 `cur` 非空且不等于 notify.sessionId 时忽略）。
+
+### 新客户体验 / 窄栏（P1）
+- **空态首屏**：主按钮（🚀 开始学习 / 💬 直接回答 / 🧠 整理知识地图）移到模式卡下方；框架/深度/按需展开收进默认收起的 `<details data-cl="start-advanced">`，一行摘要「当前：🧭 项目拆解 · L2 通俗 · 完整版 — 展开调整」；420×820 首屏即可看到主按钮、无需滚动。无课时隐藏「🔍 查词」。
+- **知识地图首屏**：卡片顺序改为 多途径建档 → 我的技能 → 🧭 接受习惯 → 表达偏好 → 项目/资料来源/已掌握/待补课 → 知识地图整理（整卡移到最后）；有草稿/超阈值时顶部显示一行 `profile-attn` 提醒（见下方整理区）。
+- **底部托盘按页**：只在「学习画板」显示（不懂清单/导出/分支精讲）；切到代码辅助理解/项目验收/知识地图/学习树即隐藏，回学习画板恢复。
+- **项目验收窄栏卡片化**：`renderWbReview` 的 td 加 `data-label`；验收容器 `container-type: inline-size`，`@container (max-width: 560px)` 下隐藏表头、每行变卡片（需求标题在首、其余带标签分块），420px 无横向滚动、补测试按钮可见可点；宽屏保持表格。
+- 文案：`接受习惯 N` → `N 条习惯`；代码辅助理解头部旧「评审工作台」可见文案已清理（只剩注释里）。
+
+### 安装 / 文档（P0/P1）
+- **新 `scripts/install.mjs`（零依赖，Node ≥20）**：自动找 DSH profile（`$DSH_PROFILE_DIR` → `~/.dsh/profiles/desktop` → `web` → 扫 `profiles/*`；`--profile <dir>` 可指定）；`~/.dsh/plugins/dsh-custom-learning` 与仓库的 junction/symlink（Windows junction / POSIX symlink，错链重建、真目录备份）；改 profile `package.json` 的 `dependencies`（`link:` 路径）与 `dsh.profile.bundles`（备份 `package.json.bak-dsh-custom-learning-<ts>`，2 空格 JSON）；建 `node_modules/dsh-custom-learning` 链接；幂等、`--dry-run`、`--help`、清晰中文报错。**不再需要 pnpm**。`scripts/install-selftest.mjs` 18 项（临时 `--profile` 模拟，不碰真实 `~/.dsh`）。
+- **README 重写**（30 秒客户法则）：开头一句话 + 真实示例 **《羽龙一号：羽毛球机器人怎么接住世界冠军的球？》**；「同一节课，有画像 vs 没画像」对照表 + 3 段真实摘录（同项目同深度 L2，空画像版 vs 有画像版：开场、承诺、章节标题的差别）；3 步安装；4 张截图（`docs/images/`，v19 右栏裁剪）；装完怎么用 → 三模式 → 框架/深度 → 功能（划词/术语卡/分支/复述/版本/课程包/工作台/验收/习惯/阈值/通知/会话）→ 数据位置（统一，无矛盾）→ 回退（`releases/` 保留不删）→ 开发/测试。旧的逐版本开发堆叠删掉，改为链接 CHANGELOG。
+- `package.json`：`dsh.client.inject` 补 `@deepseek-ai/dsh-client-ui-conversation`（composer.dock）与 `@deepseek-ai/dsh-client-ui-layout`（shell.overlay 槽所属包，参考 DSH decoration 模板声明）。
+
+### 本轮未做（取舍，已记录）
+- `releases/` 历史快照不删（用户要求「可回退」优先；建议的 GitHub Releases 迁移以后再做）。
+- `client.js` 单文件不拆（后续单独一轮）；两条 SSE 连接未合并（同一 `/events` 两个 EventSource；后续做连接复用）；SKILL_BODY 未精简（现 7618 字，上限 8000）。
+
+### 测试
+- 单测 **294/294**（+16：store-v152 5、host-v152 等）；v19 冒烟 **348/348**（真实 host+store+Edge harness；含安全白名单、readBody 413、pendingStarts 隔离、targetTab 跳转、首屏可见性、托盘、窄栏卡片、原 v18 全部回归）；兼容 32/32 ×2；同窗口性能 A/B PASS（buildState 0.430→0.445ms；未验证真实 DSH 面板/真实 symlink/真实重启）。
+- 工具 11 个 / 5399 字符（register 5586；预算 6200）。
+
 ## v1.5.1（2026-12-21）
 
 Step B of《一些最终想法》：接受习惯（从对话里学）+ 使用信号自动统计 + 审核后生效的自迭代闭环。

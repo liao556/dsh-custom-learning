@@ -1,0 +1,36 @@
+{
+  "name": "dsh-custom-learning",
+  "version": "1.5.1",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "description": "定制化学习（DeepSeek Harness 插件）：先当 30 秒客户看懂，再逐块精读、分步图解、轻重划词追问、学习树地图、费曼复述双图检验与多途径个人知识地图。",
+  "main": "lib/index.js",
+  "exports": {
+    ".": { "default": "./lib/index.js" },
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["lib", "client.js", "cordis.patch.yml", "README.md"],
+  "engines": { "node": ">=20" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "learning",
+    "vibe-learning"
+  ]
+}

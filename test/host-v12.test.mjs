@@ -209,9 +209,28 @@ test('POST /file/read：绝对路径、file://、相对路径（cwd 优先、hom
   await fs.writeFile(path.join(home, 'home-only.txt'), '来自 homedir', 'utf8');
   await fs.writeFile(path.join(cwd, 'both.txt'), 'cwd 优先', 'utf8');
   await fs.writeFile(path.join(home, 'both.txt'), 'home 兜底', 'utf8');
+  const unregistered = path.join(elsewhere, 'unregistered.txt');
+  await fs.writeFile(unregistered, '未登记文件', 'utf8');
 
   const f = await makeFixture({ cwd, homeDir: home });
   t.after(() => f.cleanup());
+  // v1.5.2：/file/read 只允许读取课程/工作台登记过的链接，先把本用例要读的文件登记进一门课。
+  await f.store.saveLesson({
+    lessonId: 'v12-files-fixture',
+    title: '文件查看白名单夹具',
+    sections: [{
+      id: 's1',
+      title: '相关文件',
+      content: '只用于登记文件链接。',
+      fileLinks: [
+        { label: '绝对路径', uri: abs },
+        { label: 'file URL', uri: pathToFileURL(abs).href },
+        { label: 'cwd 相对路径', uri: 'local.txt' },
+        { label: 'homedir 相对路径', uri: 'home-only.txt' },
+        { label: '两处都有（cwd 优先）', uri: 'both.txt' },
+      ],
+    }],
+  });
 
   const absRes = await f.post('/file/read', { uri: abs });
   assert.equal(absRes.status, 200);
@@ -246,6 +265,13 @@ test('POST /file/read：绝对路径、file://、相对路径（cwd 优先、hom
   assert.equal(trimmed.json().ok, true);
   assert.equal(trimmed.json().text, '绝对路径内容');
 
+  // v1.5.2：未登记文件一律 FILE_NOT_ALLOWED（仍是 200 + ok:false）。
+  const denied = await f.post('/file/read', { uri: unregistered });
+  assert.equal(denied.status, 200);
+  assert.equal(denied.json().ok, false);
+  assert.equal(denied.json().error, 'FILE_NOT_ALLOWED');
+  assert.ok(denied.json().message.includes('只能查看课程/工作台里登记过的文件'));
+
   assert.equal(await fs.readFile(abs, 'utf8'), '绝对路径内容', '只读：原文件不变');
   assert.equal(f.broadcasts.length, 0);
 });
@@ -265,6 +291,7 @@ test('readFileForViewer：空/非法 uri、缺失、目录、二进制与控制�
   const good = path.join(root, 'good.txt');
   const goodText = '第一行\t制表\n第二行\r\n第三行包含 “中文” 与 emoji 🙂\n';
   await fs.writeFile(good, goodText, 'utf8');
+  const allowedAll = [folder, ...Object.keys(bufs).map((name) => path.join(root, name)), good];
 
   for (const uri of [undefined, null, '', '   ', 123, {}, ['x']]) {
     const r = await readFileForViewer(uri);
@@ -276,27 +303,35 @@ test('readFileForViewer：空/非法 uri、缺失、目录、二进制与控制�
   assert.equal(badUrl.ok, false);
   assert.equal(badUrl.error, 'INVALID_URI');
 
+  // v1.5.2：绝对路径缺失且未登记 → 白名单先于 stat，返回 FILE_NOT_ALLOWED。
   const notFound = await readFileForViewer(missing);
   assert.equal(notFound.ok, false);
-  assert.equal(notFound.error, 'NOT_FOUND');
-  assert.ok(notFound.message.includes('missing.txt'));
+  assert.equal(notFound.error, 'FILE_NOT_ALLOWED');
+  assert.ok(notFound.message.includes('登记过'));
 
+  // 相对路径的探测仍发生在白名单之前，所以相对路径找不到时仍是 NOT_FOUND。
   const relMissing = await readFileForViewer('__cl_v12_no_such_file__.txt', { cwd: root, homeDir: root });
   assert.equal(relMissing.ok, false);
   assert.equal(relMissing.error, 'NOT_FOUND');
 
-  const notFile = await readFileForViewer(folder);
+  // 未传 allowed（旧调用）→ 一律拒绝；登记后才按原错误码返回。
+  const unregistered = await readFileForViewer(good);
+  assert.equal(unregistered.ok, false);
+  assert.equal(unregistered.error, 'FILE_NOT_ALLOWED');
+  assert.ok(unregistered.message.includes('只能查看课程/工作台里登记过的文件'));
+
+  const notFile = await readFileForViewer(folder, { allowed: allowedAll });
   assert.equal(notFile.ok, false);
   assert.equal(notFile.error, 'NOT_FILE');
 
   for (const name of ['nuls', 'invalidUtf8', 'controls']) {
-    const r = await readFileForViewer(path.join(root, name));
+    const r = await readFileForViewer(path.join(root, name), { allowed: allowedAll });
     assert.equal(r.ok, false, name);
     assert.equal(r.error, 'BINARY', name);
     assert.equal(typeof r.message, 'string');
   }
 
-  const ok = await readFileForViewer(good);
+  const ok = await readFileForViewer(good, { allowed: allowedAll });
   assert.equal(ok.ok, true);
   assert.equal(ok.text, goodText);
   assert.equal(ok.bytes, Buffer.byteLength(goodText, 'utf8'));
@@ -316,6 +351,21 @@ test('POST /file/read：256KB 边界、TOO_BIG 与路由错误均 200 不抛 500
   const dirPath = path.join(root, 'dir');
   await fs.mkdir(dirPath);
   const missing = path.join(root, 'nope.txt');
+  // v1.5.2：登记 exact / big / dir；missing 与相对缺失路径故意不登记。
+  await f.store.saveLesson({
+    lessonId: 'v12-big-fixture',
+    title: '大文件白名单夹具',
+    sections: [{
+      id: 's1',
+      title: '相关文件',
+      content: '只用于登记文件链接。',
+      fileLinks: [
+        { label: 'exact', uri: exactPath },
+        { label: 'big', uri: bigPath },
+        { label: 'dir', uri: dirPath },
+      ],
+    }],
+  });
 
   const exact = await f.post('/file/read', { uri: exactPath });
   assert.equal(exact.status, 200);
@@ -327,7 +377,7 @@ test('POST /file/read：256KB 边界、TOO_BIG 与路由错误均 200 不抛 500
   const cases = [
     [{ uri: bigPath }, 'TOO_BIG'],
     [{ uri: dirPath }, 'NOT_FILE'],
-    [{ uri: missing }, 'NOT_FOUND'],
+    [{ uri: missing }, 'FILE_NOT_ALLOWED'],
     [{ uri: '' }, 'INVALID_URI'],
     [{}, 'INVALID_URI'],
     [{ uri: 42 }, 'INVALID_URI'],
@@ -718,7 +768,7 @@ test('画像导出/导入路由：export 加 pluginVersion、preview/apply 透�
   const ej = exp.json();
   assert.equal(ej.ok, true);
   assert.equal(ej.pluginVersion, VERSION);
-  assert.equal(ej.pluginVersion, '1.5.1');
+  assert.equal(ej.pluginVersion, '1.5.2');
   assert.equal(ej.kind, bundle.kind);
   assert.equal(ej.version, 1);
   assert.equal(ej.exportedAt, bundle.exportedAt);

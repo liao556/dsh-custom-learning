@@ -96,8 +96,8 @@ function makeFrameworkStore() {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('v1.5.0 行为不回归：VERSION 升到 1.5.1，共 11 个工具，第 11 个是 custom_learning_framework，预算仍 ≤6200', async (t) => {
-  assert.equal(VERSION, '1.5.1');
+test('v1.5.0 行为不回归：VERSION 升到 1.5.2，共 11 个工具，第 11 个是 custom_learning_framework，预算仍 ≤6200', async (t) => {
+  assert.equal(VERSION, '1.5.2');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   assert.equal(RENDER_BUDGET, 2400);
@@ -286,53 +286,55 @@ test('v1.5.0：request_start 参数与描述（mode 枚举 course|direct|profile
 });
 
 test('v1.5.0：request_start mode/frameworkId 归一化并写入 pendingStart（保留旧字段）', async () => {
-  const ref = { current: null };
-  const h = makeHarness({}, { pendingStartRef: ref });
+  const pendingStarts = new Map();
+  const h = makeHarness({}, { pendingStarts });
   const start = h.byName.custom_learning_request_start;
 
   // 合法 mode + frameworkId。
   const r1 = await start.execute({ title: '书 · 《人类简史》', projectType: '书籍 · 《人类简史》', hint: '讲书', mode: 'direct', frameworkId: 'book' }, { agent: { id: 'sess-a' } });
   assert.equal(r1.ok, true);
-  assert.equal(ref.current.title, '书 · 《人类简史》');
-  assert.equal(ref.current.projectType, '书籍 · 《人类简史》');
-  assert.equal(ref.current.hint, '讲书');
-  assert.equal(ref.current.mode, 'direct');
-  assert.equal(ref.current.frameworkId, 'book');
-  assert.equal(ref.current.sessionId, 'sess-a');
-  assert.ok(ref.current.id.startsWith('ps-'));
-  assert.ok(!Number.isNaN(Date.parse(ref.current.createdAt)));
+  const first = pendingStarts.get('sess-a');
+  assert.equal(first.title, '书 · 《人类简史》');
+  assert.equal(first.projectType, '书籍 · 《人类简史》');
+  assert.equal(first.hint, '讲书');
+  assert.equal(first.mode, 'direct');
+  assert.equal(first.frameworkId, 'book');
+  assert.equal(first.sessionId, 'sess-a');
+  assert.ok(first.id.startsWith('ps-'));
+  assert.ok(!Number.isNaN(Date.parse(first.createdAt)));
   assert.deepEqual(h.broadcasts[0], [null, { sessionId: 'sess-a' }]);
   assert.equal(h.broadcasts[0][1].notify, undefined);
 
-  // 缺省 → course / project。
+  // 缺省 → course / project；无会话写入 __default__ key，不覆盖 sess-a。
   const r2 = await start.execute({ title: '默认开课' }, {});
   assert.equal(r2.ok, true);
-  assert.equal(ref.current.mode, 'course');
-  assert.equal(ref.current.frameworkId, 'project');
-  assert.equal(ref.current.sessionId, '');
+  assert.equal(pendingStarts.get('__default__').mode, 'course');
+  assert.equal(pendingStarts.get('__default__').frameworkId, 'project');
+  assert.equal(pendingStarts.get('__default__').sessionId, '');
+  assert.equal(pendingStarts.get('sess-a').title, '书 · 《人类简史》');
 
   // 非法 mode → course；空 frameworkId → project。
   await start.execute({ title: '非法', mode: 'bogus', frameworkId: '   ' }, {});
-  assert.equal(ref.current.mode, 'course');
-  assert.equal(ref.current.frameworkId, 'project');
+  assert.equal(pendingStarts.get('__default__').mode, 'course');
+  assert.equal(pendingStarts.get('__default__').frameworkId, 'project');
 
   // 非字符串 mode / 超长 frameworkId → 回落。
   await start.execute({ title: '非字符串', mode: 123, frameworkId: 'x'.repeat(41) }, {});
-  assert.equal(ref.current.mode, 'course');
-  assert.equal(ref.current.frameworkId, 'project');
+  assert.equal(pendingStarts.get('__default__').mode, 'course');
+  assert.equal(pendingStarts.get('__default__').frameworkId, 'project');
 
   // profile 合法；恰好 40 字符的 frameworkId 保留；带空白的 mode 修剪后合法。
   const fw40 = 'f'.repeat(40);
   await start.execute({ title: '边界', mode: ' profile ', frameworkId: fw40 }, {});
-  assert.equal(ref.current.mode, 'profile');
-  assert.equal(ref.current.frameworkId, fw40);
+  assert.equal(pendingStarts.get('__default__').mode, 'profile');
+  assert.equal(pendingStarts.get('__default__').frameworkId, fw40);
 
   // 空标题失败：不覆盖 pendingStart、不广播。
-  const before = ref.current;
+  const before = pendingStarts.get('sess-a');
   const countBefore = h.broadcasts.length;
   const blank = await start.execute({ title: '   ', mode: 'direct', frameworkId: 'concept' }, {});
   assert.equal(blank.ok, false);
-  assert.equal(ref.current, before);
+  assert.equal(pendingStarts.get('sess-a'), before);
   assert.equal(h.broadcasts.length, countBefore);
 });
 

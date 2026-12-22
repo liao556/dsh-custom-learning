@@ -30,28 +30,29 @@ async function call(handler, opts = {}) {
   return { status: res.status, body: res.json() };
 }
 
-test('request_start 工具：写入 pendingStart 并广播；主课 render 成功后清掉', async () => {
-  const ref = { current: null };
+test('request_start 工具：按 session 写入 pendingStarts Map 并广播；本会话主课 render 成功后清掉', async () => {
+  const pendingStarts = new Map();
   const broadcasts = [];
   const fakeStore = { saveLesson: async (args) => ({ lesson: { lessonId: args.lessonId || 'l-1', title: args.title, parentLessonId: args.parentLessonId || null }, warnings: [] }) };
-  const tools = buildTools({ store: fakeStore, broadcastUpdate: (lid) => broadcasts.push(lid), pendingStartRef: ref });
+  const tools = buildTools({ store: fakeStore, broadcastUpdate: (lid) => broadcasts.push(lid), pendingStarts });
   const start = tools.find((t) => t.name === 'custom_learning_request_start');
   const render = tools.find((t) => t.name === 'custom_learning_render');
   assert.ok(start && render);
 
   const r = await start.execute({ title: '游鲸项目', projectType: '机器狗巡检系统', hint: '讲解游鲸项目' }, { agent: { id: 's1' } });
   assert.equal(r.ok, true);
-  assert.ok(ref.current && ref.current.title === '游鲸项目');
-  assert.equal(ref.current.projectType, '机器狗巡检系统');
-  assert.equal(ref.current.sessionId, 's1');
+  const pending = pendingStarts.get('s1');
+  assert.ok(pending && pending.title === '游鲸项目');
+  assert.equal(pending.projectType, '机器狗巡检系统');
+  assert.equal(pending.sessionId, 's1');
   assert.equal(broadcasts.length, 1);
   assert.equal(broadcasts[0], null);
 
   // 分支 render 不应清掉；主课 render 才清
   await render.execute({ title: '子分支', parentLessonId: 'p1', branchAnchorQuote: 'q' }, { agent: { id: 's1' } });
-  assert.ok(ref.current, '分支 render 不应清 pendingStart');
+  assert.ok(pendingStarts.get('s1'), '分支 render 不应清 pendingStart');
   await render.execute({ title: '游鲸项目' }, { agent: { id: 's1' } });
-  assert.equal(ref.current, null);
+  assert.equal(pendingStarts.get('s1'), undefined);
 
   const empty = await start.execute({ title: '   ' }, {});
   assert.equal(empty.ok, false);

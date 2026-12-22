@@ -47,7 +47,7 @@ function makeHarness(store, extra = {}) {
     broadcastUpdate: (lessonId, meta) => broadcasts.push([lessonId, meta]),
     onSession: (sid) => sessions.push(sid),
     onSessionLesson: (sid, lid) => lessonLinks.push([sid, lid]),
-    pendingStartRef: extra.pendingStartRef || null,
+    pendingStarts: extra.pendingStarts || null,
   });
   return { tools, byName: Object.fromEntries(tools.map((t) => [t.name, t])), broadcasts, sessions, lessonLinks };
 }
@@ -127,9 +127,9 @@ test('workbench：成功 saveWorkbench 后 onSessionLesson(sid, args.lessonId)�
   await h.byName.custom_learning_workbench.execute({ lessonId: 'wb-3', workbench: { views: [] } }, {});
 
   assert.deepEqual(h.broadcasts, [
-    ['wb-1', { sessionId: 'sess-wb', notify: { kind: 'workbench', lessonId: 'wb-1', title: '课标题' } }],
-    ['wb-2', { sessionId: 'sess-wb2', notify: { kind: 'workbench', lessonId: 'wb-2', title: '视图标题' } }],
-    ['wb-3', { sessionId: null, notify: { kind: 'workbench', lessonId: 'wb-3', title: '' } }],
+    ['wb-1', { sessionId: 'sess-wb', notify: { kind: 'workbench', lessonId: 'wb-1', title: '课标题', targetTab: 'code' } }],
+    ['wb-2', { sessionId: 'sess-wb2', notify: { kind: 'workbench', lessonId: 'wb-2', title: '视图标题', targetTab: 'code' } }],
+    ['wb-3', { sessionId: null, notify: { kind: 'workbench', lessonId: 'wb-3', title: '', targetTab: 'code' } }],
   ]);
   assert.deepEqual(h.lessonLinks, [['sess-wb', 'wb-1'], ['sess-wb2', 'wb-2']]);
 
@@ -251,33 +251,35 @@ test('explain_terms：失败路径不广播（会话仍记录）', async () => {
   assert.deepEqual(h.sessions, ['sess-x']);
 });
 
-test('request_start：pendingStartRef.current 带 sessionId，广播 (null, { sessionId })，无 notify', async () => {
-  const ref = { current: null };
-  const h = makeHarness({}, { pendingStartRef: ref });
+test('request_start：pendingStarts Map 按 session 写入（无会话 → __default__），广播 (null, { sessionId })，无 notify', async () => {
+  const pendingStarts = new Map();
+  const h = makeHarness({}, { pendingStarts });
 
   const r = await h.byName.custom_learning_request_start.execute(
     { title: '游鲸项目', projectType: 'Go2', hint: '讲解游鲸项目' },
     { agent: { id: 'sess-start' } }
   );
   assert.equal(r.ok, true);
-  assert.equal(ref.current.sessionId, 'sess-start');
-  assert.equal(ref.current.title, '游鲸项目');
-  assert.equal(ref.current.projectType, 'Go2');
-  assert.ok(ref.current.id && ref.current.createdAt);
+  const started = pendingStarts.get('sess-start');
+  assert.equal(started.sessionId, 'sess-start');
+  assert.equal(started.title, '游鲸项目');
+  assert.equal(started.projectType, 'Go2');
+  assert.ok(started.id && started.createdAt);
   assert.deepEqual(h.broadcasts, [[null, { sessionId: 'sess-start' }]]);
   assert.equal('notify' in h.broadcasts[0][1], false);
 
-  // 无会话：sessionId 为空串（不是 undefined/null）。
+  // 无会话：写到 __default__ key，sessionId 为空串（不是 undefined/null）。
   const anon = await h.byName.custom_learning_request_start.execute({ title: '匿名开课' }, {});
   assert.equal(anon.ok, true);
-  assert.equal(ref.current.sessionId, '');
+  assert.equal(pendingStarts.get('__default__').sessionId, '');
+  assert.equal(pendingStarts.get('sess-start').title, '游鲸项目', '匿名开课不能覆盖有会话的 pendingStart');
   assert.deepEqual(h.broadcasts[1], [null, { sessionId: '' }]);
 
   // 空标题：失败，不覆盖 pendingStart、不广播。
-  const before = ref.current;
+  const before = pendingStarts.get('sess-start');
   const blank = await h.byName.custom_learning_request_start.execute({ title: '   ' }, { agent: { id: 'sess-start' } });
   assert.equal(blank.ok, false);
-  assert.equal(ref.current, before);
+  assert.equal(pendingStarts.get('sess-start'), before);
   assert.equal(h.broadcasts.length, 2);
 });
 
@@ -545,7 +547,7 @@ test('apply() 端到端：render/workbench 绑定 sessionLessons；/state 按会
     const evWb = parseSseData(sseRes).filter((e) => !e.hello).at(-1);
     assert.equal(evWb.lessonId, 'l-a');
     assert.equal(evWb.sessionId, 'sess-A');
-    assert.deepEqual(evWb.notify, { kind: 'workbench', lessonId: 'l-a', title: '课A' });
+    assert.deepEqual(evWb.notify, { kind: 'workbench', lessonId: 'l-a', title: '课A', targetTab: 'code' });
 
     // update_section：notify kind=section，title 取返回 lesson.title。
     const sec = await updateSection.execute(

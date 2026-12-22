@@ -54,8 +54,8 @@ function assertIncludesAll(text, phrases, label) {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('VERSION 升到 1.5.1，第 10 个工具仍是 custom_learning_workbench（共 11 个）', () => {
-  assert.equal(VERSION, '1.5.1');
+test('VERSION 升到 1.5.2，第 10 个工具仍是 custom_learning_workbench（共 11 个）', () => {
+  assert.equal(VERSION, '1.5.2');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});

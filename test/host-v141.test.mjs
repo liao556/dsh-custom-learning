@@ -19,8 +19,8 @@ function makeHarness(store) {
   return { tools, byName: Object.fromEntries(tools.map((t) => [t.name, t])), broadcasts, sessions };
 }
 
-test('v1.4.1：VERSION 升到 1.5.1，工具 11 个且预算 ≤6200（含 basis schema 与 v1.5 framework）', async (t) => {
-  assert.equal(VERSION, '1.5.1');
+test('v1.4.1：VERSION 升到 1.5.2，工具 11 个且预算 ≤6200（含 basis schema 与 v1.5 framework）', async (t) => {
+  assert.equal(VERSION, '1.5.2');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});

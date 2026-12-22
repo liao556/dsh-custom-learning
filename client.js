@@ -317,6 +317,7 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .undo-btn:hover { background: rgba(255, 255, 255, 0.26); }
 
 .cl-dsh-root .card-profile-meta { border-color: rgba(13, 148, 136, 0.30); }
+.cl-dsh-root .profile-attn { margin: 0 0 10px; padding: 7px 11px; border-radius: 9px; border: 1px solid rgba(249, 115, 22, 0.42); background: var(--warn-bg); color: var(--warn-fg); font-size: 11.5px; font-weight: 600; line-height: 1.6; word-break: break-word; }
 .cl-dsh-root .profile-stats { margin-bottom: 8px; padding: 7px 9px; border-radius: 8px; background: var(--bg-1); border: 1px solid var(--bd-2); font-size: 11.5px; line-height: 1.6; color: var(--fg-2); user-select: text; }
 .cl-dsh-root .pf-toggle { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12px; color: var(--fg-2); cursor: pointer; user-select: none; }
 .cl-dsh-root .pf-toggle input { accent-color: var(--accent); }
@@ -373,6 +374,17 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .start-mode-sub { font-size: 10.5px; font-weight: 500; color: var(--fg-3); }
 .cl-dsh-root .start-course-opts { max-width: 440px; margin: 0 auto 14px; }
 .cl-dsh-root .start-course-opts .start-opts { margin-bottom: 0; }
+/* v1.5.2：开始页首屏先露出主按钮；框架 / 深度 / 按需展开收进默认收起的「展开调整」。 */
+.cl-dsh-root .start-advanced { max-width: 440px; margin: 0 auto 14px; text-align: left; border: 1px solid var(--bd-2); border-radius: 10px; background: var(--bg-1); }
+.cl-dsh-root .start-advanced .start-adv-summary { list-style: none; display: block; cursor: pointer; user-select: none; padding: 8px 11px; font-size: 11.5px; font-weight: 600; line-height: 1.6; color: var(--fg-2); word-break: break-word; }
+.cl-dsh-root .start-advanced .start-adv-summary::-webkit-details-marker { display: none; }
+.cl-dsh-root .start-advanced .start-adv-summary::marker { content: ''; }
+.cl-dsh-root .start-advanced .start-adv-summary::after { content: '▾'; float: right; margin-left: 6px; color: var(--fg-3); font-size: 10.5px; line-height: 1.6; }
+.cl-dsh-root .start-advanced[open] .start-adv-summary::after { content: '▴'; }
+.cl-dsh-root .start-advanced .start-adv-summary:hover { color: var(--fg-1); }
+.cl-dsh-root .start-advanced > .start-course-opts { max-width: none; margin: 0; padding: 0 10px 10px; }
+/* 收起时真正不参与布局（靠 details 原生隐藏时 Chromium 的 getClientRects 仍非空）；不用 hidden 类，保持 course 模式下 start-course-opts 无 hidden 的语义。 */
+.cl-dsh-root .start-advanced:not([open]) > .start-course-opts { display: none; }
 .cl-dsh-root .start-fw-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
 .cl-dsh-root .start-fw-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .cl-dsh-root .start-fw-chip { border: 1px solid var(--bd-1); background: var(--bg-2); color: var(--fg-2); font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; font-family: inherit; line-height: 1.5; }
@@ -648,6 +660,25 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .wb-col-test { min-width: 120px; }
 .cl-dsh-root .wb-testidea { font-size: 11px; color: var(--fg-2); line-height: 1.6; margin-bottom: 4px; }
 .cl-dsh-root .wb-col-verdict .wb-focus-tag { margin-left: 4px; }
+
+/* ===== v1.5.2：项目验收窄栏（容器 ≤560px）把对照表摊成卡片，避免横向滚动 ===== */
+.cl-dsh-root .wb-accept-root { container-type: inline-size; }
+@container (max-width: 560px) {
+  .cl-dsh-root .wb-review-wrap { overflow: visible; border: none; border-radius: 0; background: transparent; }
+  .cl-dsh-root .wb-review { display: block; width: 100%; min-width: 0; border-collapse: separate; }
+  .cl-dsh-root .wb-review thead { display: none; }
+  .cl-dsh-root .wb-review tbody { display: block; width: auto; }
+  .cl-dsh-root .wb-review tr { display: block; width: auto; margin: 0 0 8px; padding: 8px 10px; border: 1px solid var(--bd-2); border-radius: 10px; background: var(--bg-1); }
+  .cl-dsh-root .wb-review tr:last-child { margin-bottom: 0; }
+  .cl-dsh-root .wb-review td { display: block; width: auto; min-width: 0; padding: 3px 0; border-bottom: none; overflow-wrap: anywhere; }
+  .cl-dsh-root .wb-review td::before { content: attr(data-label); display: block; font-size: 10.5px; color: var(--fg-3); font-weight: 600; margin-bottom: 2px; }
+  .cl-dsh-root .wb-review td.wb-col-req { padding-top: 0; padding-bottom: 5px; }
+  .cl-dsh-root .wb-review td.wb-col-req::before { display: none; }
+  .cl-dsh-root .wb-review td.wb-col-verdict { white-space: normal; padding-bottom: 5px; }
+  .cl-dsh-root .wb-review td.wb-col-test { padding-bottom: 0; }
+  .cl-dsh-root .wb-review-row.is-focus td:first-child { box-shadow: none; }
+  .cl-dsh-root .wb-review-row.is-focus { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+}
 
 /* ===== v1.3.1 起：代码辅助理解三视角（流程/数据/依赖）与验收表格的基础样式 ===== */
 .cl-dsh-root .wb-kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; }
@@ -1072,11 +1103,11 @@ window.__ModuleLoader__.load({
           const focused = !!objId && objId === focus;
           const needTest = verdict !== 'ok';
           return '<tr class="wb-review-row wb-review-' + verdict + (focused ? ' is-focus' : '') + '" data-wb-row="' + esc(rid) + '">'
-            + '<td class="wb-col-req"><div class="wb-req-text">' + esc(r.requirement || ('验收项 ' + (ri + 1))) + '</div>' + (objId ? wbMiniChipHtml(map, objId) : '') + '</td>'
-            + '<td class="wb-col-result">' + esc(r.result || '—') + '</td>'
-            + '<td class="wb-col-process">' + esc(r.process || '—') + '</td>'
-            + '<td class="wb-col-verdict"><span class="wb-verdict wb-verdict-' + verdict + '">' + meta.icon + ' ' + meta.label + '</span>' + (focused ? '<span class="wb-focus-tag">聚焦</span>' : '') + '</td>'
-            + '<td class="wb-col-test"><div class="wb-testidea">' + esc(r.testIdea || '—') + '</div>'
+            + '<td class="wb-col-req" data-label="需求"><div class="wb-req-text">' + esc(r.requirement || ('验收项 ' + (ri + 1))) + '</div>' + (objId ? wbMiniChipHtml(map, objId) : '') + '</td>'
+            + '<td class="wb-col-result" data-label="结果等价">' + esc(r.result || '—') + '</td>'
+            + '<td class="wb-col-process" data-label="过程等价">' + esc(r.process || '—') + '</td>'
+            + '<td class="wb-col-verdict" data-label="判定"><span class="wb-verdict wb-verdict-' + verdict + '">' + meta.icon + ' ' + meta.label + '</span>' + (focused ? '<span class="wb-focus-tag">聚焦</span>' : '') + '</td>'
+            + '<td class="wb-col-test" data-label="建议测试"><div class="wb-testidea">' + esc(r.testIdea || '—') + '</div>'
             + (needTest ? '<button type="button" class="wb-test-btn" data-wb-test="' + esc('review|' + rid) + '" title="让 AI 把这条发现补成自动化测试/验证">🧪 补测试</button>' : '')
             + '</td>'
             + '</tr>';
@@ -1584,6 +1615,12 @@ window.__ModuleLoader__.load({
         '          <button type="button" class="start-mode-btn" data-start-mode="direct" aria-pressed="false">💬 画像直答<span class="start-mode-sub">只参考画像 · 直接对话回答</span></button>' +
         '          <button type="button" class="start-mode-btn" data-start-mode="profile" aria-pressed="false">🧠 整理知识地图<span class="start-mode-sub">总结成草稿 · 审核后入库</span></button>' +
         '        </div>' +
+        '        <div class="empty-actions">' +
+        '          <button data-cl="btn-start" class="btn btn-primary" type="button">🚀 开始学习</button>' +
+        '          <button data-cl="btn-go-profile" class="btn btn-secondary" type="button">先建我的知识地图</button>' +
+        '        </div>' +
+        '        <details data-cl="start-advanced" class="start-advanced">' +
+        '          <summary data-cl="start-adv-summary" class="start-adv-summary">当前：🧭 项目拆解 · L2 通俗 · 完整版 — 展开调整</summary>' +
         '        <div data-cl="start-course-opts" class="start-course-opts">' +
         '          <div class="start-fw-row"><span class="start-opt-label">学习框架</span><div data-cl="start-frameworks" class="start-fw-chips"></div></div>' +
         '          <div data-cl="start-fw-desc" class="start-fw-desc"></div>' +
@@ -1599,10 +1636,7 @@ window.__ModuleLoader__.load({
         '          <div class="start-skeleton-hint">只先写好开场和主线图解；后面的模块只列标题 + 一句话提纲、不写正文，点「展开这块」再让 AI 补全文。</div>' +
         '        </div>' +
         '        </div>' +
-        '        <div class="empty-actions">' +
-        '          <button data-cl="btn-start" class="btn btn-primary" type="button">🚀 开始学习</button>' +
-        '          <button data-cl="btn-go-profile" class="btn btn-secondary" type="button">先建我的知识地图</button>' +
-        '        </div>' +
+        '        </details>' +
         '      </div>' +
         '      <div data-cl="reader-content" class="hidden">' +
         '        <div class="reader-tip">💡 拖选任意文字：<strong>⚡ 一句话秒懂</strong>（原地批注）· <strong>🟡 圈入清单</strong> · <strong>🌿 开分支深挖</strong> · <strong>📖 解释</strong>；开启右上角「🔍 查词」后，划词可直接解释或先入队列。</div>' +
@@ -1625,6 +1659,31 @@ window.__ModuleLoader__.load({
         '      <div data-cl="tree-container" class="tree-container"></div>' +
         '    </section>' +
         '    <section data-cl="tab-profile" class="hidden">' +
+        '      <div data-cl="profile-attn" class="profile-attn hidden"></div>' +
+        '      <div class="card card-hero">' +
+        '        <div class="card-header"><h3>✨ 多途径建档 / 补充我的知识</h3><span class="section-badge">先总结 · 再审核</span></div>' +
+        '        <p class="muted-text small-gap">自由输入你会什么、粘贴 B 站视频链接或本地课件/项目路径。AI 会先总结草稿给你审核后再写入。</p>' +
+        '        <textarea data-cl="multi-source" data-draft-key="pf:multi-source" class="textarea" rows="3" placeholder="例如：会一点 C++，知道函数和指针；刚看完某个 B 站视频或课件…"></textarea>' +
+        '        <div class="form-actions" style="margin-top:8px;"><button data-cl="btn-multi-source" class="btn btn-accent btn-sm" type="button">🤖 发给 AI 总结成画像草稿</button><span data-cl="profile-path" class="muted-text path-hint"></span></div>' +
+        '      </div>' +
+        '      <div class="card"><div class="card-header"><h3>我的技能与知识领域</h3><span data-cl="skills-count" class="pill-subtle">0</span></div><div data-cl="skills-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-skill-domain" data-draft-key="pf:new-skill-domain" class="input" placeholder="领域（如：C++）"/><input data-cl="new-skill-level" data-draft-key="pf:new-skill-level" class="input" placeholder="程度（如：入门）"/><input data-cl="new-skill-notes" data-draft-key="pf:new-skill-notes" class="input span-2" placeholder="懂什么 / 具体说明"/><button data-cl="btn-add-skill" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加技能</button></div></div>' +
+        '      <div class="card"><div class="card-header"><h3>🧭 接受习惯</h3><span class="pill-subtle">AI 从对话里学到的偏好</span></div>' +
+        '        <div data-cl="habit-list" class="tag-list"></div>' +
+        '        <div class="inline-add-row"><input data-cl="new-habit" data-draft-key="pf:new-habit" class="input" placeholder="如：先讲例子再看原理 / 一次别超过 5 条…"/><button data-cl="btn-add-habit" class="btn btn-secondary btn-sm" type="button">添加</button></div>' +
+        '        <div class="pf-habit-actions"><button data-cl="btn-infer-habits" class="btn btn-accent btn-sm" type="button">🧭 让 AI 总结我的接受习惯</button></div>' +
+        '        <p class="muted-text pf-habit-hint">讲解和「画像直答」会按这些习惯调整；AI 只能出草稿，你审核后才写入。</p></div>' +
+        '      <div class="card">' +
+        '        <div class="card-header"><h3>表达偏好</h3><span data-cl="profile-updated" class="muted-text"></span></div>' +
+        '        <div class="prefs-grid">' +
+        '          <div class="form-field"><label>默认讲解深度</label><select data-cl="pf-depth" class="input"><option value="L1 鸟瞰速通版">L1 鸟瞰速通版</option><option value="L2 原理通俗版">L2 原理通俗版</option><option value="L3 底层逻辑与取舍版">L3 底层逻辑与取舍版</option><option value="L4 源码/细节精读版">L4 源码/细节精读版</option></select></div>' +
+        '          <div class="form-field"><label>默认演示模式</label><select data-cl="pf-step-mode" class="input"><option value="step">👣 逐块精读</option><option value="expand">📖 全部展开</option></select></div>' +
+        '        </div>' +
+        '        <button data-cl="btn-save-prefs" class="btn btn-primary btn-sm" type="button">💾 保存偏好</button>' +
+        '      </div>' +
+        '      <div class="card"><div class="card-header"><h3>我做过的项目与实现方式</h3><span data-cl="projects-count" class="pill-subtle">0</span></div><div data-cl="projects-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-proj-name" data-draft-key="pf:new-proj-name" class="input span-2" placeholder="项目名称"/><input data-cl="new-proj-detail" data-draft-key="pf:new-proj-detail" class="input span-2" placeholder="怎么实现的"/><button data-cl="btn-add-project" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加项目</button></div></div>' +
+        '      <div class="card"><div class="card-header"><h3>我学过的资料来源</h3><span data-cl="sources-count" class="pill-subtle">0</span></div><div data-cl="sources-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-src-type" data-draft-key="pf:new-src-type" class="input" placeholder="类型（如：B站视频）"/><input data-cl="new-src-title" data-draft-key="pf:new-src-title" class="input" placeholder="标题或链接"/><input data-cl="new-src-takeaways" data-draft-key="pf:new-src-takeaways" class="input span-2" placeholder="提炼知识点（可选）"/><button data-cl="btn-add-source" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加资料</button></div></div>' +
+        '      <div class="card"><div class="card-header"><h3>已掌握概念库</h3><span data-cl="mastered-count" class="pill-subtle">0</span></div><div data-cl="mastered-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-m-domain" data-draft-key="pf:new-m-domain" class="input" placeholder="领域"/><input data-cl="new-m-concept" data-draft-key="pf:new-m-concept" class="input" placeholder="概念名"/><input data-cl="new-m-intuition" data-draft-key="pf:new-m-intuition" class="input span-2" placeholder="一句话直觉"/><button data-cl="btn-add-mastered" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加已掌握</button></div></div>' +
+        '      <div class="card"><div class="card-header"><h3>待补课 / 薄弱点</h3></div><div data-cl="weakness-list" class="tag-list"></div><div class="inline-add-row"><input data-cl="new-weakness" data-draft-key="pf:new-weakness" class="input" placeholder="输入觉得抽象的概念…"/><button data-cl="btn-add-weakness" class="btn btn-secondary btn-sm" type="button">添加</button></div></div>' +
         '      <div class="card card-profile-meta">' +
         '        <div class="card-header"><h3>🧠 知识地图整理</h3><span class="section-badge">先预览 · 再应用</span></div>' +
         '        <div data-cl="profile-stats" class="profile-stats"></div>' +
@@ -1660,36 +1719,12 @@ window.__ModuleLoader__.load({
         '        <div data-cl="compact-preview" class="preview-box compact-preview hidden"></div>' +
         '        <div data-cl="draft-preview" class="preview-box draft-preview hidden"></div>' +
         '      </div>' +
-        '      <div class="card card-hero">' +
-        '        <div class="card-header"><h3>✨ 多途径建档 / 补充我的知识</h3><span class="section-badge">先总结 · 再审核</span></div>' +
-        '        <p class="muted-text small-gap">自由输入你会什么、粘贴 B 站视频链接或本地课件/项目路径。AI 会先总结草稿给你审核后再写入。</p>' +
-        '        <textarea data-cl="multi-source" data-draft-key="pf:multi-source" class="textarea" rows="3" placeholder="例如：会一点 C++，知道函数和指针；刚看完某个 B 站视频或课件…"></textarea>' +
-        '        <div class="form-actions" style="margin-top:8px;"><button data-cl="btn-multi-source" class="btn btn-accent btn-sm" type="button">🤖 发给 AI 总结成画像草稿</button><span data-cl="profile-path" class="muted-text path-hint"></span></div>' +
-        '      </div>' +
-        '      <div class="card">' +
-        '        <div class="card-header"><h3>表达偏好</h3><span data-cl="profile-updated" class="muted-text"></span></div>' +
-        '        <div class="prefs-grid">' +
-        '          <div class="form-field"><label>默认讲解深度</label><select data-cl="pf-depth" class="input"><option value="L1 鸟瞰速通版">L1 鸟瞰速通版</option><option value="L2 原理通俗版">L2 原理通俗版</option><option value="L3 底层逻辑与取舍版">L3 底层逻辑与取舍版</option><option value="L4 源码/细节精读版">L4 源码/细节精读版</option></select></div>' +
-        '          <div class="form-field"><label>默认演示模式</label><select data-cl="pf-step-mode" class="input"><option value="step">👣 逐块精读</option><option value="expand">📖 全部展开</option></select></div>' +
-        '        </div>' +
-        '        <button data-cl="btn-save-prefs" class="btn btn-primary btn-sm" type="button">💾 保存偏好</button>' +
-        '      </div>' +
-        '      <div class="card"><div class="card-header"><h3>我的技能与知识领域</h3><span data-cl="skills-count" class="pill-subtle">0</span></div><div data-cl="skills-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-skill-domain" data-draft-key="pf:new-skill-domain" class="input" placeholder="领域（如：C++）"/><input data-cl="new-skill-level" data-draft-key="pf:new-skill-level" class="input" placeholder="程度（如：入门）"/><input data-cl="new-skill-notes" data-draft-key="pf:new-skill-notes" class="input span-2" placeholder="懂什么 / 具体说明"/><button data-cl="btn-add-skill" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加技能</button></div></div>' +
-        '      <div class="card"><div class="card-header"><h3>我做过的项目与实现方式</h3><span data-cl="projects-count" class="pill-subtle">0</span></div><div data-cl="projects-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-proj-name" data-draft-key="pf:new-proj-name" class="input span-2" placeholder="项目名称"/><input data-cl="new-proj-detail" data-draft-key="pf:new-proj-detail" class="input span-2" placeholder="怎么实现的"/><button data-cl="btn-add-project" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加项目</button></div></div>' +
-        '      <div class="card"><div class="card-header"><h3>我学过的资料来源</h3><span data-cl="sources-count" class="pill-subtle">0</span></div><div data-cl="sources-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-src-type" data-draft-key="pf:new-src-type" class="input" placeholder="类型（如：B站视频）"/><input data-cl="new-src-title" data-draft-key="pf:new-src-title" class="input" placeholder="标题或链接"/><input data-cl="new-src-takeaways" data-draft-key="pf:new-src-takeaways" class="input span-2" placeholder="提炼知识点（可选）"/><button data-cl="btn-add-source" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加资料</button></div></div>' +
-        '      <div class="card"><div class="card-header"><h3>已掌握概念库</h3><span data-cl="mastered-count" class="pill-subtle">0</span></div><div data-cl="mastered-list" class="item-list"></div><div class="inline-add-grid"><input data-cl="new-m-domain" data-draft-key="pf:new-m-domain" class="input" placeholder="领域"/><input data-cl="new-m-concept" data-draft-key="pf:new-m-concept" class="input" placeholder="概念名"/><input data-cl="new-m-intuition" data-draft-key="pf:new-m-intuition" class="input span-2" placeholder="一句话直觉"/><button data-cl="btn-add-mastered" class="btn btn-secondary span-2 btn-sm" type="button">＋ 添加已掌握</button></div></div>' +
-        '      <div class="card"><div class="card-header"><h3>待补课 / 薄弱点</h3></div><div data-cl="weakness-list" class="tag-list"></div><div class="inline-add-row"><input data-cl="new-weakness" data-draft-key="pf:new-weakness" class="input" placeholder="输入觉得抽象的概念…"/><button data-cl="btn-add-weakness" class="btn btn-secondary btn-sm" type="button">添加</button></div></div>' +
-        '      <div class="card"><div class="card-header"><h3>🧭 接受习惯</h3><span class="pill-subtle">AI 从对话里学到的偏好</span></div>' +
-        '        <div data-cl="habit-list" class="tag-list"></div>' +
-        '        <div class="inline-add-row"><input data-cl="new-habit" data-draft-key="pf:new-habit" class="input" placeholder="如：先讲例子再看原理 / 一次别超过 5 条…"/><button data-cl="btn-add-habit" class="btn btn-secondary btn-sm" type="button">添加</button></div>' +
-        '        <div class="pf-habit-actions"><button data-cl="btn-infer-habits" class="btn btn-accent btn-sm" type="button">🧭 让 AI 总结我的接受习惯</button></div>' +
-        '        <p class="muted-text pf-habit-hint">讲解和「画像直答」会按这些习惯调整；AI 只能出草稿，你审核后才写入。</p></div>' +
         '    </section>' +
         '    <section data-cl="tab-code" class="hidden">' +
         '      <div data-cl="wb-code-root"></div>' +
         '    </section>' +
         '    <section data-cl="tab-accept" class="hidden">' +
-        '      <div data-cl="wb-accept-root"></div>' +
+        '      <div data-cl="wb-accept-root" class="wb-accept-root"></div>' +
         '    </section>' +
         '  </main>' +
         '</div>' +
@@ -2862,7 +2897,21 @@ window.__ModuleLoader__.load({
           b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         const courseOpts = q('start-course-opts');
+        const advBox = q('start-advanced');
+        // v1.5.2：开始页首屏只留模式 + 主按钮；框架/深度/按需展开收进默认收起的 details（仅 course 模式有用）。
+        if (advBox) advBox.classList.toggle('hidden', mode !== 'course');
         if (courseOpts) courseOpts.classList.toggle('hidden', mode !== 'course');
+        const advSummary = q('start-adv-summary');
+        if (advSummary) {
+          const fw = currentStartFramework();
+          const fwIcon = fw && fw.icon ? String(fw.icon) : '🧭';
+          const fwName = fw && fw.name ? String(fw.name) : (fw && fw.id ? String(fw.id) : '项目拆解');
+          const depth = currentStartDepth();
+          const dHit = FW_DEPTH_OPTIONS.find((o) => o[0] === depth);
+          const depthLabel = dHit ? dHit[1] : depth;
+          const skel = !!(st.startOpts && st.startOpts.skeleton);
+          advSummary.textContent = '当前：' + fwIcon + ' ' + fwName + ' · ' + depthLabel + ' · ' + (skel ? '按需展开版' : '完整版') + ' — 展开调整';
+        }
         const startBtn = q('btn-start');
         if (startBtn) startBtn.textContent = START_BTN_LABEL[mode] || START_BTN_LABEL.course;
         const box = q('start-depth');
@@ -4002,7 +4051,7 @@ window.__ModuleLoader__.load({
         const archived = sumCounts(ac);
         const kb = ps && typeof ps.bytes === 'number' ? fmtBytes(ps.bytes) : '—';
         const last = ps && ps.lastCompactAt ? fmtTime(ps.lastCompactAt) : '—';
-        return cnt('skills') + ' 类技能 · ' + cnt('projects') + ' 项目 · ' + cnt('sources') + ' 资料 · ' + cnt('mastered') + ' 已掌握 · 接受习惯 ' + cnt('habits') + ' · ' + kb + ' · 归档 ' + archived + ' 条 · 上次整理：' + last;
+        return cnt('skills') + ' 类技能 · ' + cnt('projects') + ' 项目 · ' + cnt('sources') + ' 资料 · ' + cnt('mastered') + ' 已掌握 · ' + cnt('habits') + ' 条习惯 · ' + kb + ' · 归档 ' + archived + ' 条 · 上次整理：' + last;
       }
       // v1.5.1：学习信号自动统计（只读展示；数据来自 /state.usageStats，不写回）。
       function usageStatsText() {
@@ -4165,6 +4214,22 @@ window.__ModuleLoader__.load({
         });
       }
       function renderProfileMeta() {
+        // v1.5.2：整理卡移到知识地图末尾后，顶部给一行待办提示（有待审草稿 / 超阈值时才出现）。
+        const attn = q('profile-attn');
+        if (attn) {
+          const hasDraft = !!(st.profileMeta.profileDraft && typeof st.profileMeta.profileDraft === 'object');
+          const over = !!(st.profileMeta.profileStats && st.profileMeta.profileStats.overThreshold);
+          const bits = [];
+          if (hasDraft) bits.push('📝 有待审核的画像草稿');
+          if (over) bits.push('📈 已超过整理阈值');
+          if (bits.length) {
+            attn.textContent = bits.join(' / ') + ' — 见下方「知识地图整理」';
+            attn.classList.remove('hidden');
+          } else {
+            attn.textContent = '';
+            attn.classList.add('hidden');
+          }
+        }
         const ps = q('profile-stats');
         if (ps) ps.textContent = profileStatsText();
         const us = q('usage-stats');
@@ -4228,7 +4293,9 @@ window.__ModuleLoader__.load({
 
       function renderTray() {
         const tray = q('tray');
-        if (!st.currentLesson) { tray.classList.add('hidden'); return; }
+        if (!tray) return;
+        // v1.5.2：底部托盘（不懂清单 / 导出 / 分支精讲）只在「学习画板」且有课时显示。
+        if (!st.currentLesson || st.activeTab !== 'reader') { tray.classList.add('hidden'); return; }
         tray.classList.remove('hidden');
         const list = getHighlights();
         q('tray-count').textContent = String(list.length);
@@ -4423,6 +4490,8 @@ window.__ModuleLoader__.load({
         q('tab-accept').classList.toggle('hidden', name !== 'accept');
         saveSessionTab(name);
         syncUiState();
+        // v1.5.2：托盘按页显隐（切到 code/accept/profile/tree 隐藏，回 reader 显示）。
+        renderTray();
       }
 
       // ---------- 选区 → 浮层 / 查词确认条 ----------
@@ -5783,6 +5852,8 @@ window.__ModuleLoader__.load({
       function updateLookupButton() {
         const lb = q('btn-lookup');
         if (!lb) return;
+        // v1.5.2：没有打开的课时隐藏「🔍 查词」，避免空态出现无效按钮。
+        lb.classList.toggle('hidden', !st.currentLesson);
         lb.classList.toggle('is-active', !!st.lookupMode);
         lb.setAttribute('aria-pressed', st.lookupMode ? 'true' : 'false');
         lb.title = st.lookupMode ? '查词模式已开启：划词后直接进入解释确认' : '查词模式已关闭：划词弹出快捷菜单';
@@ -5896,7 +5967,12 @@ window.__ModuleLoader__.load({
     }
 
     // notify.kind → 应该跳到的标签（与 B5 文案表一致）。
-    function mapNotifyTab(kind) {
+    // v1.5.2：workbench 通知带 targetTab（accept / code），优先按它路由。
+    function mapNotifyTab(kind, notify) {
+      if (notify && typeof notify === 'object') {
+        const tt = String(notify.targetTab == null ? '' : notify.targetTab);
+        if (tt === 'accept' || tt === 'code') return tt;
+      }
       const k = String(kind == null ? '' : kind);
       if (k === 'workbench') return 'code';
       if (k === 'profile-draft' || k === 'profile') return 'profile';
@@ -5916,9 +5992,16 @@ window.__ModuleLoader__.load({
         sub = '点「查看」打开学习画板';
         icon = '🎉';
       } else if (kind === 'workbench') {
-        text = title ? ('《' + title + '》的代码辅助理解/项目验收已更新') : '工作台已更新';
-        sub = '点「查看」打开代码辅助理解';
-        icon = '🧭';
+        // v1.5.2：按 targetTab 区分「项目验收」与「代码辅助理解」，别再让验收更新显示成代码页文案。
+        if (mapNotifyTab(kind, n) === 'accept') {
+          text = title ? ('《' + title + '》的项目验收已更新') : '项目验收已更新';
+          sub = '点「查看」打开项目验收';
+          icon = '✅';
+        } else {
+          text = title ? ('《' + title + '》的代码辅助理解已更新') : '代码辅助理解已更新';
+          sub = '点「查看」打开代码辅助理解';
+          icon = '🧭';
+        }
       } else if (kind === 'profile-draft') {
         text = '画像草稿已生成，等你审核';
         sub = '去「知识地图」看看';
@@ -5937,7 +6020,7 @@ window.__ModuleLoader__.load({
         title: text,
         sub,
         icon,
-        tab: mapNotifyTab(kind),
+        tab: mapNotifyTab(kind, n),
         sessionId: String(n.sessionId || ''),
         lessonId: String(n.lessonId || ''),
       };
@@ -5954,7 +6037,7 @@ window.__ModuleLoader__.load({
         const ui = typeof window !== 'undefined' ? window.__clUiState : null;
         if (!ui || !ui.sessionId) return false;
         if (notify && notify.sessionId && ui.sessionId !== notify.sessionId) return false;
-        const want = (notify && notify.tab) || 'reader';
+        const want = (notify && (notify.tab || notify.targetTab)) || 'reader';
         if (want === 'code') { if (!(ui.tab === 'code' || ui.tab === 'accept')) return false; }
         else if (ui.tab !== want) return false;
         if (notify && notify.lessonId && ui.lessonId !== notify.lessonId) return false;
@@ -6027,11 +6110,10 @@ window.__ModuleLoader__.load({
             const notify = Object.assign({}, rawN, {
               sessionId: rawN.sessionId || msg.sessionId || '',
               lessonId: rawN.lessonId || msg.lessonId || '',
-              tab: mapNotifyTab(rawN.kind),
+              tab: mapNotifyTab(rawN.kind, rawN),
             });
             const cur = getCurSid();
             if (notify.sessionId && cur && notify.sessionId !== cur) return;
-            if (notify.sessionId && !cur) return;
             if (isOnCorrespondingPage(notify)) return;
             if (!alive) return;
             const item = noticeItemOf(notify);
@@ -6056,7 +6138,8 @@ window.__ModuleLoader__.load({
       }, []);
       if (!notices.length) return null;
       const openNotice = (n) => {
-        const tab = mapNotifyTab(n.kind);
+        // n.tab 是 noticeItemOf（mapNotifyTab(kind, notify)）算好的目标页；缺省再回落一次。
+        const tab = (n && n.tab) || mapNotifyTab(n && n.kind);
         try {
           window.__clPendingOpen = { sessionId: n.sessionId || '', lessonId: n.lessonId || '', tab };
         } catch { /* ignore */ }
