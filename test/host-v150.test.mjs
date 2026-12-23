@@ -97,7 +97,7 @@ function makeFrameworkStore() {
 // ---------------------------------------------------------------------------
 
 test('v1.5.0 行为不回归：VERSION 升到 1.5.4，共 11 个工具，第 11 个是 custom_learning_framework，预算仍 ≤6200', async (t) => {
-  assert.equal(VERSION, '1.5.4');
+  assert.equal(VERSION, '1.5.5');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   assert.equal(RENDER_BUDGET, 2400);

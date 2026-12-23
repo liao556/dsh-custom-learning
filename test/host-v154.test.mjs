@@ -56,7 +56,7 @@ function makeRes() {
 }
 
 test('v1.5.4：VERSION=1.5.4，SKILL_BODY 瘦身至 < 7000 且去掉核心死板表述', () => {
-  assert.equal(VERSION, '1.5.4');
+  assert.equal(VERSION, '1.5.5');
   assert.ok(SKILL_BODY.length < 7000, `expected SKILL_BODY < 7000, got ${SKILL_BODY.length}`);
   assert.ok(SKILL_BODY.includes('独立后台通道'));
   assert.ok(SKILL_BODY.includes('painPoint 与 highlights 选填'));

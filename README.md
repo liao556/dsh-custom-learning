@@ -1,6 +1,6 @@
 # 定制化学习（dsh-custom-learning）· 把 AI 刚做完的项目，讲成你看得懂的课
 
-> DeepSeek Harness（DSH）插件 · 当前版本 **1.5.4** · MIT · Node ≥ 20 · 零第三方依赖
+> DeepSeek Harness（DSH）插件 · 当前版本 **1.5.5** · MIT · Node ≥ 20 · 零第三方依赖
 
 AI 帮你写完代码、做完项目，你能看见它跑起来，却说不太清它怎么运作、哪一步可能出问题。**让 AI 拿自己的项目给你上一门课**：先在右侧看到 30 秒客户视角的推介页，再每次一张短卡片逐块精讲，配合划词、分支、复述，把「代码辅助理解」和「项目验收」单独摊开看。
 
@@ -115,7 +115,9 @@ node scripts/install.mjs
 - **多途径建档**：手动补充、从对话推断（只认你自己组织语言的证据，每条带置信度、原话证据和来源徽章）、导入画像；AI 只出草稿，你审核后才会写入。
 - **🧭 接受习惯**：AI 从对话里总结你「怎么学最顺」（每条 ≤40 字、最多 20 条），比如「先给例子再讲原理」「一次别超过 5 条要点」；可手动增删，也可点「让 AI 总结我的接受习惯」出草稿。审核后才生效，讲解、分支、复述反馈和画像直答都会照它调整。
 - **整理不丢内容**：条数 / 字节数 / 归档数一眼看到；超过阈值时自动整理（只在本机做、24 小时最多一次、应用前自动写快照，可「撤销上次整理」）；想先看效果可以点「整理画像预览」；「🤖 让 AI 精简草稿」默认走**独立后台通道**（直接用你当前选的模型/服务调一次 `llm.stream`，不占用当前对话上下文，直出草稿待审核；失败时才会提示你选择去新窗口发或改发当前对话）；它也只出草稿，不会直接改档案。
+- **🔍 看草稿改了什么**：AI 精简草稿卡片上有「🔍 查看改了什么（逐条对比）→」：弹层里逐类列出 新增 / 修改（字段旧→新）/ 移除合并 / 未变，只预览不改档案；也可以直接在弹层里点「应用草稿」，或关闭 / 点背景 / 按 Esc 退出。
 - **画像导出 / 导入**：JSON bundle（技能、项目、来源、已掌握、待补、接受习惯、历史、偏好、设置、草稿备份）；导入先预览，可选合并或覆盖，应用前自动存快照。
+- **📋 复制为通用提示词**：工具栏点「📋 复制为通用提示词」会把当前画像（偏好 / 技能 / 项目 / 来源 / 已掌握 / 薄弱点 / 接受习惯）拼成一段 Markdown 复制到剪贴板，粘贴到**网页版 DeepSeek 或任何 AI** 的对话开头就能用。JSON bundle 只能在 DSH 的定制化学习里导入，网页版 DeepSeek 不认它。
 - **学习信号**：自动统计共几课、深度分布、分支 / 复述 / 圈注 / 划词 / 工作台次数——零 token，只作参考，不代替你的判断。
 
 ### 课程留得住：版本、课程包、导出
@@ -179,43 +181,43 @@ node scripts/install.mjs
 > 如果你之前用 pnpm 装过：脚本会把 `node_modules` 里的旧真实目录先改名备份再换成链接，旧链接会直接重建，不用先卸载。
 </details>
 
-## 回退到旧版（v1.5.2 等）
+## 回退到旧版（v1.5.4 等）
 
 `releases/` 里的快照和 git tag 都保留着，**是为了随时能回退**，不是历史包袱（不会删）。
 
 **方式一：git tag（推荐）**——在克隆目录里切 tag，插件目录的链接会跟着走，重启 DSH 即生效：
 
 ```bash
-git checkout v1.5.2     # 回退到 v1.5.2
-# 想回新版：git checkout v1.5.3（或 main），再重启 DSH
+git checkout v1.5.4     # 回退到 v1.5.4
+# 想回新版：git checkout v1.5.5（或 main），再重启 DSH
 ```
 
-**方式二：`releases/` 快照（不依赖 git 历史）**——`releases/v1.5.2/` 是当年 v1.5.2 的完整插件文件。快照没带安装器：把主仓库的 `scripts/install.mjs` 复制进快照的 `scripts/`，用它运行一次，插件链接就切到快照；切回时再跑主仓库的 `node scripts/install.mjs`。
+**方式二：`releases/` 快照（不依赖 git 历史）**——`releases/v1.5.4/` 是当年 v1.5.4 的完整插件文件。快照没带安装器：把主仓库的 `scripts/install.mjs` 复制进快照的 `scripts/`，用它运行一次，插件链接就切到快照；切回时再跑主仓库的 `node scripts/install.mjs`。
 
 ```bash
-cp -r releases/v1.5.2 ~/dsh-custom-learning-1.5.2
-mkdir -p ~/dsh-custom-learning-1.5.2/scripts
-cp scripts/install.mjs ~/dsh-custom-learning-1.5.2/scripts/
-node ~/dsh-custom-learning-1.5.2/scripts/install.mjs
+cp -r releases/v1.5.4 ~/dsh-custom-learning-1.5.4
+mkdir -p ~/dsh-custom-learning-1.5.4/scripts
+cp scripts/install.mjs ~/dsh-custom-learning-1.5.4/scripts/
+node ~/dsh-custom-learning-1.5.4/scripts/install.mjs
 # 切回新版：cd 回主仓库，node scripts/install.mjs
 ```
 
 （profile 不在默认的 desktop 就加 `--profile <你的 profile>`；Windows 用资源管理器或 PowerShell 的 `Copy-Item` / `New-Item -ItemType Directory` 做等价复制即可；`~` 是你的用户目录。）
 
-回退前建议先备份 `~/.dsh/custom-learning-data/` 和个人知识地图。v1.5.3 没改数据结构（只松了文案 / SKILL / 框架 guide），v1.5.2 完全能读；v1.5.2 相比 v1.5.1 新增的会话 ↔ 课程关联（`session-links.json`）旧版不认识，回退后该功能暂不生效，文件会保留。更老的版本（≤ v1.5.0）不认识画像里的「接受习惯」等新分类，回退前务必备份画像。
+回退前建议先备份 `~/.dsh/custom-learning-data/` 和个人知识地图。v1.5.5 没改数据结构（只加了界面里的草稿对比和复制提示词），v1.5.4 完全能读；v1.5.4 新增的「独立通道精简」只在 v1.5.4+ 有，回退到 v1.5.3 后该按钮会消失、草稿与画像数据不变。v1.5.2 相比 v1.5.1 新增的会话 ↔ 课程关联（`session-links.json`）旧版不认识，回退后该功能暂不生效，文件会保留。更老的版本（≤ v1.5.0）不认识画像里的「接受习惯」等新分类，回退前务必备份画像。
 
 ## 开发与测试
 
 ```bash
-node --test test/*.test.mjs        # 全量单测：v1.5.3 共 296 项，全部在临时目录跑，不碰真实数据
+node --test test/*.test.mjs        # 全量单测：v1.5.5 共 305 项，全部在临时目录跑，不碰真实数据
 node --check client.js             # 客户端语法检查
 node --check lib/index.js          # 服务端语法检查
 node test/measure-tools.mjs        # 工具定义字符数：11 个工具，总预算 6200
 node scripts/install-selftest.mjs  # 安装器自测：18 个场景，全程临时目录，不碰真实 ~/.dsh
 ```
 
-- **单测**：`node --test test/*.test.mjs`，v1.5.3 共 296 项，全部通过（2026-12-23 实测；具体数量以运行输出为准，文件在 `test/`，每个用例都在临时目录里跑）。
-- **工具预算**：11 个工具、总预算 6200 字符；当前实测 5399（`name→output` 口径）/ 5586（`register({→output` 口径），render 891（预算 2400）。改工具定义后重跑 `node test/measure-tools.mjs` 看实测。
+- **单测**：`node --test test/*.test.mjs`，v1.5.5 共 305 项，全部通过（2026-12-23 实测；具体数量以运行输出为准，文件在 `test/`，每个用例都在临时目录里跑）。
+- **工具预算**：11 个工具、总预算 6200 字符；当前实测 5367（`name→output` 口径）/ 5554（`register({→output` 口径），render 891（预算 2400）。改工具定义后重跑 `node test/measure-tools.mjs` 看实测。
 - **冒烟测试**在开发工作区的 `../versions/smoke/`，不在仓库里；性能基准 `bench.mjs` 依赖快照数据，同样没随仓库带上，属可选。
 - **安装器**：`node scripts/install.mjs --dry-run` 可先看要改什么；`--profile <dir>`、`DSH_HOME`、`DSH_PROFILE_DIR` 的用法见 `node scripts/install.mjs --help`，自测覆盖首次安装、幂等、自动探测、错误链接、断链、真实目录备份、错误输入与版本回退。
 - **变更历史**见 [CHANGELOG.md](CHANGELOG.md)：v1.0 先当客户再逐块学 → v1.1 术语卡与知识地图 → v1.2 版本历史、课程包、分支、文件查看 → v1.3–v1.4 代码辅助理解、项目验收、会话隔离与通知 → v1.5 三模式、学习框架、接受习惯。

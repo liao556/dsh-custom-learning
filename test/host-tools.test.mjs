@@ -667,5 +667,5 @@ test('update_profile：replace* 与原有字段原样透传，广播并返回路
 });
 
 test('VERSION 为 1.5.4', () => {
-  assert.equal(VERSION, '1.5.4');
+  assert.equal(VERSION, '1.5.5');
 });

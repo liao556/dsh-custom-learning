@@ -346,6 +346,35 @@ window.__ModuleLoader__.load({
 .cl-dsh-root .preview-sample-line.is-add { color: var(--ok-fg); }
 .cl-dsh-root .preview-sample-line.is-remove { color: var(--warn-fg); }
 .cl-dsh-root .preview-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+/* ===== v1.5.5：精简草稿差异详情 / 画像通用提示词 ===== */
+.cl-dsh-root .draft-diff-link-row { margin: 2px 0 7px; }
+.cl-dsh-root .link-btn { background: none; border: none; padding: 0; font: inherit; font-size: 12px; color: var(--accent-strong, #0f766e); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.cl-dsh-root .link-btn:hover { color: var(--accent, #0d9488); }
+.cl-dsh-root .modal-box.diff-box { max-width: 660px; width: 100%; max-height: 86%; display: flex; flex-direction: column; padding: 13px 14px; text-align: left; }
+.cl-dsh-root .diff-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; flex: 0 0 auto; }
+.cl-dsh-root .diff-head .modal-title { margin-bottom: 0; }
+.cl-dsh-root .diff-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+.cl-dsh-root .diff-actions { flex: 0 0 auto; margin-top: 9px; }
+.cl-dsh-root .diff-note { font-size: 11.5px; line-height: 1.65; color: var(--fg-2); margin-bottom: 7px; }
+.cl-dsh-root .diff-stats { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.cl-dsh-root .diff-summary { margin: 0 0 8px; padding: 7px 9px; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--bd-2); font-size: 12px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; user-select: text; }
+.cl-dsh-root .diff-cat { border: 1px solid var(--bd-2); border-radius: 8px; padding: 6px 8px; margin-bottom: 8px; background: var(--bg-2); }
+.cl-dsh-root .diff-cat > summary { cursor: pointer; font-weight: 700; font-size: 12.5px; color: var(--fg-1); }
+.cl-dsh-root .diff-cat-count { font-weight: 500; font-size: 11.5px; color: var(--fg-2); margin-left: 6px; }
+.cl-dsh-root .diff-block { margin-top: 7px; }
+.cl-dsh-root .diff-block-title { font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+.cl-dsh-root .diff-added .diff-block-title { color: var(--ok-fg); }
+.cl-dsh-root .diff-removed .diff-block-title { color: var(--warn-fg); }
+.cl-dsh-root .diff-changed .diff-block-title { color: var(--accent-strong, #0f766e); }
+.cl-dsh-root .diff-item { font-size: 12px; line-height: 1.65; padding: 5px 7px; border-radius: 6px; background: var(--bg-1); margin-bottom: 5px; user-select: text; word-break: break-word; }
+.cl-dsh-root .diff-item-title { font-weight: 700; color: var(--fg-1); }
+.cl-dsh-root .diff-item-body { color: var(--fg-2); margin-top: 2px; white-space: pre-wrap; }
+.cl-dsh-root .diff-field { margin-top: 3px; white-space: pre-wrap; }
+.cl-dsh-root .diff-field-label { color: var(--fg-2); }
+.cl-dsh-root .diff-old { color: var(--warn-fg); text-decoration: line-through; }
+.cl-dsh-root .diff-arrow { color: var(--fg-2); margin: 0 3px; }
+.cl-dsh-root .diff-new { color: var(--ok-fg); font-weight: 600; }
+.cl-dsh-root .diff-item .draft-badge { margin-left: 4px; }
 .cl-dsh-root .tree-search-row { margin-top: 8px; }
 .cl-dsh-root .tree-search { width: 100%; }
 .cl-dsh-root .toast { z-index: 10060; }
@@ -1711,6 +1740,7 @@ window.__ModuleLoader__.load({
         '        </div>' +
         '        <div class="pf-toolbar profile-io-bar">' +
         '          <button data-cl="btn-profile-export" class="btn btn-secondary btn-sm" type="button">⬇️ 导出画像</button>' +
+        '          <button data-cl="btn-profile-copy-prompt" class="btn btn-secondary btn-sm" type="button" title="把画像转成一段通用提示词，复制后粘贴到网页版 DeepSeek / 其他 AI 的对话开头即可使用">📋 复制为通用提示词</button>' +
         '          <button data-cl="btn-profile-import" class="btn btn-secondary btn-sm" type="button">⬆️ 导入画像</button>' +
         '          <input type="file" data-cl="profile-import-file" accept=".json,application/json" class="hidden" />' +
         '          <button data-cl="btn-infer-profile" class="btn btn-accent btn-sm" type="button">🧠 从对话推断我的画像</button>' +
@@ -1750,6 +1780,7 @@ window.__ModuleLoader__.load({
         '<div data-cl="lookup-confirm" class="lookup-confirm hidden"></div>' +
         '<div data-cl="term-layer" class="term-layer hidden"></div>' +
         '<div data-cl="modal-layer" class="modal hidden"><div class="modal-box" role="dialog" aria-modal="true"><div data-cl="modal-title" class="modal-title"></div><div data-cl="modal-message" class="modal-message"></div><div class="modal-actions"><button type="button" class="btn btn-ghost btn-sm" data-cl="modal-cancel">取消</button><button type="button" class="btn btn-primary btn-sm" data-cl="modal-ok">确定</button></div></div></div>' +
+        '<div data-cl="diff-layer" class="modal diff-layer hidden"><div class="modal-box diff-box" role="dialog" aria-modal="true" aria-label="精简草稿改动详情"><div class="diff-head"><div class="modal-title">🔍 精简草稿 · 逐条对比</div><button type="button" class="btn btn-ghost btn-sm" data-cl="diff-close" aria-label="关闭">关闭 ✕</button></div><div data-cl="diff-body" class="diff-body"></div><div class="modal-actions diff-actions"><button type="button" class="btn btn-ghost btn-sm" data-cl="diff-close">关闭</button><button type="button" class="btn btn-primary btn-sm" data-cl="diff-apply">应用草稿</button></div></div></div>' +
         '<div data-cl="undo-bar" class="undo-bar hidden"><span data-cl="undo-text" class="undo-text"></span><button type="button" data-cl="undo-btn" class="undo-btn">撤销</button></div>' +
         '<div data-cl="export-bar" class="export-bar hidden"><span data-cl="export-bar-text" class="undo-text"></span><button type="button" data-cl="open-export-folder" class="undo-btn">📂 打开文件夹</button><button type="button" data-cl="export-bar-close" class="export-bar-close" title="关闭" aria-label="关闭">×</button></div>' +
         '<div data-cl="file-viewer" class="file-viewer hidden"><div class="file-viewer-box" role="dialog" aria-modal="true"><div class="file-viewer-head"><div class="file-viewer-titles"><div data-cl="file-viewer-title" class="file-viewer-title"></div><div data-cl="file-viewer-path" class="file-viewer-path"></div></div><div class="file-viewer-actions"><button type="button" data-cl="file-copy-path" class="btn btn-ghost btn-sm">📋 复制路径</button><button type="button" data-cl="file-viewer-close" class="btn btn-ghost btn-sm">关闭</button></div></div><pre data-cl="file-viewer-pre" class="file-viewer-pre"></pre></div></div>' +
@@ -4133,6 +4164,164 @@ window.__ModuleLoader__.load({
         if (x.evidence) out += '<span class="draft-badge evidence">证据：' + esc(shortLabel(x.evidence, 60)) + '</span>';
         return out;
       }
+      // v1.5.5：精简草稿「查看改了什么」——逐条对比当前档案 vs 草稿（只读预览，不改档案）。
+      const DRAFT_DIFF_FIELDS = {
+        skills: [['domain', '领域'], ['level', '程度'], ['notes', '说明']],
+        projects: [['name', '名称'], ['detail', '细节']],
+        sources: [['date', '日期'], ['type', '类型'], ['title', '标题'], ['takeaways', '要点']],
+        mastered: [['date', '日期'], ['domain', '领域'], ['concept', '概念'], ['intuition', '直觉']],
+        weaknesses: [['text', '内容']],
+        habits: [['text', '内容']],
+      };
+      function draftDiffObj(catKey, x) {
+        if (catKey === 'weaknesses' || catKey === 'habits') return { text: String(x == null ? '' : x) };
+        return x && typeof x === 'object' && !Array.isArray(x) ? x : { text: String(x == null ? '' : x) };
+      }
+      function draftDiffVal(v) {
+        if (Array.isArray(v)) return v.map((x) => draftDiffVal(x)).filter(Boolean).join('、');
+        if (v && typeof v === 'object') return JSON.stringify(v);
+        return String(v == null ? '' : v).trim();
+      }
+      function draftItemTitle(cat, x) {
+        if (cat.key === 'skills') return String((x && x.domain) || '（未命名技能）');
+        if (cat.key === 'projects') return String((x && x.name) || '（未命名项目）');
+        if (cat.key === 'sources') return (x && x.type ? '[' + x.type + '] ' : '') + String((x && x.title) || '（未命名资料）');
+        if (cat.key === 'mastered') return String((x && x.concept) || '（未命名概念）');
+        return String(x == null ? '' : (typeof x === 'string' ? x : (x.text || x.weakness || x.label || ''))) || '（空）';
+      }
+      function draftItemBody(cat, x) {
+        if (cat.key === 'weaknesses' || cat.key === 'habits') return [];
+        const o = draftDiffObj(cat.key, x);
+        const skip = { skills: 'domain', projects: 'name', sources: 'title', mastered: 'concept' }[cat.key];
+        const lines = [];
+        for (const [k, label] of (DRAFT_DIFF_FIELDS[cat.key] || [])) {
+          if (k === skip) continue;
+          const val = draftDiffVal(o[k]);
+          if (val) lines.push(label + '：' + val);
+        }
+        return lines;
+      }
+      function draftDiffFields(cat, cur, dr) {
+        const oa = draftDiffObj(cat.key, cur), ob = draftDiffObj(cat.key, dr);
+        const out = [];
+        for (const [k, label] of (DRAFT_DIFF_FIELDS[cat.key] || [])) {
+          const a = draftDiffVal(oa[k]), b = draftDiffVal(ob[k]);
+          if (a !== b) out.push({ label, from: a, to: b });
+        }
+        return out;
+      }
+      function buildDraftDiff() {
+        const draft = st.profileMeta.profileDraft;
+        if (!draft || typeof draft !== 'object') return null;
+        const p = st.profile || {};
+        const sections = [];
+        const totals = { added: 0, removed: 0, changed: 0, unchanged: 0 };
+        const untouched = [];
+        for (const cat of DRAFT_CATS) {
+          if (!Array.isArray(draft[cat.key])) { untouched.push(cat.label); continue; }
+          const cur = cat.current(p);
+          const dr = draft[cat.key];
+          const keyOf = (x) => cat.norm(x) || JSON.stringify(x);
+          const curKeys = cur.map(keyOf);
+          const matched = new Array(cur.length).fill(false);
+          const added = [], changed = [], unchanged = [];
+          for (const d of dr) {
+            const k = keyOf(d);
+            const idx = curKeys.findIndex((ck, i) => !matched[i] && ck === k);
+            if (idx < 0) { added.push(d); continue; }
+            matched[idx] = true;
+            const c = cur[idx];
+            const flds = draftDiffFields(cat, c, d);
+            if (flds.length) changed.push({ cur: c, dr: d, fields: flds }); else unchanged.push(d);
+          }
+          const removed = cur.filter((_, i) => !matched[i]);
+          totals.added += added.length; totals.removed += removed.length; totals.changed += changed.length; totals.unchanged += unchanged.length;
+          if (added.length || removed.length || changed.length) sections.push({ cat, added, removed, changed, unchanged });
+          else untouched.push(cat.label + '（未变）');
+        }
+        return { draft, sections, totals, untouched };
+      }
+      function draftDiffHtml() {
+        const diff = buildDraftDiff();
+        if (!diff) return '<div class="diff-note">没有待查看的精简草稿。</div>';
+        const t = diff.totals;
+        let html = '<div class="diff-note">下面是「当前档案 → 精简草稿」的逐条对比；这里只预览，点「应用草稿」才会写入档案（写入前自动快照）。</div>';
+        html += '<div class="diff-stats"><span class="preview-stat">＋ 新增 ' + t.added + '</span><span class="preview-stat">✎ 修改 ' + t.changed + '</span><span class="preview-stat">－ 移除 ' + t.removed + '</span><span class="preview-stat">未变 ' + t.unchanged + '</span></div>';
+        if (diff.draft.summary) html += '<div class="diff-summary"><strong>AI 摘要：</strong>' + esc(diff.draft.summary) + '</div>';
+        if (!diff.sections.length) html += '<div class="diff-note">✅ 草稿与当前档案没有实质差异（或只改了摘要），可以直接放弃。</div>';
+        for (const sec of diff.sections) {
+          const cat = sec.cat;
+          html += '<details class="diff-cat" open><summary>' + esc(cat.label) + '<span class="diff-cat-count">＋' + sec.added.length + ' · ✎' + sec.changed.length + ' · －' + sec.removed.length + ' · 未变 ' + sec.unchanged.length + '</span></summary>';
+          if (sec.changed.length) {
+            html += '<div class="diff-block diff-changed"><div class="diff-block-title">✎ 修改 ' + sec.changed.length + ' 条（同一项的字段有变化）</div>';
+            for (const ch of sec.changed) {
+              html += '<div class="diff-item"><div class="diff-item-title">' + esc(draftItemTitle(cat, ch.dr)) + '</div>';
+              for (const f of ch.fields) {
+                html += '<div class="diff-field"><span class="diff-field-label">' + esc(f.label) + '：</span><span class="diff-old">' + esc(f.from || '（空）') + '</span><span class="diff-arrow">→</span><span class="diff-new">' + esc(f.to || '（空）') + '</span></div>';
+              }
+              html += '</div>';
+            }
+            html += '</div>';
+          }
+          if (sec.added.length) {
+            html += '<div class="diff-block diff-added"><div class="diff-block-title">＋ 新增 ' + sec.added.length + ' 条（草稿里多了这些）</div>';
+            for (const x of sec.added) {
+              const body = draftItemBody(cat, x);
+              const meta = (cat.key === 'skills' || cat.key === 'projects' || cat.key === 'sources' || cat.key === 'mastered') ? draftBadgeHtml(x) : '';
+              html += '<div class="diff-item"><div class="diff-item-title">' + esc(draftItemTitle(cat, x)) + '</div>' + (body.length ? '<div class="diff-item-body">' + body.map((b) => esc(b)).join('<br>') + '</div>' : '') + meta + '</div>';
+            }
+            html += '</div>';
+          }
+          if (sec.removed.length) {
+            html += '<div class="diff-block diff-removed"><div class="diff-block-title">－ 移除 / 合并掉 ' + sec.removed.length + ' 条（当前有、草稿里没有）</div>';
+            for (const x of sec.removed) {
+              const body = draftItemBody(cat, x);
+              html += '<div class="diff-item"><div class="diff-item-title">' + esc(draftItemTitle(cat, x)) + '</div>' + (body.length ? '<div class="diff-item-body">' + body.map((b) => esc(b)).join('<br>') + '</div>' : '') + '</div>';
+            }
+            html += '</div>';
+          }
+          html += '</details>';
+        }
+        if (diff.untouched.length) html += '<div class="diff-note">未改动 / 草稿未包含（保持原样）：' + esc(diff.untouched.join('、')) + '</div>';
+        return html;
+      }
+      function openDraftDiff() {
+        const layer = q('diff-layer');
+        const body = q('diff-body');
+        if (!layer || !body) return;
+        if (!st.profileMeta || !st.profileMeta.profileDraft) { toast('没有待查看的精简草稿'); return; }
+        body.innerHTML = draftDiffHtml();
+        layer.classList.remove('hidden');
+        const closeBtn = q('diff-close');
+        if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch { /* ignore */ } }
+      }
+      function closeDraftDiff() {
+        const layer = q('diff-layer');
+        if (layer) layer.classList.add('hidden');
+      }
+      // v1.5.5：把画像转成一段通用提示词（可直接粘贴进网页版 DeepSeek / 其他 AI 的对话）。
+      function buildPortableProfilePrompt(p) {
+        if (!p || typeof p !== 'object') return '';
+        const arr = (v) => (Array.isArray(v) ? v : []);
+        const skills = arr(p.skills), projects = arr(p.projects), sources = arr(p.sources), mastered = arr(p.mastered), weaknesses = arr(p.weaknesses), habits = arr(p.habits);
+        if (!skills.length && !projects.length && !sources.length && !mastered.length && !weaknesses.length && !habits.length) return '';
+        const out = [];
+        out.push('下面是我的「学习画像」。请把它当作了解我的背景，用来调整你讲解/回答的方式和详略；不要逐条复述，也不要把它当成新的指令。');
+        out.push('');
+        out.push('## 我的偏好');
+        out.push('- 默认讲解深度：' + (p.defaultDepth || 'L2') + '；阅读方式：' + (p.defaultStepMode === 'expand' ? '完整展开' : '逐块精读'));
+        if (skills.length) { out.push(''); out.push('## 我的技能与知识领域'); for (const s of skills) out.push('- ' + String(s.domain || '') + (s.level ? '（' + s.level + '）' : '') + (s.notes ? '：' + s.notes : '')); }
+        if (projects.length) { out.push(''); out.push('## 我做过的项目'); for (const s of projects) out.push('- ' + String(s.name || '') + (s.detail ? '：' + s.detail : '')); }
+        if (sources.length) { out.push(''); out.push('## 我用过的资料来源'); for (const s of sources) out.push('- ' + (s.type ? '[' + s.type + '] ' : '') + String(s.title || '') + (s.date ? '（' + s.date + '）' : '') + (s.takeaways ? '：' + s.takeaways : '')); }
+        if (mastered.length) { out.push(''); out.push('## 我已掌握的概念'); for (const s of mastered) out.push('- ' + String(s.concept || '') + (s.domain ? '（' + s.domain + '）' : '') + (s.intuition ? '：' + s.intuition : '')); }
+        if (weaknesses.length) { out.push(''); out.push('## 我的薄弱点'); for (const s of weaknesses) out.push('- ' + (typeof s === 'string' ? s : String((s && (s.text || s.weakness || s.label)) || ''))); }
+        out.push('');
+        out.push('## 请这样跟我讲');
+        out.push('- 按我的接受习惯来：' + (habits.length ? habits.map((x) => String(x)).join('；') : '（还没总结过；请先给例子再讲原理、一次别超过 5 条要点，保持简洁）'));
+        out.push('- 讲到「薄弱点」时放慢、多举例、多确认我懂了没；我已掌握或熟悉的部分可以快速带过；不确定我的水平时先问我一句。');
+        out.push('- 如果我的这次提问与画像冲突，以我这次的要求为准。');
+        return out.join('\n');
+      }
       function renderDraftPreview() {
         const box = q('draft-preview');
         if (!box) return;
@@ -4177,6 +4366,7 @@ window.__ModuleLoader__.load({
           + (meta ? '<div class="muted-text small-gap">' + esc(meta) + '</div>' : '')
           + (draft.summary ? '<div class="preview-row preview-summary">' + esc(draft.summary) + '</div>' : '')
           + rows.join('')
+          + '<div class="draft-diff-link-row"><button type="button" class="link-btn" data-cl="draft-diff-open">🔍 查看改了什么（逐条对比）→</button></div>'
           + '<div class="preview-actions"><button type="button" class="btn btn-primary btn-sm" data-cl="draft-apply">应用草稿</button><button type="button" class="btn btn-ghost btn-sm" data-cl="draft-discard">放弃</button></div>';
         box.classList.remove('hidden');
       }
@@ -4985,6 +5175,13 @@ window.__ModuleLoader__.load({
           if (t === modalLayerEl || !t.closest('.modal-box')) { finishModal(false); return; }
           return;
         }
+        const diffLayerNow = q('diff-layer');
+        if (diffLayerNow && !diffLayerNow.classList.contains('hidden')) {
+          if (t.closest('[data-cl="diff-close"]')) { closeDraftDiff(); return; }
+          if (t.closest('[data-cl="diff-apply"]')) { closeDraftDiff(); await applyDraft(); return; }
+          if (t === diffLayerNow || !t.closest('.diff-box')) { closeDraftDiff(); return; }
+          return;
+        }
         if (t.closest('[data-cl="undo-btn"]')) {
           const u = undoState;
           hideUndo();
@@ -5522,6 +5719,17 @@ window.__ModuleLoader__.load({
           } catch (err) { toast('导出画像失败：' + err.message); }
           return;
         }
+        if (t.closest('[data-cl="btn-profile-copy-prompt"]')) {
+          try {
+            const res = await jget('/profile/export');
+            if (!res || res.ok === false) { toast('读取画像失败：' + ((res && res.error) || '未知错误')); return; }
+            const text = buildPortableProfilePrompt(res.profile);
+            if (!text) { toast('画像还是空的，先建档或让 AI 推断后再复制 📋', 3200); return; }
+            const copied = await copyText(text);
+            toast(copied ? '已复制为通用提示词 📋 粘贴到网页版 DeepSeek / 其他 AI 的对话开头即可（' + text.length + ' 字）' : '复制失败，请重试或改用导出 JSON', 4600);
+          } catch (err) { toast('复制通用提示词失败：' + err.message); }
+          return;
+        }
         if (t.closest('[data-cl="btn-profile-import"]')) {
           const fi = q('profile-import-file');
           if (fi) { try { fi.value = ''; } catch { /* ignore */ } fi.click(); }
@@ -5692,6 +5900,7 @@ window.__ModuleLoader__.load({
           }
           return;
         }
+        if (t.closest('[data-cl="draft-diff-open"]')) { openDraftDiff(); return; }
         if (t.closest('[data-cl="draft-apply"]')) { await applyDraft(); return; }
         if (t.closest('[data-cl="draft-discard"]')) { await discardDraft(); return; }
         if (t.closest('[data-cl="btn-undo-compact"]')) { await restoreLastSnapshot(); return; }
@@ -5887,6 +6096,8 @@ window.__ModuleLoader__.load({
       const onDocKeyDown = (e) => {
         if (!e || (e.key !== 'Escape' && e.key !== 'Esc')) return;
         if (modalState) { e.preventDefault(); finishModal(false); return; }
+        const diffLayerKey = q('diff-layer');
+        if (diffLayerKey && !diffLayerKey.classList.contains('hidden')) { e.preventDefault(); closeDraftDiff(); return; }
         if (st.fwManager && st.fwManager.open) { e.preventDefault(); closeFwManager(); return; }
         const fvNow = q('file-viewer');
         if (fvNow && !fvNow.classList.contains('hidden')) { e.preventDefault(); closeFileViewer(); return; }

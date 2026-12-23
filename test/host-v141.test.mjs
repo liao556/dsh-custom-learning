@@ -20,7 +20,7 @@ function makeHarness(store) {
 }
 
 test('v1.4.1：VERSION 升到 1.5.4，工具 11 个且预算 ≤6200（含 basis schema 与 v1.5 framework）', async (t) => {
-  assert.equal(VERSION, '1.5.4');
+  assert.equal(VERSION, '1.5.5');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
