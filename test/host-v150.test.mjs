@@ -96,8 +96,8 @@ function makeFrameworkStore() {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('v1.5.0 行为不回归：VERSION 升到 1.5.3，共 11 个工具，第 11 个是 custom_learning_framework，预算仍 ≤6200', async (t) => {
-  assert.equal(VERSION, '1.5.3');
+test('v1.5.0 行为不回归：VERSION 升到 1.5.4，共 11 个工具，第 11 个是 custom_learning_framework，预算仍 ≤6200', async (t) => {
+  assert.equal(VERSION, '1.5.4');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   assert.equal(RENDER_BUDGET, 2400);
@@ -503,19 +503,19 @@ test('v1.5.0：SKILL_BODY 含开课模式/学习对象/学习框架与关键措�
   assert.ok(SKILL_BODY.includes('## 开课深度'));
 
   const mode = sectionOf('开课模式');
-  for (const phrase of ['【画像直答】', '【整理知识地图】', 'custom_learning_read_profile', '直接在对话里回答/讲解', '禁止', 'custom_learning_render', 'custom_learning_workbench', 'custom_learning_propose_profile', 'custom_learning_update_profile', 'quick_note', '不要生成课程、工作台或画像草稿', '不要让用户去右侧看', '信息不足先问一句', '只调用 custom_learning_propose_profile 出草稿', '停下等用户在右侧「知识地图」审核', '只参考画像/直接回答/别用插件/别做成课程', '不调用 custom_learning_request_start']) {
+  for (const phrase of ['【画像直答】', '【整理知识地图】', 'custom_learning_read_profile', '直接在对话里回答/讲解', '禁止', 'render / workbench / propose_profile / update_profile / quick_note', '不生成课程/工作台/草稿', '不让用户去右侧看', '信息不足先问一句', 'custom_learning_propose_profile 出草稿', '停下等右侧「知识地图」审核', '只参考画像/直接回答/别用插件/别做成课程', '不调 request_start']) {
     assert.ok(mode.includes(phrase), `## 开课模式 缺少：${phrase}`);
   }
   const object = sectionOf('学习对象');
-  for (const phrase of ['不再假设只有“项目”', '概念：钩子 → 一句话直觉 → 为什么需要 → 核心机制/类比 → 例子与反例 → 常见误区 → 自测', '书：全书/本章地图', '课堂：大纲定位', '项目：现状/方案/注意点', '以前槽点 → 它能帮你干什么 → 直观好处', 'projectType 写成“概念 · XXX”“书籍 · 《XXX》”']) {
+  for (const phrase of ['项目/代码、概念、课堂/教材、书/章节、论文、技能', '概念：钩子 → 一句话直觉', '书：地图 → 主线', '课堂：大纲定位', '项目：现状/方案/注意点', 'projectType 写成“概念 · XXX”“书籍 · 《XXX》”']) {
     assert.ok(object.includes(phrase), `## 学习对象 缺少：${phrase}`);
   }
   const fw = sectionOf('学习框架');
-  for (const phrase of ['framework=<id>', 'custom_learning_framework', 'action=get, id', 'guide 与 stages', '先按 guide 的教法、stages 的主题顺序起手', 'defaultDepth 作为未指定深度时的默认', '没有 framework → 按默认 project 规则', 'create/update', '300–600 字', 'stages ≤8 个', '**不要立刻开课**', '内置不能覆盖', '删除只删用户框架']) {
+  for (const phrase of ['framework=<id>', 'custom_learning_framework', 'action=get, id', 'guide 与 stages', 'defaultDepth 作未指定深度时的默认', '没有 framework → 按默认 project 规则', 'create/update', '不必卡字数', 'stages≤8', '**不要立刻开课**', '内置不能覆盖', '删除只删用户框架']) {
     assert.ok(fw.includes(phrase), `## 学习框架 缺少：${phrase}`);
   }
   const depth = sectionOf('开课深度');
-  for (const phrase of ["mode='course'", 'frameworkId 按学习对象猜', '书→book、概念→concept、课堂→classroom、项目/代码→project', '拿不准 project', '画像直答/整理知识地图不调用 request_start']) {
+  for (const phrase of ["mode='course'", 'frameworkId 按对象猜', '书→book、概念→concept、课堂→classroom、项目/代码→project', '拿不准 project', '轻量单点概念且画像已有默认深度']) {
     assert.ok(depth.includes(phrase), `## 开课深度 缺少：${phrase}`);
   }
   // 旧规则不回归。

@@ -19,8 +19,8 @@ function makeHarness(store) {
   return { tools, byName: Object.fromEntries(tools.map((t) => [t.name, t])), broadcasts, sessions };
 }
 
-test('v1.4.1：VERSION 升到 1.5.3，工具 11 个且预算 ≤6200（含 basis schema 与 v1.5 framework）', async (t) => {
-  assert.equal(VERSION, '1.5.3');
+test('v1.4.1：VERSION 升到 1.5.4，工具 11 个且预算 ≤6200（含 basis schema 与 v1.5 framework）', async (t) => {
+  assert.equal(VERSION, '1.5.4');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
@@ -92,18 +92,18 @@ test('v1.4.1：execute 把 basis 原样交给 store.saveWorkbench，reference/co
 test('v1.4.1：SKILL_BODY 关键新文案（以前槽点 / 按需展开 / 短标题 / 开发者窗口 / 机制参考）', () => {
   for (const phrase of [
     '以前槽点 → 它能帮你干什么 → 直观好处',
-    '不写 content；开场与主线图解照常写',
-    '用户点「展开这块」后再用 custom_learning_update_section 补正文',
-    'sections 的 title 尽量短',
+    '不写 content',
+    'custom_learning_update_section 补正文',
+    'title 尽量短',
     '（开发者窗口判断）',
-    '直接用上下文写工作台，不必重新通读',
-    '只对记不清或近期改动的点做定点核对',
+    '直接用上下文',
+    '定点核对',
     '机制参考（非源码还原）',
     "workbench.basis='reference'",
-    'objects 不填 files、不编造文件路径/接口/调用',
+    'objects 不填 files、不编路径/接口/调用',
     '证据不足 unverified',
     '不谎称跑过测试',
-    '完全没有材料 → 先不生成，回来向用户要资料',
+    '完全没材料 → 先向用户要',
   ]) {
     assert.ok(SKILL_BODY.includes(phrase), `SKILL_BODY 缺少 v1.4.1 新文案：${phrase}`);
   }
@@ -113,8 +113,8 @@ test('v1.4.1：SKILL_BODY 关键新文案（以前槽点 / 按需展开 / 短标
 test('v1.4.1：无代码规则不冲掉原有工作台约束（结果/过程等价、risk/unverified/ok、默认不自动生成、上限）', () => {
   for (const phrase of [
     '结果对', '过程不对', '没证据标 unverified', 'ok 需结果与过程都有依据',
-    'testIdea', '默认不自动为每课生成', 'objects≤30', 'views≤6', 'steps≤24', 'entities≤16', 'edges≤60', 'rows≤20',
-    '旧 `【生成工作台】` 视为同时要代码辅助理解 + 项目验收', '旧 `【工作台·补测试】` 同【项目验收·补测试】',
+    'testIdea', '默认不自动生成', 'objects≤30', 'views≤6', 'steps≤24', 'entities≤16', 'edges≤60', 'rows≤20',
+    '旧 `【生成工作台】` 同时更新两模块',
   ]) {
     assert.ok(SKILL_BODY.includes(phrase), `SKILL_BODY 丢失原有工作台约束：${phrase}`);
   }

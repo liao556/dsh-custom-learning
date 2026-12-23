@@ -1,5 +1,25 @@
 # 变更记录
 
+## v1.5.4（2026-12-23）
+
+- **修复（2026-12-23 晚）独立通道精简报「无法解析模型返回的精简草稿 JSON」**：独立调用没有设置推理档，v4-pro/high 时思考 token 会把 `maxTokens: 4096` 的额度吃光，正文只剩半截或为空 → 解析失败。现改为：与查词快路径一致，取当前模型的**最低推理档**（`pickLowestReasoningEffort`，缓存）再调用；`maxTokens` 4096 → **16000**；超时 45s → **90s**；`parseCompactProfileDraft` 更耐脏输出（多处文字里的花括号按配平逐个尝试、`draft`/`profile` 包裹层、尾逗号、代码块前后 chatter、BOM）；输出为空/被截断时给明确错误文案（不再一律说 JSON 解析失败）。新增 `test/host-v154.test.mjs` 解析边界断言；测试 305/305。
+
+真正松绑（消除「前松后紧」与死板填空槽）+ **独立通道 AI 画像精简（不污染当前对话上下文）**。
+
+- **独立通道 AI 精简画像（零上下文污染）**：新增 `POST /api/custom-learning/profile/ai-compact`（纯函数 `buildCompactProfilePrompt` / `parseCompactProfileDraft`），点击「🤖 让 AI 精简草稿」默认走 DSH `llm.stream` 后台独立调用（45s 超时、`maxTokens: 4096`、`purpose: 'custom-learning-profile-compact'`），直出草稿并保存待审核，完全不占用当前聊天窗口上下文；`GET /diagnostics` 暴露 `aiCompact`；若独立通道失败或不可用，自动复制指令到剪贴板并弹窗让用户选择「我去新窗口发」或「改发到当前对话」，**绝不静默污染当前会话**。
+- **消除「前松后紧」**：
+  - `lib/store.js`：删掉 `standard` 预算下 `principlesTable` 与 `decisions` 不能同时非空的过期互斥警告；`TERM_LIMITS.answer` `200 → 400`（`cleanExplainAnswer` 同步放宽到 400）；`updateSection` 的 `MAX_SECTION_CONTENT` `600 → 2000`，L3/L4 展开不再半句腰斩；`formatLessonAsMarkdown` 同步「以前槽点」并干净跳过空的选填字段。
+  - `lib/index.js`：`buildExplainPrompt` 去掉 120 字和“不用列表”硬限制（system 125 字）。
+  - `client.js`：同步放松 `buildCodePrompt`（1–3 个最有价值的视角，不必硬凑满三个）、`buildTermMessage`、`buildExpandMessage`、`FW_GUIDE_HINT`、`buildStartMessage`/`buildPromptStartMessage`、`pop-quick`、`pop-branch`、`btn-explain-all` 与费曼复述消息模板。
+- **松绑 4 个必填 Schema 槽位 + 前端按值渲染**：
+  - `PITCH.required`: `['whatItDoes']`（`painPoint`、`highlights` 可选；无痛点时徽标显示「30 秒开场 · 快速入戏」）。
+  - `DECISION_ITEM.required`: `['title', 'chosen']`（`alternative`、`tradeOff` 可选；有值才渲染）。
+  - `GLOSSARY_ITEM.required`: `['term', 'intuition']`（`whyNeeded`、`whereUsed` 可选；有值才渲染）。
+  - `custom_learning_restate.required`: 去掉 `userModelNodes`/`completeModelNodes` 必填（无节点时不渲染双图对比，标题显示「🗣️ 复述诊断」）。
+- **4 个内置框架去剧本化**：`project` 去掉强制调 `workbench` review 与无源码也要求写“改哪”的冲突；`concept` 修正“先给生活类比”与铁律 3 的冲突，去掉逐个解释公式单位的硬命令；`book` 按书型（论证/方法论/叙事/理论）灵活拆解；`classroom` 去掉开课就停下来盘问考什么，并扩展到非应试课程与分享。
+- **`SKILL_BODY` 精简松绑**：从 **7913 字瘦身至 5771 字**（上限 8000），铁律 1/2/3/5/6、开课深度（轻量概念且有默认深度可直接开讲）、工作台三视角全部松绑，保留全部安全与正确性硬护栏；工具定义仍 11 个，预算降至 **5367 字符**（register 5554 / 上限 6200）。
+- 测试：新增 `test/host-v154.test.mjs`；更新受松绑与版本影响的单测断言。
+
 ## v1.5.3（2026-12-23）
 
 按用户反馈：**只松文案**（不动 schema / UI / 数据）——把「建议值」从「硬配额 / 硬顺序」里解放出来，减少八股感。

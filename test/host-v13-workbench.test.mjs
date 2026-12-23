@@ -54,8 +54,8 @@ function assertIncludesAll(text, phrases, label) {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('VERSION 升到 1.5.3，第 10 个工具仍是 custom_learning_workbench（共 11 个）', () => {
-  assert.equal(VERSION, '1.5.3');
+test('VERSION 升到 1.5.4，第 10 个工具仍是 custom_learning_workbench（共 11 个）', () => {
+  assert.equal(VERSION, '1.5.4');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
@@ -265,18 +265,17 @@ test('SKILL_BODY：工作台触发、生成规则与上限', () => {
   assertIncludesAll(
     sectionOf('工作台'),
     [
-      '用工作台', '评审视角', '看实现有没有问题', '实现对不对', '结果对过程对不对',
-      '生成前先确认真实代码是否可读', '开发者窗口', '直接用上下文写工作台', '不必重新通读', '定点核对',
-      '才读关键文件/接口/测试', '不编造数据量', '待确认',
+      '用工作台', '评审视角', '实现对不对', '结果对过程对不对',
+      '源码核对（开发者窗口判断）', '直接用上下文', '定点核对',
+      '才读关键文件/接口/测试', '待确认',
       'objects', 'ui/api/service/function/file/table/store/external', '真实路径',
-      '每个 view 只回答一个 review 问题',
-      'reads/writes/risk', 'scope/scale',
+      'reads/writes', 'scope+scale',
       'calls/reads/writes/depends/affects',
       'requirement/result/process/verdict/testIdea',
-      '结果对', '过程不对', '全量数据传到前端再切片', '必须标 risk 并写 testIdea',
+      '结果对但过程不对必须标 risk 并写 testIdea',
       '没证据标 unverified', 'ok 需结果与过程都有依据',
       'custom_learning_workbench',
-      '默认不自动为每课生成',
+      '默认不自动生成',
       'objects≤30', 'views≤6', 'steps≤24', 'entities≤16', 'edges≤60', 'rows≤20',
     ],
     '工作台'
@@ -288,53 +287,39 @@ test('SKILL_BODY：识别【生成代码辅助理解】/【生成项目验收】
   assertIncludesAll(
     section,
     [
-      '【生成代码辅助理解】请为《…》（lessonId: …）…只更新 flow / data / deps 视图，不要生成或改动 review 视图…调用 custom_learning_workbench 写回。',
-      '【生成项目验收】请为《…》（lessonId: …）…输出 review 视图（需求｜结果等价｜过程等价｜判定｜建议测试）…只更新 review 视图…',
-      '【项目验收·补测试】lessonId=…；发现：…',
-      '把发现转成一条自动化测试/验证要求',
-      '能改代码就跑起来并补进项目',
-      '更新对应行/判定',
-      '同 id 合并',
-      '旧 `【生成工作台】` 视为同时要代码辅助理解 + 项目验收',
-      '按旧规则生成 flow/data/deps/review 四类',
-      '旧 `【工作台·补测试】` 同【项目验收·补测试】',
+      '【生成代码辅助理解】',
+      '只更新 flow/data/deps',
+      '【生成项目验收】',
+      '只更新 review',
+      '【项目验收·补测试】',
+      '转成测试/验证要求',
+      '有环境就跑',
+      '无环境给人工步骤',
+      '更新对应行',
+      '旧 `【生成工作台】`',
     ],
     '工作台消息识别'
   );
 });
 
-test('SKILL_BODY：工作台三视角/验收分块与写法要求（v1.4 模块拆分）', () => {
+test('SKILL_BODY：工作台三视角/验收分块与写法要求（v1.5.4 松绑）', () => {
   const section = sectionOf('工作台');
   assertIncludesAll(
     section,
     [
-      '流程 / 数据 / 依赖 是「理解代码」的三个固定视角（kind: flow/data/deps）',
-      '验收（kind: review）是单独一块',
-      '别把验收写成别的 kind',
-      '也别把数据/依赖内容塞进 flow',
-      '同一视角可有多个视图',
-      'view.title 写清具体对象或版本',
-      '595 版：亮度怎么变成 64 位开关',
-      '视角名由 kind 决定',
-      '界面以「代码辅助理解」（流程/数据/依赖）与「项目验收」（review）为两个独立标签',
-      '组成独立模块「代码辅助理解」',
-      '验收（kind: review）是单独一块、独立模块「项目验收」（只更新 review）',
-      '每个视角建议 1–3 个视图',
-      'label 用动词短语（尽量短',
-      '读一帧特征',
-      '更新亮度缓冲',
-      'detail 用 1–2 句大白话',
-      '「坑」放 risk，别混进 detail',
-      '「表 / 数组 / 缓冲区」级',
-      '别把每列拆成一个 entity',
+      '流程 / 数据 / 依赖 是「代码辅助理解」的三个常用视角（kind: flow/data/deps）',
+      '不必硬凑满三个',
+      '验收（kind: review）独立在「项目验收」',
+      '同视角可多视图',
+      'label 短动词短语',
+      'detail 1–2 句人话',
+      '坑放 risk',
+      'entities 优先表/数组/缓冲区级',
       'where+scope+scale',
-      '只留真正的影响关系',
-      '谁依赖谁、谁读谁、谁写谁',
-      '边别堆太多',
+      '只留真正影响关系',
     ],
     '工作台写法'
   );
-  // 验收 rows 仍保持 要求/结果/过程/判定/建议测试 五段式
   assert.match(section, /review：rows 写 requirement\/result\/process\/verdict\/testIdea/);
 });
 

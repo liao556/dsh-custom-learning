@@ -174,11 +174,11 @@ test('render 参数：budget、sections content 可选 + summary、required 收�
     assert.ok(sec.properties[key], `sections 项应保留 ${key}`);
   }
 
-  assert.deepEqual(p.properties.pitch.required, ['painPoint', 'whatItDoes', 'highlights']);
+  assert.deepEqual(p.properties.pitch.required, ['whatItDoes']);
   assert.deepEqual(p.properties.overview.required, ['oneLiner']);
   assert.deepEqual(p.properties.principlesTable.items.required, ['principle', 'application']);
-  assert.deepEqual(p.properties.decisions.items.required, ['title', 'chosen', 'alternative', 'tradeOff']);
-  assert.deepEqual(p.properties.glossary.items.required, ['term', 'intuition', 'whyNeeded', 'whereUsed']);
+  assert.deepEqual(p.properties.decisions.items.required, ['title', 'chosen']);
+  assert.deepEqual(p.properties.glossary.items.required, ['term', 'intuition']);
   for (const key of ['lessonId', 'parentLessonId', 'branchAnchorQuote', 'branchAnchorSection', 'projectType', 'frameworkId', 'depth', 'circledPromptSummary']) {
     assert.ok(p.properties[key], `render 应保留 ${key}`);
   }
@@ -666,6 +666,6 @@ test('update_profile：replace* 与原有字段原样透传，广播并返回路
   assert.deepEqual(h.sessions, ['sess-7']);
 });
 
-test('VERSION 为 1.5.3', () => {
-  assert.equal(VERSION, '1.5.3');
+test('VERSION 为 1.5.4', () => {
+  assert.equal(VERSION, '1.5.4');
 });

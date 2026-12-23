@@ -281,7 +281,7 @@ test('saveLesson keeps existing collections and reports budget warnings without 
   assert.ok(Array.isArray(standard.warnings));
   assert.ok(standard.warnings.some((w) => w.includes('sections') && w.includes('6')));
   assert.ok(standard.warnings.some((w) => w.includes('storySteps')));
-  assert.ok(standard.warnings.some((w) => w.includes('principlesTable') && w.includes('decisions')));
+  assert.ok(!standard.warnings.some((w) => w.includes('principlesTable') && w.includes('decisions')), 'standard 预算允许同时存在 principlesTable 与 decisions');
   assert.ok(standard.warnings.some((w) => w.includes('glossary')));
   assert.equal(standard.lesson.sections.length, 7, 'warnings must not trim content');
   assert.equal(standard.lesson.glossary.length, 6);
@@ -484,14 +484,14 @@ test('upsertTermNotes: add, dedupe hit, nesting, inheritance, warnings and trunc
   r = await store.upsertTermNotes('terms', ['not-an-object']);
   assert.equal(r.skipped, 1);
 
-  // truncation: term <= 40, answer <= 200, context <= 160 (code points) with warnings
+  // truncation: term <= 40, answer <= 400, context <= 160 (code points) with warnings
   r = await store.upsertTermNotes('terms', [
-    { term: '术'.repeat(45), answer: '答'.repeat(210), context: '境'.repeat(170), sectionId: 'sec-2' },
+    { term: '术'.repeat(45), answer: '答'.repeat(410), context: '境'.repeat(170), sectionId: 'sec-2' },
   ]);
   assert.equal(r.added, 1);
   const truncated = r.lesson.termNotes.find((n) => n.norm.startsWith('术'));
   assert.equal(Array.from(truncated.term).length, 40);
-  assert.equal(Array.from(truncated.answer).length, 200);
+  assert.equal(Array.from(truncated.answer).length, 400);
   assert.equal(Array.from(truncated.context).length, 160);
   assert.equal(r.warnings.filter((w) => w.includes('已截断')).length, 3);
 
@@ -600,15 +600,15 @@ test('updateSection: replace/append, whitelist, content truncation and errors', 
   const onDisk = JSON.parse(await fs.readFile(path.join(dirs.dataDir, 'lessons', 'sec.json'), 'utf8'));
   assert.equal(onDisk.sections.length, 3);
 
-  // content > 600 chars is truncated to 600 with a warning
-  r = await store.updateSection('sec', { id: 's1', title: '新模块', content: '字'.repeat(650) });
+  // content > 2000 chars is truncated to 2000 with a warning
+  r = await store.updateSection('sec', { id: 's1', title: '新模块', content: '字'.repeat(2050) });
   const longSec = r.lesson.sections.find((s) => s.id === 's1');
-  assert.equal(Array.from(longSec.content).length, 600);
-  assert.ok(r.warnings.some((w) => w.includes('600')));
-  // exactly 600 chars produces no warning
-  r = await store.updateSection('sec', { id: 's1', title: '新模块', content: '字'.repeat(600) });
+  assert.equal(Array.from(longSec.content).length, 2000);
+  assert.ok(r.warnings.some((w) => w.includes('2000')));
+  // exactly 2000 chars produces no warning
+  r = await store.updateSection('sec', { id: 's1', title: '新模块', content: '字'.repeat(2000) });
   assert.deepEqual(r.warnings, []);
-  assert.equal(Array.from(r.lesson.sections.find((s) => s.id === 's1').content).length, 600);
+  assert.equal(Array.from(r.lesson.sections.find((s) => s.id === 's1').content).length, 2000);
 
   // errors
   await assert.rejects(() => store.updateSection('sec', { id: 's1', title: 't' }), /content/);

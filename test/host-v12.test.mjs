@@ -768,7 +768,7 @@ test('画像导出/导入路由：export 加 pluginVersion、preview/apply 透�
   const ej = exp.json();
   assert.equal(ej.ok, true);
   assert.equal(ej.pluginVersion, VERSION);
-  assert.equal(ej.pluginVersion, '1.5.3');
+  assert.equal(ej.pluginVersion, '1.5.4');
   assert.equal(ej.kind, bundle.kind);
   assert.equal(ej.version, 1);
   assert.equal(ej.exportedAt, bundle.exportedAt);

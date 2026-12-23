@@ -862,7 +862,7 @@ window.__ModuleLoader__.load({
     function buildCodePrompt(lesson) {
       const title = String((lesson && lesson.title) || '未命名课程');
       const id = String((lesson && lesson.lessonId) || '');
-      return '【生成代码辅助理解】请为《' + title + '》（lessonId: ' + id + '）生成/更新代码辅助理解工作台：先看真实代码与测试，按「流程 / 数据 / 依赖」三个视角组织（只更新 flow / data / deps 视图，不要生成或改动 review 视图）；共用一组业务对象，每个视角只回答一件事；流程步骤说清顺序与读/写/风险，数据写清读写了什么与范围量级，依赖只留真实影响关系；调用 custom_learning_workbench 写回。';
+      return '【生成代码辅助理解】请为《' + title + '》（lessonId: ' + id + '）生成/更新代码辅助理解工作台：先看真实代码与测试，从「流程 / 数据 / 依赖」中选出最能讲清这份代码的 1–3 个视角（不必硬凑满三个；只更新 flow / data / deps 视图，不要生成或改动 review 视图）；共用一组业务对象，每个视角聚焦一个问题；流程步骤说清顺序与读/写/风险，数据写清读写与已知范围量级（不知道写「待确认」），依赖只留真实影响关系；调用 custom_learning_workbench 写回。';
     }
 
     function buildAcceptPrompt(lesson) {
@@ -1492,7 +1492,7 @@ window.__ModuleLoader__.load({
     function buildTermMessage(lessonId, items, opts) {
       const lines = [];
       lines.push('【术语点查】lessonId=' + lessonId);
-      lines.push('只结合下面的语境，用 1–3 句直白中文解释这些词，并调用 custom_learning_explain_terms 一次写回；scope 字段原样带回：');
+      lines.push('结合下面的语境，用简明直白的中文解释这些词（一般 1–3 句，复杂词可略展开），并调用 custom_learning_explain_terms 一次写回；scope 字段原样带回：');
       (items || []).forEach((it, i) => {
         const kind = it.scope && it.scope.kind === 'note' ? 'parentId' : 'sectionId';
         const sid = it.scope && it.scope.id != null ? it.scope.id : '';
@@ -1505,7 +1505,7 @@ window.__ModuleLoader__.load({
     }
     function buildExpandMessage(lessonId, sectionId, title) {
       return '【展开模块】lessonId=' + lessonId + '；sectionId=' + sectionId + '；标题「' + title + '」\n'
-        + '只把这一块展开成直白易读的正文（约 80–160 字，内容多可略长或分点；可选 visualSteps ≤4、keyPoints ≤3），调用 custom_learning_update_section 写回；其他模块不要动，不要在对话里复述正文。';
+        + '只把这一块展开成直白易读的正文（短卡片好读，一般 80–160 字；需要讲透时可适当展开或分点，按需配 visualSteps / keyPoints），调用 custom_learning_update_section 写回；其他模块不要动，不要在对话里复述正文。';
     }
     const AI_COMPACT_MESSAGE = '【画像精简】请读取当前知识地图，把重复/冗余的条目合并、压缩表述（不得删事实、不得改来源），再调用 custom_learning_propose_profile 生成草稿；不要直接修改档案，等我在右侧「知识地图」确认。';
     const INFER_PROFILE_MESSAGE = '【画像推断】只把我本人在对话里发出的内容当作能力证据：我粘贴/转发的文档、代码、课件、别人的话，以及你的回答、工具结果都不算。推断技能/已掌握/待补/项目；每条给 confidence(low/medium/high)、evidence（我的原话 ≤60 字）、basis(self/pasted/ai)。只调用 custom_learning_propose_profile 生成草稿，不要调用 update_profile，等我在右侧「知识地图」确认。';
@@ -1706,7 +1706,7 @@ window.__ModuleLoader__.load({
         '        </details>' +
         '        <div class="pf-toolbar">' +
         '          <button data-cl="btn-compact" class="btn btn-secondary btn-sm" type="button">🧹 整理画像预览</button>' +
-        '          <button data-cl="btn-ai-compact" class="btn btn-accent btn-sm" type="button">🤖 让 AI 精简草稿</button>' +
+        '          <button data-cl="btn-ai-compact" class="btn btn-accent btn-sm" type="button" title="走独立后台通道让 AI 精简画像并生成草稿（不污染当前对话上下文）">🤖 让 AI 精简草稿</button>' +
         '          <button data-cl="btn-undo-compact" class="btn btn-ghost btn-sm" type="button" disabled>↩️ 撤销上次整理</button>' +
         '        </div>' +
         '        <div class="pf-toolbar profile-io-bar">' +
@@ -1806,6 +1806,7 @@ window.__ModuleLoader__.load({
         openGlossary: null,
         profileMeta: { settings: null, profileStats: null, profileDraft: null, snapshots: [] },
         compactPreview: null,
+        aiCompactBusy: false,
         treeQuery: '',
         pendingExpand: {},
         markIndex: null,
@@ -2672,15 +2673,24 @@ window.__ModuleLoader__.load({
         let out = '';
         if (st.openRestateForms[sectionId]) {
           const draftKey = 'rs:' + sectionId;
-          out += '<div class="restate-box"><label>🗣️ 用你自己的话把「' + esc(sectionTitle) + '」讲一遍</label><textarea class="textarea" rows="3" data-rs-input="' + esc(sectionId) + '" data-draft-key="' + esc(draftKey) + '" placeholder="想到哪讲到哪，不用背术语…">' + esc(draftVal(draftKey, '')) + '</textarea><div class="form-actions" style="margin-top:6px;"><button type="button" class="btn btn-accent btn-sm" data-rs-submit="' + esc(sectionId) + '" data-rs-title="' + esc(sectionTitle) + '">提交给 AI 挑错与双图对比 ✨</button><button type="button" class="btn btn-ghost btn-sm" data-rs-cancel="' + esc(sectionId) + '">取消</button></div></div>';
+          out += '<div class="restate-box"><label>🗣️ 用你自己的话把「' + esc(sectionTitle) + '」讲一遍</label><textarea class="textarea" rows="3" data-rs-input="' + esc(sectionId) + '" data-draft-key="' + esc(draftKey) + '" placeholder="想到哪讲到哪，不用背术语…">' + esc(draftVal(draftKey, '')) + '</textarea><div class="form-actions" style="margin-top:6px;"><button type="button" class="btn btn-accent btn-sm" data-rs-submit="' + esc(sectionId) + '" data-rs-title="' + esc(sectionTitle) + '">提交给 AI 诊断 ✨</button><button type="button" class="btn btn-ghost btn-sm" data-rs-cancel="' + esc(sectionId) + '">取消</button></div></div>';
         }
         if (attempts.length) {
           const f = attempts[attempts.length - 1];
           const vLabel = f.verdict === 'mastered' ? '✅ 已真懂' : f.verdict === 'partial' ? '🟡 基本抓住了，补齐一块' : '🟠 建议再梳理';
-          const uChain = (f.userModelNodes || []).map((n, i) => (i > 0 ? '<span class="flow-arrow">→</span>' : '') + '<span class="m-node ' + esc(n.status || 'correct') + '">' + esc(n.label) + '</span>').join('');
-          const cChain = (f.completeModelNodes || []).map((n, i) => (i > 0 ? '<span class="flow-arrow">→</span>' : '') + '<span class="m-node ' + (n.status === 'missing' ? 'missing' : 'correct') + '">' + esc(n.label) + (n.status === 'missing' ? '<span class="m-tag">缺</span>' : '') + '</span>').join('');
+          const uNodes = Array.isArray(f.userModelNodes) ? f.userModelNodes : [];
+          const cNodes = Array.isArray(f.completeModelNodes) ? f.completeModelNodes : [];
+          const hasDual = uNodes.length > 0 || cNodes.length > 0;
+          const uChain = uNodes.map((n, i) => (i > 0 ? '<span class="flow-arrow">→</span>' : '') + '<span class="m-node ' + esc(n.status || 'correct') + '">' + esc(n.label) + '</span>').join('');
+          const cChain = cNodes.map((n, i) => (i > 0 ? '<span class="flow-arrow">→</span>' : '') + '<span class="m-node ' + (n.status === 'missing' ? 'missing' : 'correct') + '">' + esc(n.label) + (n.status === 'missing' ? '<span class="m-tag">缺</span>' : '') + '</span>').join('');
+          const dualHtml = hasDual
+            ? '<div class="dual-model">'
+              + (uNodes.length ? '<div class="model-row"><div class="model-label">你的认知模型</div><div class="model-chain">' + uChain + '</div></div>' : '')
+              + (cNodes.length ? '<div class="model-row"><div class="model-label">完整真实模型（虚线橙框 = 缺了这一环）</div><div class="model-chain">' + cChain + '</div></div>' : '')
+              + '</div>'
+            : '';
           const mBtn = f.suggestedConcept ? '<button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" data-add-m-json="' + esc(JSON.stringify(f.suggestedConcept)) + '">✅ 收入已掌握概念库（' + esc(f.suggestedConcept.concept) + '）</button>' : '';
-          out += '<div class="restate-feedback"><div class="rf-header"><strong>🗣️ 复述诊断与双图对比</strong><span class="rf-verdict ' + esc(f.verdict) + '">' + vLabel + '</span></div><div class="rf-lists">' + (f.whatIsRight && f.whatIsRight.length ? '<div><strong>说对了：</strong><ul>' + f.whatIsRight.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') + (f.whatIsMissing && f.whatIsMissing.length ? '<div><strong>漏了 / 偏差：</strong><ul>' + f.whatIsMissing.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') + '</div><div class="dual-model"><div class="model-row"><div class="model-label">你的认知模型</div><div class="model-chain">' + uChain + '</div></div><div class="model-row"><div class="model-label">完整真实模型（虚线橙框 = 缺了这一环）</div><div class="model-chain">' + cChain + '</div></div></div>' + mBtn + '</div>';
+          out += '<div class="restate-feedback"><div class="rf-header"><strong>' + (hasDual ? '🗣️ 复述诊断与双图对比' : '🗣️ 复述诊断') + '</strong><span class="rf-verdict ' + esc(f.verdict) + '">' + vLabel + '</span></div><div class="rf-lists">' + (f.whatIsRight && f.whatIsRight.length ? '<div><strong>说对了：</strong><ul>' + f.whatIsRight.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') + (f.whatIsMissing && f.whatIsMissing.length ? '<div><strong>漏了 / 偏差：</strong><ul>' + f.whatIsMissing.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') + '</div>' + dualHtml + mBtn + '</div>';
         }
         return out;
       }
@@ -2737,7 +2747,7 @@ window.__ModuleLoader__.load({
             label: '先看能干嘛',
             build: () => {
               const tiles = (pt.highlights || []).map((x) => '<div class="pitch-tile"><span class="pitch-tile-icon">' + esc(x.icon || '✨') + '</span><div><div class="pitch-tile-title">' + esc(x.title) + '</div><div class="pitch-tile-desc">' + esc(x.desc) + '</div></div></div>').join('');
-              return '<article class="card card-pitch" data-section-id="pitch" data-section-title="先看能干嘛"><span class="pitch-badge">先当 30 秒客户 · 零术语看懂</span>'
+              return '<article class="card card-pitch" data-section-id="pitch" data-section-title="先看能干嘛"><span class="pitch-badge">' + (pt.painPoint ? '先当 30 秒客户 · 零术语看懂' : '30 秒开场 · 快速入戏') + '</span>'
                 + (pt.painPoint ? '<p class="pitch-pain"><strong>以前槽点：</strong>' + esc(pt.painPoint) + '</p>' : '')
                 + (pt.whatItDoes ? '<p class="pitch-main">' + esc(pt.whatItDoes) + '</p>' : '')
                 + (tiles ? '<div class="pitch-grid">' + tiles + '</div>' : '')
@@ -2793,7 +2803,7 @@ window.__ModuleLoader__.load({
                 const dsid = 'decision-' + i;
                 const dq = '为什么在「' + d.title + '」上选了「' + d.chosen + '」而不是「' + d.alternative + '」？';
                 const dc = isHlSelected(dsid, dq);
-                return '<div class="decision-item" data-section-id="' + dsid + '" data-section-title="决策：' + esc(d.title) + '"><div class="decision-head"><span class="decision-title">' + esc(d.title) + '</span><button type="button" class="btn-confused ' + (dc ? 'is-circled' : '') + '" data-q-sec="' + dsid + '" data-q-title="决策：' + esc(d.title) + '" data-q-quote="' + esc(dq) + '">' + (dc ? '✓ 已圈选' : '❓ 没想通') + '</button></div><div class="decision-meta"><strong>选了什么：</strong>' + renderMarked(d.chosen, dsid) + '</div><div class="decision-meta"><strong>备选方案：</strong>' + renderMarked(d.alternative, dsid) + '</div><div class="decision-meta"><strong>原因：</strong>' + renderMarked(d.tradeOff, dsid) + '</div></div>';
+                return '<div class="decision-item" data-section-id="' + dsid + '" data-section-title="决策：' + esc(d.title) + '"><div class="decision-head"><span class="decision-title">' + esc(d.title) + '</span><button type="button" class="btn-confused ' + (dc ? 'is-circled' : '') + '" data-q-sec="' + dsid + '" data-q-title="决策：' + esc(d.title) + '" data-q-quote="' + esc(dq) + '">' + (dc ? '✓ 已圈选' : '❓ 没想通') + '</button></div><div class="decision-meta"><strong>选了什么：</strong>' + renderMarked(d.chosen, dsid) + '</div>' + (d.alternative ? '<div class="decision-meta"><strong>备选方案：</strong>' + renderMarked(d.alternative, dsid) + '</div>' : '') + (d.tradeOff ? '<div class="decision-meta"><strong>原因：</strong>' + renderMarked(d.tradeOff, dsid) + '</div>' : '') + '</div>';
               }).join('') + renderTermChips(ids) + '</article>';
             },
           });
@@ -2808,7 +2818,7 @@ window.__ModuleLoader__.load({
                 const gsid = 'glossary-' + i;
                 const gq = '术语「' + g.term + '」还是有点抽象，能不能再直白讲一次';
                 const gc = isHlSelected(gsid, gq);
-                return '<div class="glossary-item" data-section-id="' + gsid + '" data-section-title="术语：' + esc(g.term) + '"><div class="glossary-head"><span class="glossary-term">' + esc(g.term) + '</span><button type="button" class="btn-confused ' + (gc ? 'is-circled' : '') + '" data-q-sec="' + gsid + '" data-q-title="术语：' + esc(g.term) + '" data-q-quote="' + esc(gq) + '">' + (gc ? '✓ 已圈选' : '❓ 没懂') + '</button></div><div class="glossary-line"><strong>直白意思：</strong>' + renderMarked(g.intuition, gsid) + '</div><div class="glossary-line"><strong>为何需要：</strong>' + renderMarked(g.whyNeeded, gsid) + '</div><div class="glossary-line"><strong>在哪儿用了：</strong>' + renderMarked(g.whereUsed, gsid) + '</div></div>';
+                return '<div class="glossary-item" data-section-id="' + gsid + '" data-section-title="术语：' + esc(g.term) + '"><div class="glossary-head"><span class="glossary-term">' + esc(g.term) + '</span><button type="button" class="btn-confused ' + (gc ? 'is-circled' : '') + '" data-q-sec="' + gsid + '" data-q-title="术语：' + esc(g.term) + '" data-q-quote="' + esc(gq) + '">' + (gc ? '✓ 已圈选' : '❓ 没懂') + '</button></div><div class="glossary-line"><strong>直白意思：</strong>' + renderMarked(g.intuition, gsid) + '</div>' + (g.whyNeeded ? '<div class="glossary-line"><strong>为何需要：</strong>' + renderMarked(g.whyNeeded, gsid) + '</div>' : '') + (g.whereUsed ? '<div class="glossary-line"><strong>在哪儿用了：</strong>' + renderMarked(g.whereUsed, gsid) + '</div>' : '') + '</div>';
               }).join('') + '</div>' + renderTermChips(ids) + '</article>';
             },
           });
@@ -2836,7 +2846,7 @@ window.__ModuleLoader__.load({
       ];
       const FW_DEPTH_OPTIONS = [['L1', 'L1 鸟瞰'], ['L2', 'L2 通俗'], ['L3', 'L3 底层'], ['L4', 'L4 精读']];
       const FW_STAGES_HINT = '每行一个阶段，格式「名称：目标」，第一冒号分；最多 8 个（例：钩子：用一个反直觉问题抓住注意力）。';
-      const FW_GUIDE_HINT = '写清怎么教：先讲什么、按什么顺序、每步怎么做，300–600 字最佳（≤6000 字）。';
+      const FW_GUIDE_HINT = '写清怎么教即可（不必卡字数，≤6000 字）。';
       function normalizeStartMode(m) {
         const s = String(m == null ? '' : m);
         return START_MODE_KEYS.indexOf(s) >= 0 ? s : '';
@@ -2961,7 +2971,7 @@ window.__ModuleLoader__.load({
           return '【整理知识地图】请先调用 custom_learning_read_profile 看我的现有画像，再根据我刚才说的话/贴的资料做增量：只调用 custom_learning_propose_profile 生成草稿（skills/projects/sources/mastered/weaknesses/habits 有证据才写，标 confidence/evidence/basis），等我在右侧「知识地图」审核；不要生成课程，也不要直接调用 custom_learning_update_profile。';
         }
         const fw = currentStartFramework();
-        return '用定制化学习拆解当前内容（项目 / 概念 / 课堂 / 书…都行）：本次按框架「' + fw.name + '」（framework=' + fw.id + '）来讲，开始前先调用 custom_learning_framework get 读它的 guide 与 stages；先用 30 秒客户视角说清能干嘛，再调用 custom_learning_render 逐块推到右侧阅读器；本次 depth=' + depth + '（仅本次）。'
+        return '用定制化学习拆解当前内容（项目 / 概念 / 课堂 / 书…都行）：本次参考框架「' + fw.name + '」（framework=' + fw.id + '），开始前先调用 custom_learning_framework get 读它的 guide 与 stages（可按内容自然合并、跳过或重排）；按读者水平先用简短开场带入，再调用 custom_learning_render 逐块推到右侧阅读器；本次 depth=' + depth + '（仅本次）。'
           + startSkeletonClause();
       }
 
@@ -4412,9 +4422,9 @@ window.__ModuleLoader__.load({
         }
         const depth = currentStartDepth();
         const fw = currentStartFramework();
-        return '【开始课程】请讲解《' + title + '》（' + ptype + '）。本次用框架「' + fw.name + '」（framework=' + fw.id + '）；开始前先调用 custom_learning_framework get 读它的 guide 与 stages，按它安排 sections 与教法。本次 depth=' + depth + '（仅本次）。'
+        return '【开始课程】请讲解《' + title + '》（' + ptype + '）。本次参考框架「' + fw.name + '」（framework=' + fw.id + '）；开始前先调用 custom_learning_framework get 读它的 guide 与 stages，可按内容自然合并、跳过或重排。本次 depth=' + depth + '（仅本次）。'
           + startSkeletonClause()
-          + '请按定制化学习流程：先 30 秒客户视角，再调用 custom_learning_render 推到右侧阅读器。';
+          + '请按定制化学习流程：按读者水平先用简短开场带入，再调用 custom_learning_render 推到右侧阅读器。';
       }
       function renderStartPrompt() {
         const box = q('start-prompt');
@@ -5390,7 +5400,7 @@ window.__ModuleLoader__.load({
           dropDraft('rs:' + sid);
           st.openRestateForms[sid] = false;
           renderLessonBody();
-          return sendToChat('【费曼复述检验】我在学习《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）的「' + stitle + '」（sectionId: ' + sid + '）后，用自己的话复述了一遍：\n> ' + txt + '\n请帮我诊断说对了什么、漏了什么，并调用 custom_learning_restate 传入 userModelNodes 与 completeModelNodes 把双图对比渲染到这个模块卡片内。', '复述已提交，AI 正在对比你的认知模型… 🗣️');
+          return sendToChat('【费曼复述检验】我在学习《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）的「' + stitle + '」（sectionId: ' + sid + '）后，用自己的话复述了一遍：\n> ' + txt + '\n请帮我诊断说对了什么、漏了什么，并调用 custom_learning_restate 渲染到这个模块卡片内（适合用结构图对比时可传入 userModelNodes 与 completeModelNodes）。', '复述已提交，AI 正在诊断… 🗣️');
         }
         const addMJson = t.closest('[data-add-m-json]');
         if (addMJson) {
@@ -5400,7 +5410,7 @@ window.__ModuleLoader__.load({
         // 划词浮层
         if (t.closest('[data-cl="pop-quick"]') && st.pendingSel && st.currentLesson) {
           const s = st.pendingSel; window.getSelection()?.removeAllRanges(); hidePop();
-          return sendToChat('【划词秒懂·轻追问】我在《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）的「' + s.sectionTitle + '」（sectionId: ' + s.sectionId + '）里划了这句话，请用 1~3 句直白人话直接解释（不要硬套类比），并调用 custom_learning_quick_note 把批注贴回原处：\n> 「' + s.quote + '」', '已发给 AI，马上贴秒懂批注 ⚡');
+          return sendToChat('【划词秒懂·轻追问】我在《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）的「' + s.sectionTitle + '」（sectionId: ' + s.sectionId + '）里划了这句话，请用简明直白的人话直接解释（一般 1~3 句，说清就行，别硬套类比），并调用 custom_learning_quick_note 把批注贴回原处：\n> 「' + s.quote + '」', '已发给 AI，马上贴秒懂批注 ⚡');
         }
         if (t.closest('[data-cl="pop-circle"]') && st.pendingSel) {
           const s = st.pendingSel; window.getSelection()?.removeAllRanges(); hidePop();
@@ -5409,7 +5419,7 @@ window.__ModuleLoader__.load({
         if (t.closest('[data-cl="pop-branch"]') && st.pendingSel && st.currentLesson) {
           const s = st.pendingSel; window.getSelection()?.removeAllRanges(); hidePop();
           addHighlight(s.sectionId, s.sectionTitle, s.quote, true);
-          return sendToChat('【划词开分支·重追问】针对我在《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）的「' + s.sectionTitle + '」里划出的这句话，请不要重讲整个项目，直接开分支彻底拆透（配 visualSteps），调用 custom_learning_render 传入 parentLessonId: "' + st.currentLesson.lessonId + '"、branchAnchorQuote: "' + s.quote.slice(0, 60) + '"：\n> 「' + s.quote + '」', '正在为你长出分支精讲 🌿');
+          return sendToChat('【划词开分支·重追问】针对我在《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）的「' + s.sectionTitle + '」里划出的这句话，请不要重讲整个项目，直接开分支彻底拆透（直白优先，适合图解时再配 visualSteps），调用 custom_learning_render 传入 parentLessonId: "' + st.currentLesson.lessonId + '"、branchAnchorQuote: "' + s.quote.slice(0, 60) + '"：\n> 「' + s.quote + '」', '正在为你长出分支精讲 🌿');
         }
         if (t.closest('[data-cl="pop-explain"]')) return doPopExplain();
 
@@ -5499,7 +5509,7 @@ window.__ModuleLoader__.load({
           const list = getHighlights();
           if (!list.length) return;
           const lines = list.map((x, i) => (i + 1) + '. [' + x.sectionTitle + '] 「' + x.quote + '」' + (x.note ? '（备注：' + x.note + '）' : ''));
-          return sendToChat('【划词开分支·重追问】针对我在《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）里圈出的 ' + list.length + ' 处不懂的地方，请逐一彻底拆透（直白优先、配 visualSteps），调用 custom_learning_render 传入 parentLessonId: "' + st.currentLesson.lessonId + '"、branchAnchorQuote: "' + list[0].quote.slice(0, 60) + '"：\n' + lines.join('\n'), '正在为圈选内容开分支精讲 🌿');
+          return sendToChat('【划词开分支·重追问】针对我在《' + st.currentLesson.title + '》（lessonId: ' + st.currentLesson.lessonId + '）里圈出的 ' + list.length + ' 处不懂的地方，请逐一彻底拆透（直白优先，适合图解时再配 visualSteps），调用 custom_learning_render 传入 parentLessonId: "' + st.currentLesson.lessonId + '"、branchAnchorQuote: "' + list[0].quote.slice(0, 60) + '"：\n' + lines.join('\n'), '正在为圈选内容开分支精讲 🌿');
         }
 
         // v1.2：画像导出 / 导入 / 从对话推断
@@ -5622,7 +5632,66 @@ window.__ModuleLoader__.load({
         if (t.closest('[data-cl="btn-compact"]')) { await previewCompact(false); return; }
         if (t.closest('[data-cl="compact-apply"]')) { await applyCompact(); return; }
         if (t.closest('[data-cl="compact-cancel"]')) { st.compactPreview = null; renderCompactPreview(); return; }
-        if (t.closest('[data-cl="btn-ai-compact"]')) return sendToChat(AI_COMPACT_MESSAGE, '已发给 AI 生成精简草稿…');
+        if (t.closest('[data-cl="btn-ai-compact"]')) {
+          if (st.aiCompactBusy) return;
+          const btn = q('btn-ai-compact');
+          st.aiCompactBusy = true;
+          if (btn) { btn.disabled = true; btn.textContent = '⏳ 独立精简中…'; }
+          toast('正在独立通道让 AI 精简画像（不占用当前对话上下文）…', 4000);
+          try {
+            const res = await jpost('/profile/ai-compact', { sessionId: st.sessionId || '' });
+            if (res && res.ok) {
+              if (res.state) hydrate(res.state);
+              else await loadState(st.currentLesson ? st.currentLesson.lessonId : undefined, { force: true });
+              toast('精简草稿已生成（未占用当前对话上下文），请核对后应用 ✨', 4500);
+            } else if (res && res.empty) {
+              toast(res.error || '当前知识地图还是空的，无需精简', 3600);
+            } else {
+              const errMsg = (res && res.error) || '独立精简通道暂不可用';
+              let copied = false;
+              try {
+                if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                  await navigator.clipboard.writeText(AI_COMPACT_MESSAGE);
+                  copied = true;
+                }
+              } catch { copied = false; }
+              const tip = copied
+                ? '已把精简指令复制到剪贴板，你可以新建一个对话窗口粘贴发送（不污染当前上下文）。'
+                : '你可以新建一个对话窗口，手动让 AI 精简你的画像（不污染当前上下文）。';
+              const sendHere = await showConfirm({
+                title: '独立通道精简未成功',
+                message: errMsg + '\n\n' + tip + '\n如果希望直接发到当前对话，请点「改发到当前对话」。',
+                confirmLabel: '改发到当前对话',
+                cancelLabel: '我去新窗口发',
+              });
+              if (sendHere) await sendToChat(AI_COMPACT_MESSAGE, '已发到当前对话，正在生成精简草稿…');
+            }
+          } catch (err) {
+            const errMsg = (err && err.message) || String(err);
+            let copied = false;
+            try {
+              if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                await navigator.clipboard.writeText(AI_COMPACT_MESSAGE);
+                copied = true;
+              }
+            } catch { copied = false; }
+            const tip = copied
+              ? '已把精简指令复制到剪贴板，建议新建对话窗口粘贴发送（不污染当前上下文）。'
+              : '建议新建对话窗口发送精简指令（不污染当前上下文）。';
+            const sendHere = await showConfirm({
+              title: '独立通道精简未成功',
+              message: errMsg + '\n\n' + tip,
+              confirmLabel: '改发到当前对话',
+              cancelLabel: '我去新窗口发',
+            });
+            if (sendHere) await sendToChat(AI_COMPACT_MESSAGE, '已发到当前对话，正在生成精简草稿…');
+          } finally {
+            st.aiCompactBusy = false;
+            const b2 = q('btn-ai-compact');
+            if (b2) { b2.disabled = false; b2.textContent = '🤖 让 AI 精简草稿'; }
+          }
+          return;
+        }
         if (t.closest('[data-cl="draft-apply"]')) { await applyDraft(); return; }
         if (t.closest('[data-cl="draft-discard"]')) { await discardDraft(); return; }
         if (t.closest('[data-cl="btn-undo-compact"]')) { await restoreLastSnapshot(); return; }

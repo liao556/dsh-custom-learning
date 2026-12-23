@@ -91,8 +91,8 @@ function bareStore(overrides = {}) {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('v1.5.1：VERSION 已升到 1.5.3，仍 11 个工具、顺序不变、预算 6200 与 render 2400 不涨', async (t) => {
-  assert.equal(VERSION, '1.5.3');
+test('v1.5.1：VERSION 已升到 1.5.4，仍 11 个工具、顺序不变、预算 6200 与 render 2400 不涨', async (t) => {
+  assert.equal(VERSION, '1.5.4');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   assert.equal(RENDER_BUDGET, 2400);
@@ -422,14 +422,10 @@ test('v1.5.1：SKILL_BODY 新增 ## 接受习惯（read_profile 返回 habits �
   assertIncludesAll(
     section,
     [
-      '`custom_learning_read_profile` 返回里的 `habits` 是用户认可的接受习惯',
+      '`read_profile` 返回的 `habits` 是用户认可的接受习惯',
       '讲解、分支、复述反馈、画像直答都要照它调整表达',
-      '「先给例子再讲原理」',
-      '「一次别超过 5 条要点」',
-      '与 defaultDepth/defaultStepMode 或用户当次明确要求冲突时以当次要求为准',
-      '`usageStats` 是自动统计（选过的深度、分支、复述、圈注等）',
-      '只作参考',
-      '绝大多数时候选 L2 就别默认给 L4',
+      'defaultDepth/defaultStepMode 或当次要求为准',
+      '`usageStats` 只作参考',
     ],
     '## 接受习惯'
   );
@@ -446,14 +442,13 @@ test('v1.5.1：SKILL_BODY 画像推断/画像精简含 habits 草稿规则（≤
   assertIncludesAll(
     infer,
     [
-      '可在草稿里带 `habits`',
+      '可带 `habits`',
       'string[]',
-      '每条 ≤40 字',
-      '写具体可执行的偏好',
-      '只写用户明确说过或对话中反复出现的行为偏好',
-      '给 evidence 更好',
+      '≤40 字',
+      '具体可执行偏好',
+      '有证据或反复出现才写',
       '不确定不写',
-      '和其它分类一样只出草稿、审核后才生效',
+      '审核后才生效',
     ],
     '画像推断·habits'
   );
@@ -466,7 +461,7 @@ test('v1.5.1：SKILL_BODY 画像推断/画像精简含 habits 草稿规则（≤
   const compact = sectionOf('画像精简');
   assertIncludesAll(
     compact,
-    ['有证据的 habits 增量可写入草稿', '每条 ≤40 字', '写具体可执行的偏好', '不确定不写'],
+    ['有证据的 habits 增量', '≤40字', '不确定不写', '独立后台通道'],
     '画像精简·habits'
   );
   assertIncludesAll(
@@ -478,26 +473,23 @@ test('v1.5.1：SKILL_BODY 画像推断/画像精简含 habits 草稿规则（≤
 
 test('v1.5.1：SKILL_BODY 画像读取/开课模式（画像直答、整理知识地图）接入接受习惯 habits 与 usageStats', () => {
   const read = sectionOf('画像读取');
-  assertIncludesAll(read, ['habits', '接受习惯', 'usageStats', '见「接受习惯」', '主课开始时读一次', '默认 20', '1–50'], '画像读取');
+  assertIncludesAll(read, ['habits', 'usageStats', '主课开始时读一次', '默认 20', '1–50'], '画像读取');
 
   const mode = sectionOf('开课模式');
   assertIncludesAll(
     mode,
     [
       '【画像直答】',
-      'habits 即接受习惯',
-      '照它调整表达',
+      'habits',
       '冲突以当次要求为准',
       '【整理知识地图】',
-      'skills/projects/sources/mastered/weaknesses/habits 有证据才写',
+      '有证据才写',
       '标 confidence/evidence/basis',
-      'habits 即接受习惯',
-      '只调用 custom_learning_propose_profile 出草稿',
-      '停下等用户在右侧「知识地图」审核',
+      'custom_learning_propose_profile 出草稿',
+      '停下等右侧「知识地图」审核',
     ],
     '开课模式·接受习惯'
   );
-  assert.ok(mode.includes('接受习惯'), '开课模式应出现「接受习惯」字样');
 });
 
 test('v1.5.1：apply() 注册的 skill whenToUse 增加接受习惯，旧触发词保留', async () => {

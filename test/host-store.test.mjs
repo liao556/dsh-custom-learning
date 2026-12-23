@@ -327,16 +327,24 @@ test('真实 store：render 的 budget warnings、summary-only 模块与 update_
     assert.equal(after.sections[0].visualSteps.length, 1);
     assert.deepEqual(after.sections[0].keyPoints, ['要点一']);
 
-    // 超过 600 字截断并给 warning
+    // 1200 字不再截断；超过 2000 字截断并给 warning
+    const okLong = await f.byName.custom_learning_update_section.execute(
+      { lessonId: 'lazy-1', section: { id: 's1', title: '待展开', content: '长'.repeat(1200) } },
+      {}
+    );
+    assert.equal(okLong.ok, true);
+    assert.ok(!okLong.text.includes('截断'), '1200 字不应被截断');
+    assert.equal([...(await f.store.readLesson('lazy-1')).sections[0].content].length, 1200);
+
     const truncated = await f.byName.custom_learning_update_section.execute(
-      { lessonId: 'lazy-1', section: { id: 's1', title: '待展开', content: '长'.repeat(650) } },
+      { lessonId: 'lazy-1', section: { id: 's1', title: '待展开', content: '长'.repeat(2050) } },
       {}
     );
     assert.equal(truncated.ok, true);
     assert.ok(truncated.text.startsWith('已更新模块「待展开」'));
-    assert.match(truncated.text, /截断/, '超 600 字应带截断 warning');
+    assert.match(truncated.text, /截断/, '超 2000 字应带截断 warning');
     const stored = await f.store.readLesson('lazy-1');
-    assert.equal([...stored.sections[0].content].length, 600);
+    assert.equal([...stored.sections[0].content].length, 2000);
 
     // 不存在的 lesson → 工具返回 ok:false（不抛出）
     const missing = await f.byName.custom_learning_update_section.execute(
@@ -413,7 +421,7 @@ test('真实 store：explain_terms 写回术语卡、父卡继承 sectionId、�
 
     // 超长 answer → 截断 warning 文本带出
     const t4 = await f.byName.custom_learning_explain_terms.execute(
-      { lessonId: 'terms-1', items: [{ term: '新词', answer: '长'.repeat(220), context: '语境', sectionId: 'sec-1' }] },
+      { lessonId: 'terms-1', items: [{ term: '新词', answer: '长'.repeat(420), context: '语境', sectionId: 'sec-1' }] },
       {}
     );
     assert.equal(t4.ok, true);
