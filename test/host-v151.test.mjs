@@ -91,8 +91,8 @@ function bareStore(overrides = {}) {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('v1.5.1：VERSION 已升到 1.5.2，仍 11 个工具、顺序不变、预算 6200 与 render 2400 不涨', async (t) => {
-  assert.equal(VERSION, '1.5.2');
+test('v1.5.1：VERSION 已升到 1.5.3，仍 11 个工具、顺序不变、预算 6200 与 render 2400 不涨', async (t) => {
+  assert.equal(VERSION, '1.5.3');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   assert.equal(RENDER_BUDGET, 2400);

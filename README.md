@@ -1,6 +1,6 @@
 # 定制化学习（dsh-custom-learning）· 把 AI 刚做完的项目，讲成你看得懂的课
 
-> DeepSeek Harness（DSH）插件 · 当前版本 **1.5.2** · MIT · Node ≥ 20 · 零第三方依赖
+> DeepSeek Harness（DSH）插件 · 当前版本 **1.5.3** · MIT · Node ≥ 20 · 零第三方依赖
 
 AI 帮你写完代码、做完项目，你能看见它跑起来，却说不太清它怎么运作、哪一步可能出问题。**让 AI 拿自己的项目给你上一门课**：先在右侧看到 30 秒客户视角的推介页，再每次一张短卡片逐块精讲，配合划词、分支、复述，把「代码辅助理解」和「项目验收」单独摊开看。
 
@@ -21,7 +21,7 @@ node scripts/install.mjs
 
 ![学习画板：先看 30 秒客户视角的推介页，再一张张往下学](docs/images/02-lesson-notice-open.png)
 
-*▲ 开课后先看到「30 秒客户视角」的推介页（零术语，只讲痛点和好处）；之后每次一张 80~160 字的短卡片，可「下一块」，也能「全部展开」。*
+*▲ 开课后先看到「30 秒客户视角」的推介页（零术语，只讲痛点和好处）；之后每次一张约 80~160 字的短卡片，可「下一块」，也能「全部展开」。*
 
 ## 装完怎么用
 
@@ -72,8 +72,8 @@ node scripts/install.mjs
 
 ### 先当 30 秒客户，再当学生
 
-- 主课第 1 块固定是**零术语推介页**：以前槽点 → 它能帮你干什么 → 3 个直观好处；点按钮才进入正式内容，不先甩你一脸名词。
-- 之后**每次只看 1 张短卡片**（80~160 字），顶部有进度和阶段，底部「上一块 / 下一块」，也能「全部展开」直接看；阅读进度按课程记在浏览器里。
+- 主课第 1 块固定是**零术语推介页**：以前槽点 → 它能帮你干什么 → 直观好处（1–4 个真的，默认 3 个左右；凑不出就少写，不换皮凑数）；点按钮才进入正式内容，不先甩你一脸名词。
+- 之后**每次只看 1 张短卡片**（约 80~160 字），顶部有进度和阶段，底部「上一块 / 下一块」，也能「全部展开」直接看；阅读进度按课程记在浏览器里。
 - 顶部标签按用途分：📖 **学习画板**（逐块学）、🌳 **学习树地图**（主干和开过的分支一目了然，可搜索、点节点跳转）、🧠 **知识地图**（你的底子与偏好）；另外两个标签 🧭 代码辅助理解、✅ 项目验收见下一节。
 
 ### 边看边问：划词、术语卡、分支、复述
@@ -179,42 +179,42 @@ node scripts/install.mjs
 > 如果你之前用 pnpm 装过：脚本会把 `node_modules` 里的旧真实目录先改名备份再换成链接，旧链接会直接重建，不用先卸载。
 </details>
 
-## 回退到旧版（v1.5.1 等）
+## 回退到旧版（v1.5.2 等）
 
 `releases/` 里的快照和 git tag 都保留着，**是为了随时能回退**，不是历史包袱（不会删）。
 
 **方式一：git tag（推荐）**——在克隆目录里切 tag，插件目录的链接会跟着走，重启 DSH 即生效：
 
 ```bash
-git checkout v1.5.1     # 回退到 v1.5.1
-# 想回新版：git checkout v1.5.2（或 main），再重启 DSH
+git checkout v1.5.2     # 回退到 v1.5.2
+# 想回新版：git checkout v1.5.3（或 main），再重启 DSH
 ```
 
-**方式二：`releases/` 快照（不依赖 git 历史）**——`releases/v1.5.1/` 是当年 v1.5.1 的完整插件文件。快照没带安装器：把主仓库的 `scripts/install.mjs` 复制进快照的 `scripts/`，用它运行一次，插件链接就切到快照；切回时再跑主仓库的 `node scripts/install.mjs`。
+**方式二：`releases/` 快照（不依赖 git 历史）**——`releases/v1.5.2/` 是当年 v1.5.2 的完整插件文件。快照没带安装器：把主仓库的 `scripts/install.mjs` 复制进快照的 `scripts/`，用它运行一次，插件链接就切到快照；切回时再跑主仓库的 `node scripts/install.mjs`。
 
 ```bash
-cp -r releases/v1.5.1 ~/dsh-custom-learning-1.5.1
-mkdir -p ~/dsh-custom-learning-1.5.1/scripts
-cp scripts/install.mjs ~/dsh-custom-learning-1.5.1/scripts/
-node ~/dsh-custom-learning-1.5.1/scripts/install.mjs
+cp -r releases/v1.5.2 ~/dsh-custom-learning-1.5.2
+mkdir -p ~/dsh-custom-learning-1.5.2/scripts
+cp scripts/install.mjs ~/dsh-custom-learning-1.5.2/scripts/
+node ~/dsh-custom-learning-1.5.2/scripts/install.mjs
 # 切回新版：cd 回主仓库，node scripts/install.mjs
 ```
 
 （profile 不在默认的 desktop 就加 `--profile <你的 profile>`；Windows 用资源管理器或 PowerShell 的 `Copy-Item` / `New-Item -ItemType Directory` 做等价复制即可；`~` 是你的用户目录。）
 
-回退前建议先备份 `~/.dsh/custom-learning-data/` 和个人知识地图。v1.5.2 没改课程和画像的数据结构，v1.5.1 仍能读；只有 v1.5.2 新增的会话 ↔ 课程关联（`session-links.json`）旧版不认识，回退后该功能暂不生效，文件会保留。更老的版本（≤ v1.5.0）不认识画像里的「接受习惯」等新分类，回退前务必备份画像。
+回退前建议先备份 `~/.dsh/custom-learning-data/` 和个人知识地图。v1.5.3 没改数据结构（只松了文案 / SKILL / 框架 guide），v1.5.2 完全能读；v1.5.2 相比 v1.5.1 新增的会话 ↔ 课程关联（`session-links.json`）旧版不认识，回退后该功能暂不生效，文件会保留。更老的版本（≤ v1.5.0）不认识画像里的「接受习惯」等新分类，回退前务必备份画像。
 
 ## 开发与测试
 
 ```bash
-node --test test/*.test.mjs        # 全量单测：v1.5.2 共 294 项，全部在临时目录跑，不碰真实数据
+node --test test/*.test.mjs        # 全量单测：v1.5.3 共 296 项，全部在临时目录跑，不碰真实数据
 node --check client.js             # 客户端语法检查
 node --check lib/index.js          # 服务端语法检查
 node test/measure-tools.mjs        # 工具定义字符数：11 个工具，总预算 6200
 node scripts/install-selftest.mjs  # 安装器自测：18 个场景，全程临时目录，不碰真实 ~/.dsh
 ```
 
-- **单测**：`node --test test/*.test.mjs`，v1.5.2 共 294 项，全部通过（2026-12-23 实测；具体数量以运行输出为准，文件在 `test/`，每个用例都在临时目录里跑）。
+- **单测**：`node --test test/*.test.mjs`，v1.5.3 共 296 项，全部通过（2026-12-23 实测；具体数量以运行输出为准，文件在 `test/`，每个用例都在临时目录里跑）。
 - **工具预算**：11 个工具、总预算 6200 字符；当前实测 5399（`name→output` 口径）/ 5586（`register({→output` 口径），render 891（预算 2400）。改工具定义后重跑 `node test/measure-tools.mjs` 看实测。
 - **冒烟测试**在开发工作区的 `../versions/smoke/`，不在仓库里；性能基准 `bench.mjs` 依赖快照数据，同样没随仓库带上，属可选。
 - **安装器**：`node scripts/install.mjs --dry-run` 可先看要改什么；`--profile <dir>`、`DSH_HOME`、`DSH_PROFILE_DIR` 的用法见 `node scripts/install.mjs --help`，自测覆盖首次安装、幂等、自动探测、错误链接、断链、真实目录备份、错误输入与版本回退。

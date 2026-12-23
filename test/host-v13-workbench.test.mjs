@@ -54,8 +54,8 @@ function assertIncludesAll(text, phrases, label) {
 // 版本 / 工具清单 / 预算
 // ---------------------------------------------------------------------------
 
-test('VERSION 升到 1.5.2，第 10 个工具仍是 custom_learning_workbench（共 11 个）', () => {
-  assert.equal(VERSION, '1.5.2');
+test('VERSION 升到 1.5.3，第 10 个工具仍是 custom_learning_workbench（共 11 个）', () => {
+  assert.equal(VERSION, '1.5.3');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
@@ -320,7 +320,7 @@ test('SKILL_BODY：工作台三视角/验收分块与写法要求（v1.4 模块�
       '组成独立模块「代码辅助理解」',
       '验收（kind: review）是单独一块、独立模块「项目验收」（只更新 review）',
       '每个视角建议 1–3 个视图',
-      'label 用动词短语（≤12 字',
+      'label 用动词短语（尽量短',
       '读一帧特征',
       '更新亮度缓冲',
       'detail 用 1–2 句大白话',

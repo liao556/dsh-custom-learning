@@ -929,3 +929,23 @@ test('frameworkId survives lesson package export/import and sanitizeImportedLess
   assert.equal((await store.readLesson('pkg-fw')).frameworkId, 'book');
   assert.equal((await store.buildState('pkg-fw')).currentLesson.frameworkId, 'book');
 });
+
+test('v1.5.3：内置框架 guide/stages 已松绑（建议值不当硬配额、不是硬模具）', () => {
+  const ids = BUILTIN_FRAMEWORKS.map((x) => x.id);
+  assert.deepEqual(ids, ['project', 'concept', 'book', 'classroom']);
+  for (const fw of BUILTIN_FRAMEWORKS) {
+    assert.ok(fw.guide.includes('不是硬模具'), fw.id + ' guide 应说明不是硬模具');
+    assert.ok(fw.guide.includes('1–4 个真的'), fw.id + ' guide 应松绑亮点数量');
+    for (const old of ['给 3 个直观好处', '给 3 个具体好处', '3–6 步', '3–5 步', '2–3 道', '：3 条可立刻', '第一块讲', '第二块讲', '第三块给']) {
+      assert.ok(!fw.guide.includes(old), fw.id + ' guide 仍有旧死板说法：' + old);
+    }
+  }
+  const goals = BUILTIN_FRAMEWORKS.flatMap((x) => x.stages.map((s) => s.goal)).join('\n');
+  for (const old of ['给 3 个直观好处', '3–6 步', '3–5 步', '2–3 道', '给出 3 条', '每个要点配 1 道例题']) {
+    assert.ok(!goals.includes(old), 'stages 仍有旧死板说法：' + old);
+  }
+  const project = BUILTIN_FRAMEWORKS.find((x) => x.id === 'project');
+  assert.ok(project.guide.includes('不必每块都套三格'));
+  const concept = BUILTIN_FRAMEWORKS.find((x) => x.id === 'concept');
+  assert.ok(concept.guide.includes('简单概念可只要正例'));
+});

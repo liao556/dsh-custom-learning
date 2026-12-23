@@ -1505,7 +1505,7 @@ window.__ModuleLoader__.load({
     }
     function buildExpandMessage(lessonId, sectionId, title) {
       return '【展开模块】lessonId=' + lessonId + '；sectionId=' + sectionId + '；标题「' + title + '」\n'
-        + '只把这一块展开成 80–160 字直白正文（可选 visualSteps ≤4、keyPoints ≤3），调用 custom_learning_update_section 写回；其他模块不要动，不要在对话里复述正文。';
+        + '只把这一块展开成直白易读的正文（约 80–160 字，内容多可略长或分点；可选 visualSteps ≤4、keyPoints ≤3），调用 custom_learning_update_section 写回；其他模块不要动，不要在对话里复述正文。';
     }
     const AI_COMPACT_MESSAGE = '【画像精简】请读取当前知识地图，把重复/冗余的条目合并、压缩表述（不得删事实、不得改来源），再调用 custom_learning_propose_profile 生成草稿；不要直接修改档案，等我在右侧「知识地图」确认。';
     const INFER_PROFILE_MESSAGE = '【画像推断】只把我本人在对话里发出的内容当作能力证据：我粘贴/转发的文档、代码、课件、别人的话，以及你的回答、工具结果都不算。推断技能/已掌握/待补/项目；每条给 confidence(low/medium/high)、evidence（我的原话 ≤60 字）、basis(self/pasted/ai)。只调用 custom_learning_propose_profile 生成草稿，不要调用 update_profile，等我在右侧「知识地图」确认。';

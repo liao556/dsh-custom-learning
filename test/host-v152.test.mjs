@@ -775,6 +775,6 @@ test('B5 sessionLessons 持久化：render/workbench 写 session-links.json；�
   }
 });
 
-test('B6 版本：VERSION 为 1.5.2（skill 未改）', () => {
-  assert.equal(VERSION, '1.5.2');
+test('B6 版本：VERSION 为 1.5.3（skill 未改）', () => {
+  assert.equal(VERSION, '1.5.3');
 });

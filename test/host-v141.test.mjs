@@ -19,8 +19,8 @@ function makeHarness(store) {
   return { tools, byName: Object.fromEntries(tools.map((t) => [t.name, t])), broadcasts, sessions };
 }
 
-test('v1.4.1：VERSION 升到 1.5.2，工具 11 个且预算 ≤6200（含 basis schema 与 v1.5 framework）', async (t) => {
-  assert.equal(VERSION, '1.5.2');
+test('v1.4.1：VERSION 升到 1.5.3，工具 11 个且预算 ≤6200（含 basis schema 与 v1.5 framework）', async (t) => {
+  assert.equal(VERSION, '1.5.3');
   assert.equal(EXPECTED_TOOLS, 11);
   assert.equal(TOTAL_BUDGET, 6200);
   const { tools } = makeHarness({});
@@ -91,10 +91,10 @@ test('v1.4.1：execute 把 basis 原样交给 store.saveWorkbench，reference/co
 
 test('v1.4.1：SKILL_BODY 关键新文案（以前槽点 / 按需展开 / 短标题 / 开发者窗口 / 机制参考）', () => {
   for (const phrase of [
-    '以前槽点 → 它能帮你干什么 → 3 个直观好处',
+    '以前槽点 → 它能帮你干什么 → 直观好处',
     '不写 content；开场与主线图解照常写',
     '用户点「展开这块」后再用 custom_learning_update_section 补正文',
-    'sections 的 title 用 ≤14 字短句',
+    'sections 的 title 尽量短',
     '（开发者窗口判断）',
     '直接用上下文写工作台，不必重新通读',
     '只对记不清或近期改动的点做定点核对',

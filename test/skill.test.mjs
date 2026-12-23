@@ -154,11 +154,11 @@ test('SKILL_BODY：预算（lean/standard/deep 与 content/summary 规则）', (
     [
       'budget 默认 standard',
       'sections≤4', 'storySteps≤2', 'principlesTable/decisions/glossary 必须为空',
-      'sections≤6', 'storySteps≤3', 'principlesTable 与 decisions 不能同时非空', 'glossary≤5',
+      'sections≤6', 'storySteps≤3', 'principlesTable 与 decisions 按内容需要选', 'glossary≤5',
       'sections≤10', 'glossary≤10',
       '默认生成完整 content', '只有用户明确要求', '按需展开/省 token 版', 'id、title、summary', '≤60 字',
       '不写 content', '开场与主线图解照常写', '展开这块', 'custom_learning_update_section 补正文',
-      'sections 的 title 用 ≤14 字短句', '过长会在章节条上很挤',
+      'sections 的 title 尽量短', '以说清为准',
       '分支默认 ≤5 块', '不带 principlesTable/decisions/glossary 三张附加表',
     ],
     '预算'
@@ -198,13 +198,15 @@ test('SKILL_BODY：保留核心铁律（pitch 零术语、80–160、禁复合�
       '## 七条核心铁律',
       '先当客户，再当学生',
       'pitch（客户推介页）',
-      '以前槽点 → 它能帮你干什么 → 3 个直观好处',
+      '以前槽点 → 它能帮你干什么 → 直观好处',
+      '1–4 个真的',
       '零文件名、零术语、零类比',
       '禁用“内行自嗨式复合类比”',
-      '不超过 15 字',
+      '一句日常话把抽象说明白',
+      '别硬凑字数',
       '80–160 字',
       '逐块精读',
-      'visualSteps（2–5 步）',
+      'visualSteps（2–5 步，够用就好；不需要图解时可不配，别硬加）',
       '【划词秒懂·轻追问】',
       'custom_learning_quick_note',
       '【划词开分支·重追问】',
@@ -225,6 +227,26 @@ test('SKILL_BODY：保留核心铁律（pitch 零术语、80–160、禁复合�
   assert.ok(!SKILL_BODY.includes('以前有多烦'), 'SKILL_BODY 不应再出现「以前有多烦」');
 });
 
+test('SKILL_BODY：v1.5.3 松绑文案（建议值不再当硬配额；旧死板说法不再出现）', () => {
+  assertIncludesAll(SKILL_BODY, [
+    '1–4 个真的', '默认 3 个左右', '禁止同一件事换皮凑数',
+    '一句日常话把抽象说明白', '别硬凑字数',
+    '一般 80–160 字', '内容多可以略长或分点',
+    '不需要图解时可不配，别硬加',
+    'sections 的 title 尽量短', '以说清为准',
+    '按内容需要选，不必都写',
+    '不是必须依次；可按素材合并、跳过、重排',
+    '不是硬模具', '可以合并、跳过、重排', '不要为凑 stage 造空节',
+    '建议 300–600 字，不必卡字数',
+    'label 用动词短语（尽量短',
+    'scope/scale 能写就写，不知道写「待确认」',
+    '一般 2–4 句，够了就停',
+  ], 'v1.5.3 松绑');
+  for (const old of ['3 个直观好处', '3 个具体好处', '不超过 15 字', '≤14 字短句', '≤12 字', '不能同时非空', '讲每个模块都回答三件事', '2~3 句话精简引导']) {
+    assert.ok(!SKILL_BODY.includes(old), `SKILL_BODY 不应再有旧死板说法：${old}`);
+  }
+});
+
 test('SKILL_BODY：v1.4.1 按需展开只给 id/title/summary、不写 content，点「展开这块」后再补正文', () => {
   assertIncludesAll(
     sectionOf('预算'),
@@ -232,7 +254,7 @@ test('SKILL_BODY：v1.4.1 按需展开只给 id/title/summary、不写 content�
       '只给 sections 的 id、title、summary（≤60 字、不写 content',
       '开场与主线图解照常写',
       '用户点「展开这块」后再用 custom_learning_update_section 补正文',
-      'sections 的 title 用 ≤14 字短句',
+      'sections 的 title 尽量短',
     ],
     '按需展开'
   );
@@ -324,7 +346,7 @@ test('SKILL_BODY：学习对象泛化（项目/概念/课堂/书/论文/技能�
       '书：全书/本章地图 → 章节主线 → 核心论点与证据 → 关键概念 → 行动/延伸',
       '课堂：大纲定位 → 逐节要点 → 例题/易错 → 复习自测',
       '项目：现状/方案/注意点',
-      '以前槽点 → 它能帮你干什么 → 3 个直观好处',
+      '以前槽点 → 它能帮你干什么 → 直观好处',
       '少用“项目”，称“内容/主题”',
       '概念 · XXX',
       '书籍 · 《XXX》',
@@ -342,7 +364,9 @@ test('SKILL_BODY：学习框架（framework= 先 get guide/stages；建/改用�
       'framework=<id>',
       '先调用 `custom_learning_framework`（action=get, id）',
       'guide 与 stages',
-      '按 guide 的教法、stages 的主题顺序安排 sections',
+      '先按 guide 的教法、stages 的主题顺序起手',
+      '不是硬模具',
+      '可以合并、跳过、重排',
       'defaultDepth 作为未指定深度时的默认',
       'pitch/overview 结构仍按 custom_learning_render 的要求',
       '没有 framework → 按默认 project 规则',
@@ -350,7 +374,7 @@ test('SKILL_BODY：学习框架（framework= 先 get guide/stages；建/改用�
       'custom_learning_framework` create/update',
       'id 用英文小写',
       'name/icon/description/guide/stages 写全',
-      'guide 具体可执行 300–600 字',
+      'guide 写具体、可执行（建议 300–600 字',
       'stages ≤8 个 `名称：目标` 行',
       '可在开始界面选',
       '**不要立刻开课**',
